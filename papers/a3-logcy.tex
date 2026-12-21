@@ -1,0 +1,120 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\title{アフィン三空間の log Calabi--Yau 開部分\\
+\large 単元写像の可約ファイバーと三次曲面の補空間}
+\author{}
+\date{2026年12月22日\quad v0.1（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+複素アフィン三空間の開部分で、滑らかな射影コンパクト化において
+被約単純正規交叉境界が反標準となるものを考える。
+単元の階数が二以上の場合と、階数一で単元写像に可約ファイバーがある場合を
+抽象同型で分類する。前者ではトーラスと円錐曲線束が現れ、
+後者では各アフィン型にちょうど一つの非アフィン型が対応する。
+また一因子の最高次部分が滑らかな場合に、厳密な log Calabi--Yau 性の判定と
+同型のアフィン線形変換への延長を示す。一般の一因子の分類は残る。
+\end{abstract}
+
+\section{Introduction}
+複素数体上で、空でない Zariski 開部分 $U\subset\A^3$ を考える。
+滑らかな射影多様体 $Y$ と被約単純正規交叉（SNC）因子 $B$ が存在して
+\[
+                    U\simeq Y\setminus B,\qquad K_Y+B\sim0
+\]
+となるとき、$U$ を厳密な log Calabi--Yau（log CY）と呼ぶ。
+同値関係は開多様体の代数的同型であり、埋め込みや体積形式は指定しない。
+$\A^3\setminus U$ の純次元性も仮定しない。
+$D(f)=\A^3\setminus V(f)$、$\ell=\operatorname{rank}(\Gamma(U,\mathcal O)^*/\C^*)$ と書く。
+
+\subsection{分類の範囲}
+$\ell$ は補集合の因子的既約成分の個数であり、$1\le\ell\le3$ である。
+定理\ref{th:holes}と定理\ref{th:conic}により、$\ell=3$ はトーラスだけである。
+$\ell=2$ では $P(0)\ne0$ で重根のない多項式 $P$（非零定数を含む）を使い
+\[
+                   U_P=D\bigl(p(AB+P(p))\bigr)
+\]
+が全てを与える。同型を決めるのは根集合の一斉の定数倍と反転による軌道である。
+周囲の三次ホモロジーが消えることが判別曲線の無限遠を強く制限する。
+
+$\ell=1$ ではアフィン化は $D(f)$ で、単元の生成元 $f$ は定数倍と反転を除いて決まる。
+$f:U\to\Gm$ に可約ファイバーがあれば、同じ範囲の $P$ に対し
+\[
+        V_P=D(pAB+P(p)),\qquad V_P^\circ=V_P\setminus\{p=A=0\}
+\]
+のちょうど二種類が現れる（定理\ref{th:reducible}、\ref{th:linear}、\ref{th:fill}）。
+各種類内では根集合の一斉の定数倍だけを許す。
+この分類の鍵は $f-a=pq$ から生じるトーラス作用が $\A^3$ に延び、
+不変函数 $p,q$ の平面の上で $\A^3$ 自身が円錐曲線束として復元されることである。
+
+一方、$f$ の最高次部分が滑らかな平面曲線を定めるなら、$f$ は三次式で、
+除去曲面は滑らかなものと楕円曲線上の錐に限られる。どちらも余次元二以上の集合を
+さらに除くことはできない（定理\ref{th:cubic}）。同型は全てアフィン線形変換から来る
+（定理\ref{th:rigid}）。この場合は全ての $f-a$ の最高次部分が既約なので可約ファイバーはない。
+最後に命題\ref{prop:many}で、全ファイバーが既約でこの三次式の範囲にも
+入らない例が任意の次元のパラメータを持つことを示す。
+
+\subsection{先行研究との関係}
+Gross--Hacking--Keel \cite[Definition 1.1, Lemmas 1.2, 1.4]{Cluster} の条件は
+対数多重標準形式の空間を用い、余次元二以上の除去で変わらない。
+本稿の条件では、例えばトーラスから一点除くと定理\ref{th:holes}に反する。
+また $K_U$ の自明性だけなら全ての開部分が満たす。
+
+川又の準 Albanese 定理には Fujino \cite[Theorem 10.1]{Fujino} の証明を用いる。
+本稿の射影対の complexity は $3-\ell$ である。実際 $\operatorname{Cl}(U)=0$ なので、
+境界成分の自由群から $\operatorname{Cl}(Y)$ への全射の核が単元群の定数による商である。
+従って $\ell\ge2$ なら、有理連結性、指数一および fine complexity が一以下であることから
+Enwright--Li--Yáñez \cite[Theorem 6]{ELY} の cluster type の定理が適用できる。
+ここでは開多様体そのものの同型を判定するため、
+$\mathrm{SL}_2$ に関する研究草稿 \cite[第2--3節]{SL} のトーラス作用と
+固定曲線の議論を使う。第\ref{sec:open}節と第\ref{sec:conic}節前半は同稿と共通の証明である。
+アフィン三空間では補題\ref{lem:puncture}で円錐曲線束の選択肢がさらに減る。
+
+超曲面補空間の同型では、Poloni \cite[Theorem 1.1]{Poloni} により
+$\A^3$ でも非同型な超曲面が同型な補空間を持ち得る。
+第\ref{sec:rigid}節の延長定理では無限遠の楕円曲線が決定的な役割を持つ。
+一方、第\ref{sec:reducible}節以降の分類では、与えられた開部分の同型が
+周囲に延びることを仮定せず、単元の一般ファイバーから多項式を復元する。
+
+\input{sections/open}
+\input{sections/conic}
+\input{sections/cubic}
+\input{sections/rigid}
+\input{sections/reducible}
+\input{sections/linear}
+\input{sections/holes}
+
+\input{sections/remaining}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
