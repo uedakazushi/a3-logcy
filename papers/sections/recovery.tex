@@ -1,0 +1,120 @@
+% !TeX root = ../a3-logcy.tex
+\subsection{動く根集合からの Laurent 多項式の復元}\label{sec:recovery}
+
+非定数 Laurent 多項式 $P$ に対して、$P$ の指数の集合に $0$ を加えたものの
+最小値と最大値を $-m,n$ とし、$d=m+n$ とする。
+一般の $t$ に対し $y^m(P(y)+t)$ は次数 $d$、定数項非零で、根は相異なる。
+
+\begin{theorem}\label{th:recovery}
+非定数 $P,Q\in\C[y^{\pm1}]$ に対し、
+\[
+ X_P\simeq X_Q
+ \quad\Longleftrightarrow\quad
+ Q(\mu y^\sigma)=\nu P(y)
+ \quad\text{となる }\mu,\nu\in\C^*,\ \sigma\in\{1,-1\}\text{ が存在する。}
+\]
+この判定は $P,Q$ の非零根に重複があっても成立する。
+さらに $X_P$ の自己同型で $f_P$ を $c/f_P$（$c\in\C^*$）に移すものが
+存在するのは、必要なら $y$ を反転して、次のいずれかに書ける場合に限る。
+\begin{enumerate}
+\item $P(y)=b y^d$、$b\ne0$、$d\ge1$。
+\item $P(y)=a+b y$、$ab\ne0$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+右辺の条件からは $\sigma=1$ のとき
+$(x,y,z)\mapsto(\nu x,\mu y,\mu^{-1}z)$、
+$\sigma=-1$ のとき $(x,y,z)\mapsto(\nu x,\mu z,\mu^{-1}y)$
+が $f_Q$ を $\nu f_P$ に引き戻す。
+
+逆に同型を与えると、単元群から $f_Q$ の引き戻しは $c f_P^\delta$
+（$c\in\C^*,\ \delta=\pm1$）である。実際、$yz-1$ 上で $\widehat P+t$ は
+非零の Laurent 多項式なので $f_P-t$ は全ての $t$ で既約であり、$Q$ についても同様である。
+一般のファイバーの Euler 数は $1+d$ なので $Q$ に対する次数も $d$ となる。
+補題\ref{lem:period}により、一般の $t\in\C^*$ において
+$P(y)+t$ の非零根集合から $Q(y)+ct^\delta$ の非零根集合への対応が
+$y\mapsto\lambda y^\epsilon$ で与えられる。ただし $\epsilon=\pm1$、
+$\lambda\in\C^*$ である。$d=1$ なら一点集合なので同じことが自明に成立する。
+無限個の $t$ に絞って符号を固定する。以下の計算では $\lambda$ や
+多項式の比較に現れる比例係数 $\eta$ の $t$ に関する有理性を仮定しない。
+$P(y)=\sum a_j y^j,\ Q(y)=\sum b_j y^j$ と書く。
+
+\medskip
+\noindent\textbf{両端に極がある場合。}
+まず両式が $0,\infty$ の双方に極を持つとする。
+必要なら $Q$ の変数を反転して $\epsilon=1$ とし、$Q$ の最小指数を $-r$ と書けば
+\[
+ y^r\bigl(Q(\lambda y)+ct^\delta\bigr)
+      =\eta\, y^m\bigl(P(y)+t\bigr).
+\]
+定数項と最高次係数の比から $\lambda^d$ は一定である。
+従って無限個の $t$ に絞れば $\lambda$ も $\eta$ も一定である。
+係数の動く位置を比べて $r=m$、さらに $\delta=1,\ \eta=c$ を得る。
+従って $Q(\lambda y)=cP(y)$ である。
+
+片方だけが両端に極を持つときは、同型の向きと変数の反転を選び、
+上式で $m=0,\ 0<r<d$ とできる。$A=a_0+t,\ B=b_0+ct^\delta$ とする。
+定数項と最高次係数から $\lambda^d$ は $1/A$ の定数倍である。
+$y^r$ の係数から $a_r\ne0$、$B=\eta a_r$ となり、
+最高次係数から $\eta$ は $\lambda^{d-r}$ の定数倍である。
+従って有理函数として $B^d$ は $A^{r-d}$ の定数倍となる。
+$t=-a_0$ において右辺の位数が $d$ で割れないので矛盾する。
+
+\medskip
+\noindent\textbf{片端だけに極がある場合。}
+両変数を別々に反転して $P,Q$ を通常の多項式にできる。
+再び $A=a_0+t,\ B=b_0+ct^\delta$ と置く。
+$\epsilon=1$ なら
+\[
+ Q(\lambda y)+ct^\delta=\eta(P(y)+t).
+\]
+$P$ に異なる二つの正の指数が現れれば、対応する係数の比から
+$\lambda$ の候補は有限であり、無限個の $t$ で $\lambda,\eta$ を固定できる。
+従って $\delta=1,\ \eta=c$ で結論を得る。
+
+$\epsilon=-1$ なら
+\[
+ y^d\bigl(Q(\lambda/y)+ct^\delta\bigr)=\eta(P(y)+t),
+ \qquad B=\eta a_d,\quad b_d\lambda^d=\eta A .
+\]
+$0<i<d$ で $b_i\ne0$ なら $b_i\lambda^i=\eta a_{d-i}$ である。
+$\lambda,\eta$ を消去すると $B^{d-i}$ は $A^i$ の定数倍となる。
+$t=0$ における極の有無から $\delta=1$ であり、次数と零点を比べて
+$d=2i,\ b_0=ca_0$ となる。従って中間の指数は $i$ だけで、
+上の三つの係数等式から $c b_d a_i^2=b_i^2a_d$ を得る。
+$\mu^i=c a_i/b_i$ と取れば $Q(\mu y)=cP(y)$ となる。
+
+どちらの符号でも残るのは
+$P=a_0+a_d y^d,\ Q=b_0+b_d y^d$ の場合である。
+$f_P=t$ の $(y,z)$ 平面への射影では、$yz=1$ の外は同型であり、
+双曲線上では $P(y)+t$ の各相異なる非零根の上に直線が一本ずつある。
+従って $\Gm$ 上のファイバーの Euler 数は $a_0\ne0$ のときだけ
+$t=-a_0$ で $1+d$ から $1$ に下がる。
+ゆえに $a_0=0$ と $b_0=0$ は同値であり、変数と値の定数倍で二式は一致する。
+以上で同型判定が従った。議論に用いた根の単純性は一般の $t$ におけるものだけである。
+
+\medskip
+\noindent\textbf{単元を反転する自己同型。}
+ここまでの計算から $\delta=-1$ の可能性は $P=a_0+a_d y^d$ に限られる。
+$a_0\ne0,\ d\ge2$ なら、一般ファイバーの二次整数ホモロジーを交叉形式の
+根基で割った格子上で、$t=0$ の周りのモノドロミーは自明である。
+一方、$\infty$ の周りでは $y^d=-(a_0+t)/a_d$ の根の $d$ 巡回が
+$A_{d-1}$ に非自明に作用する（補題\ref{lem:period}）。
+反転はこの二つの局所モノドロミーを同一視するので不可能である。
+
+$a_0=0$ なら、上で示した定数倍による同型で $P=y^d$ に帰着する。
+$v=yz-1,\ f=f_P=xv-y^d$ とし、
+\[
+ (x,y,z)\longmapsto
+ \left(\frac{xz^d-H_d(v)}{f},z,y\right),
+ \qquad H_d(v)=\frac{(1+v)^d-1}{v}\in\C[v]
+\]
+と置く。$v$ は保たれ、$f$ は $1/f$ に移る。$v\ne0$ では $x$ が $f,y,z$ から
+決まるので二乗は恒等写像であり、稠密性により $X_P$ 上の対合となる。
+最後に $P=a+by,\ ab\ne0$ なら $f=f_P$ として
+\[
+ (x,y,z)\longmapsto (ax/f,ay/f,fz/a)
+\]
+が $f$ を $a^2/f$ に移す対合である。
+\end{proof}

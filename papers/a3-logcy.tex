@@ -30,9 +30,9 @@
 \newcommand{\Gm}{\mathbb G_m}
 \newcommand{\ord}{\operatorname{ord}}
 \title{アフィン三空間の log Calabi--Yau 開部分\\
-\large 単元写像の可約ファイバーと三次曲面の補空間}
+\large 単元写像の楕円型と輪型、三次曲面と点配置}
 \author{}
-\date{2026年12月22日\quad v0.1（研究草稿）}
+\date{2026年12月22日\quad v0.2（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,8 +41,11 @@
 単元の階数が二以上の場合と、階数一で単元写像に可約ファイバーがある場合を
 抽象同型で分類する。前者ではトーラスと円錐曲線束が現れ、
 後者では各アフィン型にちょうど一つの非アフィン型が対応する。
-また一因子の最高次部分が滑らかな場合に、厳密な log Calabi--Yau 性の判定と
-同型のアフィン線形変換への延長を示す。一般の一因子の分類は残る。
+階数一の一般ファイバーの境界が楕円曲線なら、単元は多項式座標で
+最高次部分が滑らかな三次式となる。この表示における同型は全てアフィン線形変換に延びる。
+境界が有理曲線の輪となる場合には、単元がある座標について一次となるアフィン型を
+二種類の点配置により分類し、非アフィン型が生じ得る単元値を決定する。
+輪型の一般の場合は未完である。
 \end{abstract}
 
 \section{Introduction}
@@ -76,12 +79,29 @@ $f:U\to\Gm$ に可約ファイバーがあれば、同じ範囲の $P$ に対し
 この分類の鍵は $f-a=pq$ から生じるトーラス作用が $\A^3$ に延び、
 不変函数 $p,q$ の平面の上で $\A^3$ 自身が円錐曲線束として復元されることである。
 
-一方、$f$ の最高次部分が滑らかな平面曲線を定めるなら、$f$ は三次式で、
-除去曲面は滑らかなものと楕円曲線上の錐に限られる。どちらも余次元二以上の集合を
-さらに除くことはできない（定理\ref{th:cubic}）。同型は全てアフィン線形変換から来る
-（定理\ref{th:rigid}）。この場合は全ての $f-a$ の最高次部分が既約なので可約ファイバーはない。
-最後に命題\ref{prop:many}で、全ファイバーが既約でこの三次式の範囲にも
-入らない例が任意の次元のパラメータを持つことを示す。
+階数一では、一般ファイバーの二次ホモロジーの交叉形式の根基により、
+楕円型（階数二）と輪型（階数一）を区別できる（定理\ref{th:structure}）。
+楕円型では座標を選ぶと $f$ は最高次部分が滑らかな平面三次曲線を定める三次式となる
+（定理\ref{th:reconstruction}）。従って除去曲面は滑らかなものと楕円曲線上の錐に限られ、
+余次元二以上の集合をさらに除くことはできない（定理\ref{th:cubic}）。
+この表示で同型は全てアフィン線形変換から来る（定理\ref{th:rigid}）。
+
+輪型で可約ファイバーがなく、ある多項式座標で $f$ が一変数について一次なら、
+アフィン化 $D(f)$ には次の重複しない二種類の表示がある。
+\begin{enumerate}
+\item $f=x(yz-1)-\widehat P(y,z)$。$P(y)=\widehat P(y,1/y)$ は非定数 Laurent 多項式で、
+$\C^*$ 内の根は全て単純である。変数の定数倍と反転、値の定数倍で分類される。
+\item $f=xyz-A(y)-B(z)-a$。$A,B$ は定数項のない次数二以上の多項式で、
+$A+a,B+a$ の $\C^*$ 内の根は全て単純である。変数の独立な定数倍、二列の交換、
+$(A,B,a)$ の一斉の定数倍で分類される。
+\end{enumerate}
+実際、定理\ref{th:reduction}で二表示へ帰着し、命題\ref{prop:laurent}と
+定理\ref{th:recovery}、\ref{th:axis}、\ref{th:winding}で存在、同型、必要性を示す。
+第二の表示で一方の次数を一とすると第一の片側だけに極を持つ場合になる。
+従って全てのアフィン型が厳密な log CY であり、任意次元のパラメータが現れる（系\ref{prop:many}）。
+定理\ref{th:noholes}より、余次元二以上の除去は第二の表示（一次も許す）で
+$a\ne0$ のときの $f=-a$ に限る。実際に直線を除く例がある。
+この特殊値で可能な全ての除去と、一次の座標を仮定しない輪型の分類が残る。
 
 \subsection{先行研究との関係}
 Gross--Hacking--Keel \cite[Definition 1.1, Lemmas 1.2, 1.4]{Cluster} の条件は
@@ -95,7 +115,7 @@ Gross--Hacking--Keel \cite[Definition 1.1, Lemmas 1.2, 1.4]{Cluster} の条件�
 従って $\ell\ge2$ なら、有理連結性、指数一および fine complexity が一以下であることから
 Enwright--Li--Yáñez \cite[Theorem 6]{ELY} の cluster type の定理が適用できる。
 ここでは開多様体そのものの同型を判定するため、
-$\mathrm{SL}_2$ に関する研究草稿 \cite[第2--3節]{SL} のトーラス作用と
+$\mathrm{SL}_2$ に関する研究草稿 \cite[第2--3節]{SLtwo} のトーラス作用と
 固定曲線の議論を使う。第\ref{sec:open}節と第\ref{sec:conic}節前半は同稿と共通の証明である。
 アフィン三空間では補題\ref{lem:puncture}で円錐曲線束の選択肢がさらに減る。
 
@@ -105,6 +125,15 @@ $\A^3$ でも非同型な超曲面が同型な補空間を持ち得る。
 一方、第\ref{sec:reducible}節以降の分類では、与えられた開部分の同型が
 周囲に延びることを仮定せず、単元の一般ファイバーから多項式を復元する。
 
+Dubouloz--Kishimoto--Nagaoka \cite{DKN} は射影直線上の del Pezzo ファイブレーションへの
+$\A^3$ のコンパクト化を次数七を除く各次数で構成し、水平境界の一般ファイバーを調べている。
+本稿の楕円型では厳密な対数標準束の条件から出発し、両端を含む模型で次数を三に決め、
+全空間の Euler 数により単元写像の方程式まで復元する。
+第\ref{sec:ellbase}--\ref{sec:reconstruction}節では \cite[第11--13節]{SLtwo} の
+線織面の鎖と切断の構成を用い、零に通常三重点を許す場合も扱う。
+輪型では \cite[第5、8、10節]{SLtwo} の周期と整数モノドロミーの議論を適用し、
+二列の一方が一点だけの場合と Laurent 多項式の場合を含めて証明する。
+
 \input{sections/open}
 \input{sections/conic}
 \input{sections/cubic}
@@ -113,7 +142,13 @@ $\A^3$ でも非同型な超曲面が同型な補空間を持ち得る。
 \input{sections/linear}
 \input{sections/holes}
 
+\input{sections/elliptic-base}
+\input{sections/reconstruction}
+\input{sections/reduction}
 \input{sections/remaining}
+\input{sections/axis}
+\input{sections/winding}
+\input{sections/noholes}
 
 \bibliographystyle{alpha}
 \bibliography{references}
