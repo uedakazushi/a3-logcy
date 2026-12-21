@@ -1,0 +1,13 @@
+/build/
+*.synctex.gz
+*.aux
+*.bbl
+*.blg
+*.fls
+*.log
+*.out
+*.fdb_latexmk
+*.pdf
+*.zip
+.DS_Store
+__pycache__/
