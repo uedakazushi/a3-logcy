@@ -32,7 +32,7 @@
 \title{アフィン三空間の log Calabi--Yau 開部分\\
 \large 単元写像の楕円型と輪型、三次曲面と点配置}
 \author{}
-\date{2026年12月22日\quad v0.3（研究草稿）}
+\date{2026年12月22日\quad v0.4（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -111,43 +111,7 @@ $a\ne0$ のときの $f=-a$ に限る。実際に直線を除く例がある。
 同型は Vieta 対合と有限個の線形変換からなり、それぞれ四次元と五次元の族が得られる。
 二直線型の特殊値で可能な全ての除去、ならびに輪型の一般の場合が残る。
 
-\subsection{先行研究との関係}
-Gross--Hacking--Keel \cite[Definition 1.1, Lemmas 1.2, 1.4]{Cluster} の条件は
-対数多重標準形式の空間を用い、余次元二以上の除去で変わらない。
-本稿の条件では、例えばトーラスから一点除くと定理\ref{th:holes}に反する。
-また $K_U$ の自明性だけなら全ての開部分が満たす。
-
-川又の準 Albanese 定理には Fujino \cite[Theorem 10.1]{Fujino} の証明を用いる。
-本稿の射影対の complexity は $3-\ell$ である。実際 $\operatorname{Cl}(U)=0$ なので、
-境界成分の自由群から $\operatorname{Cl}(Y)$ への全射の核が単元群の定数による商である。
-従って $\ell\ge2$ なら、有理連結性、指数一および fine complexity が一以下であることから
-Enwright--Li--Yáñez \cite[Theorem 6]{ELY} の cluster type の定理が適用できる。
-ここでは開多様体そのものの同型を判定するため、
-$\mathrm{SL}_2$ に関する研究草稿 \cite[第2--3節]{SLtwo} のトーラス作用と
-固定曲線の議論を使う。第\ref{sec:open}節と第\ref{sec:conic}節前半は同稿と共通の証明である。
-アフィン三空間では補題\ref{lem:puncture}で円錐曲線束の選択肢がさらに減る。
-
-超曲面補空間の同型では、Poloni \cite[Theorem 1.1]{Poloni} により
-$\A^3$ でも非同型な超曲面が同型な補空間を持ち得る。
-第\ref{sec:rigid}節の延長定理では無限遠の楕円曲線が決定的な役割を持つ。
-一方、第\ref{sec:reducible}節以降の分類では、与えられた開部分の同型が
-周囲に延びることを仮定せず、単元の一般ファイバーから多項式を復元する。
-
-Dubouloz--Kishimoto--Nagaoka \cite{DKN} は射影直線上の del Pezzo ファイブレーションへの
-$\A^3$ のコンパクト化を次数七を除く各次数で構成し、水平境界の一般ファイバーを調べている。
-本稿の楕円型では厳密な対数標準束の条件から出発し、両端を含む模型で次数を三に決め、
-全空間の Euler 数により単元写像の方程式まで復元する。
-第\ref{sec:ellbase}--\ref{sec:reconstruction}節では \cite[第11--13節]{SLtwo} の
-線織面の鎖と切断の構成を用い、零に通常三重点を許す場合も扱う。
-輪型では \cite[第5、8、10節]{SLtwo} の周期と整数モノドロミーの議論を適用し、
-二列の一方が一点だけの場合と Laurent 多項式の場合を含めて証明する。
-
-Markov 型曲面については Èl'-Huti \cite[Theorems 1, 2]{ElHuti} が三つの対合の生成する群と
-自己同型群を記述した。Kollár--Villalobos-Paz \cite[Paragraph 11]{KVP} は
-直線と円錐曲線の二つの節点からの対合も含めて Markov 型曲面を論じている。
-ここでは異なる二つの単元写像の一般点上の曲面を比較し、
-三次元の同型を決定する。また零の特異点の排除には、
-整数の巡回和が消滅格子の飽和に与える制約と交代トレースの非負性を併用する。
+\input{sections/literature}
 
 \input{sections/open}
 \input{sections/conic}

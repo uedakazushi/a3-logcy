@@ -124,3 +124,18 @@ $a=h(0,0)$、$A(y)=h(y,0)-a$、$B(z)=h(0,z)-a$ として $A(y)+B(z)+a$ を取る
 $g$ のいずれかの成分上で $h$ が定数なら、その値の符号を変えた $a'$ に対し
 $f-a'$ が可約となる。従って第一の場合の $P$ と第二の場合の $A,B$ は非定数である。
 これで定理\ref{th:reduction}を得た。
+
+\begin{remark}[平面曲線の分類を使う別証]
+\eqref{eq:plane-pluri}から $\bar\kappa(V)=0$ を得た段階で
+Kojima \cite[§6, Lemmas 6.2--6.5, Theorem 6.6]{Kojima20} を用いてもよい。
+二成分なら補集合がトーラスとなる場合、既約なら直線を一本補ってその場合に帰着する。
+座標変換と定数倍の後、$g=y^\epsilon H$、
+$H=y^kz+p(y)$ と書ける。ここで $\epsilon=0,1$、
+$k>0$ なら $p(0)\ne0,\ \deg p<k$、$k=0$ なら $\epsilon=1,\ p=0$ である。
+函数体の座標 $(y,H)$ を用いると定数倍を除いて
+\[
+                   \theta=y^{-k-\epsilon}dy\wedge d\log H .
+\]
+この平面の $y=0$ の一般点での極から $k+\epsilon\le1$ となるので
+$yz, yz-1$ だけが残る。この最後の段階で指定した形式の付値条件を使う。
+\end{remark}

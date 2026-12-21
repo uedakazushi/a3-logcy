@@ -1,0 +1,210 @@
+% !TeX root = ../a3-logcy.tex
+\subsection{比較する三つの条件}
+同じ開三次元多様体に対して、境界に何を要求するかで答えが変わる。
+Gross--Hacking--Keel \cite[Definition 1.1, Lemmas 1.2, 1.4]{Cluster} は
+全ての $m>0$ について対数多重標準形式の空間が、内部で消えない一つの体積形式の
+$m$ 乗で生成されることを要求する。この条件は余次元二以上の除去で変わらない。
+本稿では $Y\setminus B$ がちょうど $U$ であり、体積形式の因子がちょうど $-B$
+となる滑らかな射影 SNC 模型を要求する。例えばトーラスから一点を除くと
+定理\ref{th:holes}に反する。なお $K_U$ の自明性だけなら全ての開部分が満たす。
+
+この差はアフィンな例でも生じる。$f=x(yz-1)-(y-1)^2$ に対し、
+$(t,u,v)=(f,y,yz-1)$ は $D(f)$ 内の開トーラスの座標であり、
+$d\log t\wedge d\log u\wedge d\log v=dx\wedge dy\wedge dz/f$ は内部で消えない。
+従って上記の意味で log CY であるが、定理\ref{th:winding}は厳密性を排除する。
+
+さらに Liu \cite[Definitions 2.3--2.4, Theorem 1.4, §5]{Liu} は
+射影的な対数標準対、被約で豊富因子を台全体に持つ境界、
+$K_Y+B\sim_{\Q}0$ と klt な内部を用いて affine log CY を定義し、
+\[
+                D(xyz+x^2+y^2+z^2)
+\]
+そのものを研究している。三つの Vieta 対合が生成する部分群の special skeleton
+への作用が主題である。除去曲面は原点に通常二重点を持つ。これを許す対数標準模型が
+ある一方、定理\ref{th:markov}によれば、この開多様体の厳密な模型は存在しない。
+同定理の同型判定はこの場合にも適用できる。
+
+\subsection{単元階数と射影対の構造}
+$Y$ は有理で $\operatorname{Pic}^0(Y)=0$、また $\operatorname{Cl}(U)=0$ である。
+境界成分の自由群から $\operatorname{Cl}(Y)$ への全射の核は単元群の定数による商なので
+\[
+             c(Y,B)=3+\rho(Y)-\#\operatorname{Irr}(B)=3-\ell .
+\]
+Brown--McKernan--Svaldi--Zong \cite[Theorem 1.2, Corollary 1.3]{BMSZ} は
+$c\ge0$ を与え、$\ell=3$ では対がトーリックとなる。
+実際、得られるトーリック境界は $B$ を含み、差は有効かつ線形自明である。
+準 Albanese 写像は単元の基底で与えられる。川又の定理には
+Fujino \cite[Theorem 10.1]{Fujino} の証明を用いる。
+さらに Zhu \cite[Theorem 1.3]{Zhu} は射影的な対数標準 Calabi--Yau 対の
+klt 軌跡でこの写像の平坦性とファイバーの被約性・半対数標準性を示しており、
+最大階数の場合は \cite[Corollary 1.2]{ZhuII} からも従う。
+
+$\ell=2$ では指数一、有理連結かつ fine complexity が一以下なので
+Enwright--Li--Yáñez \cite[Theorems 2, 6]{ELY} により $Y$ は Fano type で、
+対は cluster type である。同論文 p.~3 の Theorem 6 直後には、
+$\Q$-factorial かつ complexity 一の場合の補集合のアフィン性と
+二つのトーラスによる余次元一までの被覆についても記述がある。
+アフィン性は同定理の結論とは別に述べられている。
+指数一、complexity 一なら $\Gm\hookrightarrow\operatorname{Aut}(Y,B)$
+が存在することも Enwright \cite[Theorem 18, §6.2]{Enwright} による。
+第\ref{sec:open}節では両単元を固定する作用を対数体積形式から作り、
+固定曲線に沿う留数によりアフィン性を直接証明する。
+さらに円錐曲線束の判別曲線を、周囲の $\A^3$ のホモロジーを使って制限し
+（補題\ref{lem:puncture}）、同型を判定する。
+
+$\ell=1$ では $c=2$ となる。Moraga--Yáñez \cite[Theorem 1.4]{MY} は
+Fano type の仮定のもとで、crepant 双有理モデルについて、次数二以下の被覆と
+ファイブレーションによる構造定理を与える。本稿ではこの仮定を置かず、
+元の開部分を保つ必要がある。例えば単元の非零可約ファイバーから
+$\A^3$ への作用の延長を得る第\ref{sec:reducible}節以降の議論では、
+同じアフィン化を持つ二つの開部分を区別する。
+
+\subsection{補空間問題と楕円型の逆問題}
+Blanc--Furter--Hemmig \cite[Theorem 1]{BFH} は平面の幾何既約曲線について
+補空間の同型が周囲に延びない場合の曲線を強く制限した。
+三次元では Poloni \cite[Theorem 1.1, Notation 2.1]{Poloni} により
+非同型な超曲面が同型な補空間を持ち得る。その反例の式
+$x^2y+z^2+xq(z^2)-c$ では $x\ne0$ の部分で $y$ をこの式の値で置き換えられる。
+補空間は稠密開集合 $\Gm^2\times\A^1_z$ を含み、厳密な log CY にはならない。
+実際、体積形式のこの開集合への制限は単元倍を除き二つの対数微分と $dz$ の積で、
+$z=\infty$ に二位の極がある。余次元二以上の除去後にも同じ議論が使える。
+
+第\ref{sec:rigid}節で、滑らかな幾何既約の反標準曲線を境界とする
+一般ファイバーの同型が射影対へ延長する部分は Kollár \cite[Lemma 18]{KLog}
+の特別な場合でもある。ここから単元値の反転を排除し、
+一般点で得た射影変換を定数化して、補空間の同型をアフィン線形に延長する。
+
+三次曲面 $S$ と無限遠平面 $H$ を使う鉛筆 $\langle S,3H\rangle$ の構成には
+Dubouloz--Kishimoto \cite[Proposition 6, Theorem 7]{DK}、
+Dubouloz--Kishimoto--Palka \cite[Theorem 1.1]{DKP}、
+Dubouloz--Kishimoto--Nagaoka \cite[Theorem 14, Propositions 15--17]{DKN}
+の研究がある。特に $S$ が整で $S\cap H$ が既約かつ $S$ の滑らかな部分にあれば、
+$3H$ を除く全メンバーを保つ $\A^3$ の Mori 完備化がある。
+これは $S$ のアフィン部分に二重点がある場合も含む。
+本稿で完備化するのは、さらに一つの有限ファイバーを除いた開部分である。
+第\ref{sec:ellbase}--\ref{sec:reconstruction}節では単元写像の両端を使い、
+楕円境界を持つという内在的条件から次数三を強制し、多項式座標と鉛筆を復元する。
+重み付き鉛筆との比較は第\ref{sec:reconstruction}節末を参照されたい。
+
+一般複素ファイバーの有理性は Kojima \cite[Theorem 4.2]{Kojima11} からも従う。
+一方、Pe{\l}ka--Ra{\'z}ny \cite[Theorem 1.1]{KojPR} の分類の仮定には
+複素数体上の階乗性と単元が定数だけであることが含まれる。
+本稿の階乗性は $\C(f)$ 上の一般点ファイバーについてのものである。
+例えば滑らかな三次曲面から滑らかな平面切断を除いた複素曲面の Picard 階数は
+$7-1=6$ であり、階乗性は幾何学的な一般ファイバーへ移らない。
+同プレプリントのパラメータの一意性と自己同型群の主張には
+次の注意があり、本稿の分類には用いない。
+
+\begin{remark}[二つの曲面表示の一致]\label{rem:pr}
+\cite[Theorems 1.1, 1.6(a)]{KojPR} の arXiv 第2版の記号を用いる。
+変数 $s$ のモニック多項式の組 $(1,s)$ と $(1,s-1)$ について
+\[
+                         S_{1,s}\simeq S_{1,s-1}
+\]
+である。実際、前者の環は $\C(x,y)$ の中で
+$x,y,U=(y-1)/x,V=(x-1)/y^2$ により生成される。後者の生成元は
+$x',y,U'=(y-1)/x',V'=(x'-1+y)/y^2$ である。
+函数体の同型 $x'=(1-y)/x$ の下で
+\[
+ x'=-U,\quad U'=-x,\quad V'=UV,\qquad V=(x-1)-x(1+y)V'
+\]
+となるから、二つの部分環は一致する。従って同版 Theorem 1.1 末尾の
+順序なし多項式対の一意性はこの場合に成立しない。
+
+また $S_{1,1}$ は $x=-u,\ y=-v$ とすると
+$vX=1+u,\ uY=1+v$ で与えられる。
+$(u,v,X,Y)\mapsto(v,Y,u,XY-1)$ は位数五の自己同型である。
+実際、二式を保ち、稠密な開集合で第一座標が順に
+$u,v,(1+v)/u,(1+u+v)/(uv),(1+u)/v,u,v$ と巡る。
+第二座標はその一つ先なので五乗は恒等である。
+これは \cite[Proposition 5.2]{BD} の位数十の二面体群の記述と合い、
+\cite[Theorem 1.6(a)]{KojPR} の同版の位数二という記述とは合わない。
+以上は指定した版の二つの主張に限った指摘であり、表示の存在には触れない。
+\end{remark}
+
+\subsection{一変数について一次の式と二列の点配置}
+$f=xg-h$ のとき、$t=f$ とすれば $D(f)$ の環は
+$\C[y,z,t^{\pm1}][(h+t)/g]$ となる。これは Kaliman--Zaidenberg
+\cite[Proposition 1.1]{KZ} のアフィン変形の構成である。
+平面への降下後の $g$ の候補には Kojima \cite[§6]{Kojima20} の平面曲線補集合の
+分類を適用できる。第\ref{sec:reduction}節では体積形式の極がさらに候補を絞る。
+
+第\ref{subsec:a3-periods}項の曲面 $W(R,T)$ は
+$uvw=C_R(u)+C_T(v)-1$ と書ける。
+Blanc--Dolgachev \cite[Theorem 1, Proposition 3.7]{BD} は二項式の場合の
+自己同型群を計算し、より一般に標準多角形対の間の双有理写像を分解した。
+Kollár--Villalobos-Paz \cite[Definition 16, Paragraphs 26--27, Theorem 28]{KVP} に
+一列の反転があり、両列が三次で共通定数項と最高次係数が単元なら、
+整域上で異なる曲面間も含めた同型の生成元が与えられている。
+第\ref{sec:axis}節で共通定数項は $a+t$ である。これは $\C(t)$ では単元だが、
+$a\ne0$ なら $\C[t^{\pm1}]$ では単元でない。特殊値 $t=-a$ での延長は別に必要になる。
+
+de Saint Germain--Zhang \cite[§2, Remark 2.9, Lemma 2.12]{SZ} も
+Mordell--Schinzel 曲面の吹上げ表示と四変数表示を扱っている。
+さらに同論文の超曲面 $x_0\cdots x_d=G(x_1,\ldots,x_d)$ の枠には
+本稿のアフィン三次元多様体の一部がそのまま入る。実際 $r=1/f$ を加えると
+\[
+       xyzr=1+r(A(y)+B(z)+a),\qquad pABr=1-rP(p)
+\]
+がそれぞれ二直線型と $V_P$ を表す。どちらも $r$ は自動的に可逆である。
+同論文 Propositions 2.5--2.6 の滑らかな場合の log CY 性と、
+本稿の厳密性および非アフィン型の判定を区別する必要がある。
+
+例外曲線の差の周期が二点の比を与えることは Gross--Hacking--Keel
+\cite[Proposition 2.9]{GHKmod}、管の積分と制限による周期の一致は
+Friedman \cite[Proposition 3.12]{Friedman} の理論に含まれる。
+完備対の Torelli 定理 \cite[Theorem 1.8]{GHKmod} では境界などの標識が効く。
+ここでは開曲面の同型から出発し、定数倍と反転を許して動く二列を比較する。
+各列が単項式から来るとき一般点の配置だけでは変動が見えず、
+特殊ファイバーや整数モノドロミーが必要になる。
+
+\subsection{三次式の無限遠、トーラスと対合}
+Ribeiro \cite[Theorem 3.4, Tables 1, 5, 6]{Ribeiro} は三変数三次式を
+無限遠の特異点により分類した。無限遠に沿って滑らかな場合、
+既約節点、直線と円錐曲線の横断和、三角形について一般ファイバーの
+第二 Betti 数は順に $7,6,5$ である。
+三角形の標準形と四孔球面の相対指標多様体については
+Goldman--Toledo \cite[Theorems 1--3]{GT} も参照されたい。
+
+体積形式を保つ双有理同値について Ducat \cite[Theorem 1.2, §3.4]{Ducat} は
+$\mathbb P^3$ の四次曲面対のうち coregularity が零または一の場合を記述した。
+特に定理\ref{th:markov}の滑らかな場合にはトーリックな双有理モデルがある。
+開トーラスの存在は別の問題である
+（\cite[Theorems 1.2--1.3]{EFM}、開トーラスを用いる \cite{KY} も参照）。
+実際、この場合の $D(f)$ は開三次元トーラスを含まない。
+無限遠平面と三次曲面の和は可約な指数一の境界であり、
+第\ref{sec:markov}節の crepant な吹上げで三重点を生じるので coregularity は零となる。
+三次曲面が無限遠に沿って滑らかであることから
+Alves da Silva--Figueroa--Moraga \cite[Theorems 2.9, 5.1, Proposition 5.7]{AFM}
+が適用できる。従って $(f,y,yz-1)$ または $(f,y,z)$ を開トーラス座標とする
+第\ref{sec:reduction}節の二族との区別は、滑らかな場合はこの定理からも分かる。
+
+三角形の場合の固定曲面の自己同型は Èl'-Huti \cite[Theorems 1, 2]{ElHuti}、
+Cantat--Loray \cite[Theorem 3.1]{CL} が扱っている。さらに Goldman--Neumann
+\cite[Proposition 3, Theorem 5.2]{GN} は変形を含めて一般ファイバーの
+拡大 $D_4$ 型の交叉行列と、三変数多項式そのものを保つ自己同型群を求めている。
+直線と円錐曲線の場合の直交格子 $D_5$ は Bergvall--Gounelas
+\cite[§5.1]{BG} にも現れる。この場合は直線を縮約することで
+Kollár \cite[Theorems 2, 36]{KLog} の次数四の節点境界の場合に帰着できる。
+本稿では異なる二つの多項式の補空間の同型から出発し、
+単元の変換 $t\mapsto c t^{\pm1}$ を含めて比較する。
+零ファイバーに特異点があるときの厳密な模型の排除には、これと別に
+消滅格子の飽和を調べる必要がある。
+
+\subsection{整数モノドロミーと証明の依存関係}
+交代トレースは A'Campo \cite[Théorèmes 1--3]{ACampo} の公式の開ファイバー版で、
+構成可能層を用いる方法には Matsui--Takeuchi \cite[Proposition 2.9]{MT} がある。
+垂直成分上の巡回被覆は Denef--Loeser \cite[§2.3]{DL} の構成に含まれる。
+反標準輪の補集合の整数モノドロミーと根部分格子については、負定値の輪を持つ
+Type III 退化を扱う Engel--Friedman \cite[Theorem 0.5, Definition 9.4]{EF} とも関連する。
+本稿では重複度 $m$ の垂直成分から来る類 $\alpha$ に対して、
+モノドロミー $T$ による巡回和 $(1+T+\cdots+T^{m-1})\alpha$ が
+根基の原始生成元になることを用いる。単なる有理係数でのトレースからは
+この整除条件を得られない。
+
+$\mathrm{SL}_2$ を周囲とする研究草稿 \cite{SLtwo} と共通の証明は、
+第\ref{sec:open}節と第\ref{sec:conic}節前半のトーラス作用・固定曲線（同稿第2--3節）、
+第\ref{sec:ellbase}--\ref{sec:reconstruction}節の線織面の鎖と切断（同稿第11--13節）、
+周期と巡回和の議論（同稿第5、8、10節）である。
+必要な論証を本稿にも記し、周囲のホモロジー、楕円型での零の通常三重点、
+一列が一点の配置、三次曲面の消滅格子に関する部分を区別する。
