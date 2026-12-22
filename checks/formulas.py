@@ -1,4 +1,4 @@
-"""v0.7 (2026-12-22). Exact checks of selected identities. Run without -O."""
+"""v0.8 (2026-12-22). Exact checks of selected identities. Run without -O."""
 from itertools import product
 from sympy import Matrix, cancel, diag, expand, eye, ones, symbols, zeros
 
