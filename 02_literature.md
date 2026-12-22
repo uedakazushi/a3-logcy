@@ -1,6 +1,6 @@
 # 先行研究と分類問題の対応
 
-2026-12-22 / v0.9
+2026-12-22 / v0.10
 
 [研究方針](00_research_plan.md)・[主原稿](papers/a3-logcy.tex)・[Introduction の文献比較と注意1.1](papers/sections/literature.tex)・[書誌](papers/references.bib)
 
@@ -19,9 +19,9 @@
 | §17–18 | Kollár の次数三の対合、Kollár–Villalobos-Paz の相反変換 | 既約節点型の射影的 SNC 模型の排除、相反変換の特殊値での正則性と商の特異性、除去曲線の軌道、三次表示の分類 |
 | §19–20 | Blanc–Dolgachev の五角形、Gross–Hacking–Keel のトーリック模型 | 曲面表示の同型と群、幾何学的単元・捩れ・境界の降下、第二 Betti 数一での環の復元 |
 | §21 | Harpaz の五角形の降下、二列曲面の相反変換、曲面の角の吹上げと縮約 | 中心曲線の端と整数巡回和を結ぶ復元。第二 Betti 数三以下での全空間の分類、四での模型と次数の制限 |
-| §22 | 曲面の相反変換、アフィン変形、平面曲線の交点数 | 三空間の三形式を使った位数の障害、中心の極位数の有限性、第二 Betti 数四の分類、(2,4) の十二候補の消去 |
+| §22 | 曲面の相反変換、アフィン変形、平面曲線の交点数 | 三空間の三形式を使った位数の障害、中心の極位数の有限性、第二 Betti 数四の分類、(2,4) の十二候補の消去、(1,5) の巡回商の捩れと横断切片のノルムによる決定 |
 | §23–24 | 曲面のトーリック模型、円錐曲線束の判別二重被覆 | 基礎体上での三分、非分裂型のアフィン性、無限遠から来る原始類と分岐値一定の場合の二表示 |
-| §25–27 | [Milnor, Singular Points of Complex Hypersurfaces](https://doi.org/10.1515/9781400881819), Theorems 2.10, 5.11, 6.5（局所円錐構造、近接ファイバー、球面の一点和）と §14,16 の比較対象 | 三角形の辺の類による階数の損失、符号付き置換と整数巡回和、定分岐での全次数の分類 |
+| §25–28 | [Milnor, Singular Points of Complex Hypersurfaces](https://doi.org/10.1515/9781400881819), Theorems 2.10, 5.11, 6.5（局所円錐構造、近接ファイバー、球面の一点和）と §14,16 の比較対象 | 三角形の辺の類による階数の損失、符号付き置換と整数巡回和、コンパクト台での特殊化による分岐値の変動の排除と全次数の分類 |
 
 原典の定理番号は以下で指定した版に従う。対象の一致、仮定を確かめた上での系、ここで追加した推論を分けた。[SL₂ 草稿](https://github.com/uedakazushi/sl2-logcy/tree/941937df53407b0f9ab85baf11e2d69edd89a8ec) との重複は主原稿 §1 末を参照。この草稿を外部文献による独立な検証には数えない。
 
@@ -121,7 +121,7 @@ AFM Theorem 1.3 は指数一・coregularity 零の三次元対から $(\mathbb P
 ### 平面曲線とアフィン変形
 
 - H. Kojima, *Some results on open algebraic surfaces of logarithmic Kodaira dimension zero*, J. Algebra **547** (2020), 238–261, [DOI](https://doi.org/10.1016/j.jalgebra.2019.11.021), [著者稿](https://www.researchgate.net/publication/336846109_SOME_RESULTS_ON_OPEN_ALGEBRAIC_SURFACES_OF_LOGARITHMIC_KODAIRA_DIMENSION_ZERO) §6, Lemmas 6.2–6.5 と Theorem 6.6。代数閉体上で $\bar\kappa(\mathbb A^2\setminus V(g))=0$ の被約曲線は、座標変換と定数倍の後 $g=y^\epsilon(y^m z+p(y))$。二成分なら $\epsilon=1,m\ge0$、既約なら $\epsilon=0,m\ge1$。$m>0$ で $p(0)\ne0,\deg p<m$、$m=0$ で $p=0$。**6.6 単独の仮定に注意**。同定理は二成分で補集合がトーラス、一成分の補集合の対数小平次元が $-\infty$ という場合を扱う。直前の補題群がこの場合に帰着し、既約の場合には直線を一本補う。同稿序論は標数零の先行分類として Iitaka (1983) と Aoki (2000) を挙げる。両者の原文は未照合。
-- Sh. Kaliman–M. Zaidenberg, *Affine modifications and affine hypersurfaces with a very transitive automorphism group*, [arXiv:math/9801076v2](https://arxiv.org/pdf/math/9801076), Proposition 1.1(a)–(c) と Theorem 1.1。$f=xg-h$ に対し $D(f)$ は $S=\mathbb C[y,z,t^{\pm1}]$ から作る $\operatorname{Spec} S[(h+t)/g]$。この環とブローアップのチャートの同一視はアフィン変形の標準構成に含まれる。単元写像で $t$ を復元し、その値ごとの中心を比較する部分には別の議論が要る。
+- Sh. Kaliman–M. Zaidenberg, *Affine modifications and affine hypersurfaces with a very transitive automorphism group*, [arXiv:math/9801076v2](https://arxiv.org/pdf/math/9801076), Proposition 1.1(a)–(c) と Theorem 1.1。$f=xg-h$ に対し $D(f)$ は $S=\mathbb C[y,z,t^{\pm1}]$ から作る $\operatorname{Spec} S[(h+t)/g]$。この環とブローアップのチャートの同一視はアフィン変形の標準構成に含まれる。単元写像で $t$ を復元し、その値ごとの中心を比較する部分には別の議論が要る。 同論文 Theorem 3.1 は変形前後の因子が位相多様体であることなどを仮定して整数ホモロジーを比較する。§22 の $uY=T^p$ は $p>1$ でこの仮定を満たさず、リンクの捩れから行列式の制約を得る。
 
 ### Mordell–Schinzel 型とクラスター曲面
 

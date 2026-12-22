@@ -1,4 +1,4 @@
-"""v0.8 (2026-12-22). Exact finite check for the split pair (2,4), §22."""
+"""v0.10 (2026-12-22). Exact finite check for the split pair (2,4), §22."""
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
