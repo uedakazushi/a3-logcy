@@ -1,4 +1,4 @@
-"""v0.8 (2026-12-22). Exact checks of selected identities. Run without -O."""
+"""v0.9 (2026-12-22). Exact checks of selected identities. Run without -O."""
 from itertools import product
 from sympy import Matrix, cancel, diag, expand, eye, ones, symbols, zeros
 
@@ -158,4 +158,41 @@ v0 = t0-A0-D*y0/2
 assert expand(p0**2-D*y0**2+2*(t0-A0)*y0-k*(s-a)
               -(p0**2+2*v0*y0-k*(s-a))) == 0
 print("Conic determinant and changes of coordinates checked.")
+# §§25-27. Coordinate change over C(t), discriminant and the toric refinement.
+A,B,C,alpha,beta,g,gamma,x,y,z,H = symbols("A B C alpha beta g gamma x y z H")
+F = 2*s*x*y+A*x**2+B*y**2+2*alpha*x+2*beta*y+H
+assert expand(A*F-((A*x+s*y+alpha)**2-(s**2-A*B)*y**2
+                    +2*(A*beta-s*alpha)*y+A*H-alpha**2)) == 0
+P = A*x**2+B*y**2+2*alpha*x+2*beta*y+H
+Z = -(C*z+2*x*y+2*gamma)/g
+assert cancel(g*Z**2+2*(x*y+gamma)*Z+C*P/g
+              -C*(P+2*(x*y+gamma)*z+C*z**2)/g) == 0
+h,mu,D,J,p,q=symbols("h mu D J p q")
+u,v=J*(p+mu*q),p-mu*q
+assert cancel(u*v+(mu**2-D)*(u-J*v)**2/(4*mu**2*J)-J*(p**2-D*q**2))==0
+Ns,Nx,Ny=[-Matrix.eye(3)[:,i] for i in range(3)]
+a=Matrix([0,1,1])
+# Determinants as polynomials in the half-degree. Both parities are symbolic.
+l=symbols("l")
+for odd in (False,True):
+    d=2*l+int(odd)
+    p=Matrix([2,d,d-2])/(1 if odd else 2)
+    q=Matrix([2,d-2,d])/(1 if odd else 2)
+    cones=[(Ns,Nx,Ny),(a,Ns,Ny),(a,Ns,Nx)]
+    if not odd:
+        m=(a+p+q)/2
+        cones.extend([(a,p,Ny),(a,q,Nx),(p,q,Nx),(p,Nx,Ny),
+                      (m,a,p),(m,a,q),(m,p,q)])
+    else:
+        m=(p+q)/4
+        cones.extend([(m,Nx,Ny),(m,p,Ny),(m,q,Nx)])
+        for e,n in ((p,Ny),(q,Nx)):
+            w=(a+e)/2
+            for j in (a,e):
+                cones.extend([(w,j,n),(w,j,m)])
+    for cone in cones:
+        assert all(entry.is_polynomial(l) and entry.as_numer_denom()[1]==1
+                   for vec in cone for entry in vec)
+        assert expand(Matrix.hstack(*cone).det()) in [-1,1]
+print("Conic scalings, flip, chart at infinity and all cone determinants checked.")
 print("All identity checks passed.")

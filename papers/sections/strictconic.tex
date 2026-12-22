@@ -1,0 +1,178 @@
+% !TeX root = ../a3-logcy.tex
+\section{一定分岐の場合の無限遠モノドロミー}\label{sec:conic-infty}
+
+\begin{theorem}\label{th:conic-infty}
+定理\ref{th:cycle-models}の第二の場合に
+補題\ref{lem:family-primitive}で規格化した $c$ が定数とする。
+厳密な log CY の仮定のもとで、定理\ref{th:constant-branch}の第二の表示は起こらず、
+第一の表示で $Q$ は定数である。従って多項式座標と単元の定数倍を選べば
+\begin{equation}\label{eq:conic-polynomial}
+           f=X^2+2sXY+Y^2+L(s)Y+H(s),\qquad
+           \deg L\le1,\quad \deg H=b-3 .
+\end{equation}
+特に $b=5,6$ ではそれぞれ定理\ref{th:markov}の三角形型、
+直線と円錐曲線の型に帰着し、厳密性と抽象同型を同定理で判定できる。
+\end{theorem}
+
+\subsection{符号付きの置換と周期}
+$n=b-1\ge4$ とする。一般の複素ファイバー $S$ に対し、命題\ref{prop:cycle-conic}の
+二辺のコンパクト化を取り、滑らかなファイバーを $C$、二重切断を $B$ と書く。
+定理\ref{th:structure}の双対性の完全列と命題\ref{prop:cycle-conic}から
+\begin{equation}\label{eq:conic-lattice}
+ 0\longrightarrow\Z\tau\longrightarrow H_2(S,\Z)\longrightarrow D_n
+   \longrightarrow0,\qquad H_1(S,\Z)=0
+\end{equation}
+を得る。実際、二辺の張る格子は原始的であり、曲面の単模格子からその双対への
+写像は全射である。二つの節点は区別されるから、節点のまわりの小トーラス $\tau$ は
+モノドロミーで固定される。このコンパクト化と円錐曲線束は底の非空開集合上に広げて用いる。
+
+可約な $n$ 本のファイバーから一成分 $E_i$ ずつを選び、
+$e_i=E_i-C/2$ と書く。$B\setminus C$ 上の座標を
+$z=s+\sqrt{s^2-1}$ とし、$E_i$ との交点での値を $z_i$ とする。
+他方の成分を選べば $(e_i,z_i)$ は $(-e_i,z_i^{-1})$ となる。
+従って $D_n$ 上のモノドロミーは判別式 $\delta$ の根の置換に、
+直線の交換を表す符号を付けたものである。根が $s=\pm1$ に一致するときは
+$z_i=z_i^{-1}$ なので直線そのものを追う。
+
+式\eqref{eq:cycle-resform}で $\gamma=1$ と規格化し、
+$\eta=d\log t\wedge\omega_t$ とする。
+$\omega_t=ds\wedge dy/p$ の $B$ での留数は符号を除き $d\log z$ である。
+実際、$1/y$ を法座標に取れば $p/y=z-s$ である。
+従って $\tau$ の向きを選んで $\int_\tau\omega_t=(2\pi i)^2$ とできる。
+$D_n$ の根 $e_i-e_j$ の任意の持ち上げ $\alpha$ に対して、全体の向きの約束を除き
+\begin{equation}\label{eq:conic-period}
+      \exp\left(\frac{1}{2\pi i}\int_\alpha\omega_t\right)
+               =(z_i/z_j)^{\pm1}
+\end{equation}
+となる。実際、$E_i,E_j$ から $B$ との交点の小円板を除き、
+両端を結ぶ $B\setminus C$ 上の道に沿った法円の管で差を閉じる。
+得られた類は $E_i-E_j$ を持ち上げる。曲線上の二形式は零であり、
+法円を縮めると管の積分は符号を除き $2\pi i\int_{z_j}^{z_i}d\log z$ に収束する。
+持ち上げの違いは $\tau$ の整数倍なので式を得る。
+成分の選び直しで全ての根を扱える。
+
+\subsection{無限遠の垂直成分への降下}
+$T$ を $t=\infty$ の正の一周のモノドロミーとし、
+第\ref{sec:winding}節の垂直成分 $D_i$、重複度 $m_i$、開部分 $V_i$ を
+$t$ の代わりに $1/t$ に対して取る。
+\begin{lemma}\label{lem:conic-centres}
+非負整数 $a_m=\sum_{i:m_i=m}\chi_c(V_i)$ に対し
+\begin{equation}\label{eq:conic-count}
+     2+\operatorname{Tr}(T^j\mid D_n\otimes\Q)=\sum_{m\mid j}m a_m
+                   \qquad(j\ge1)
+\end{equation}
+が成り立つ。$m>2$ ならば $H_2(S,\Z)$ に $a_m$ 個の類 $\alpha$ があり、
+各々が
+\begin{equation}\label{eq:conic-norm}
+   \alpha^2=-2,\qquad T^m\alpha=\alpha,\qquad
+       (1+T+\cdots+T^{m-1})\alpha=\pm\tau
+\end{equation}
+を満たす。異なる類の全ての移動は互いに直交する。
+\end{lemma}
+\begin{proof}
+トレースの等式は\eqref{eq:conic-lattice}、アフィン性、
+\eqref{eq:vertical-trace}による。各 $D_i$ について、第\ref{sec:winding}節の
+非負性と管の構成に必要な条件を二次拡大で調べる。
+\eqref{eq:cycle-resform}の拡大体 $\C(t,z,w)$ 上では体積形式は
+$d\log t\wedge d\log z\wedge d\log w$ であり、対合は
+\[
+      z\longmapsto z^{-1},\qquad
+      w\longmapsto -\delta/((s^2-1)w),\qquad t\longmapsto t .
+\]
+ここで $\delta$ は定理\ref{th:constant-branch}の表示で計算する。
+$\ord_{D_i}$ の延長は全て極だから、第\ref{sec:cubic}節により
+三変数に関する原始単項式付値である。
+延長が二つなら分岐指数も剰余次数も一であり、留数形式と
+$1/t$ の法方向の初項はその一つで計算できる。
+従って第\ref{sec:winding}節の原始指標基底の計算がそのまま成り立つ。
+
+延長 $v$ がただ一つなら $v(z)=0$ で、$z$ の剰余は超越的である。
+剰余体で対合は非自明なので分岐指数は一、$v(t)=-m_i$ である。
+$-\delta/(s^2-1)$ の $t$ に関する次数を $d$、最高次係数を $J(s)$ とすると
+$d=1,2$ のいずれかである。対合の式から $2v(w)=-d m_i$ を得るので、
+重みの原始性により $m_i\le2$ である。
+拡大体での剰余体は $\C(z,R)$、$R=t^{-d m_i/2}w^{m_i}$ の剰余に同じ字を用いた。
+実際、$t,w$ の重みの核の原始生成元がこの単項式である。
+留数は $\pm d\log z\wedge d\log R$ で、対合は $R\mapsto J(s)^{m_i}/R$ と作用する。
+$J(s)^{m_i}=P(z)P(1/z)$ を満たす有理函数 $P$ が存在する。
+一次因子 $s-a$ ごとに、$u+u^{-1}=2a$ を取れば
+$(z-u)(z^{-1}-u)=-2u(s-a)$ となるからである。
+$R$ を $R/P(z)$ に替えると留数の式は変わらず、対合は二座標をともに反転する。
+各座標 $x$ を $(x-1)/(x+1)$ に取り直せば同時符号変更だから、
+不変体は有理函数体である。また留数形式には降下後も無限個の極付値がある。
+上の対数二形式の原始単項式付値を制限すればよく、各制限の延長は高々二つである。
+
+以上より全ての $D_i$ は有理的で、留数の極付値は無限個である。
+第\ref{sec:winding}節と同じく、連結性と随伴から境界は有理曲線の輪であり、
+$\operatorname{Pic}(U)=0$ と $\operatorname{div}(1/t)$ により $V_i$ に完備曲線はない。
+従ってトーリック模型の中心数として $\chi_c(V_i)\ge0$ を得る。
+$m_i>2$ なら必ず延長が二つの場合で、法方向の巡回被覆の連結性と
+二重留数 $\pm1$ も原始指標基底の計算から従う。
+よって\eqref{eq:winding-alpha}の証明を適用できる。
+そこで用いる交叉形式の半負定値性と根基の原始周期は
+\eqref{eq:conic-lattice}とその直後で確認した。
+\end{proof}
+
+\subsection{判別式の根の極限}
+\begin{proof}[定理\ref{th:conic-infty}の証明]
+$\alpha$ が\eqref{eq:conic-norm}を満たし、$D_n$ での像が $e_i-e_j$ であるとする。
+$z_i/z_j$ が無限遠で有限非零の極限を持てば、その極限は原始 $m$ 乗根である。
+実際、判別式の根と直線を一価にする有限巡回被覆上で、比は有理型である。
+極限が有限非零なら小円板全体で対数を取れる。
+従って\eqref{eq:conic-period}により
+$\int_{T^k\alpha}\omega_t/(2\pi i)^2$ は $0\le k<m$ で同じ極限を持つ。
+ここでは一つの持ち上げを連続に移動しており、対数との差の整数は途中で変わらない。
+総和が $\pm1$ だから各極限は $\pm1/m$ である。
+
+第一の表示で
+\[
+   P_+=1+\ord_1 Q,\qquad P_-=1+\ord_{-1}Q,\qquad h=n-P_+-P_-
+\]
+と置く。$T$ は長さ $P_+,P_-$ の負の巡回と、$h>0$ なら長さ $h$ の正の巡回を持つ。
+ここで巡回の符号は一巡後の直線の交換の有無を表す。
+実際、$\epsilon=\pm1$ で $L(\epsilon)\ne0$ なら
+\[
+    1/t=\frac{(s^2-1)Q(s)}{(s^2-1)H_0(s)+L(s)^2/4}
+\]
+は位数 $P_\epsilon$ の零を持つ。この巡回を一巡すれば $s$ は
+$\epsilon$ のまわりを一周し、二直線は交換される。
+$L(\epsilon)=0$ なら $Q(\epsilon)\ne0$ であり、
+$s=\epsilon$ は固定された根で、$p^2=tQ(\epsilon)-H_0(\epsilon)$ の
+二直線が交換される。残りは $h>0$ なら $s=\infty$ に向かう。
+上の有理函数はそこで位数 $h$ の零を持ち、二重切断はそこで不分岐である。
+この最後の巡回では $z_i\to\infty$ となる成分を選んで符号なしの置換とする。
+
+長さ $r$ の負の巡回の $j$ 乗のトレースは
+$2r\,\mathbf1_{2r\mid j}-r\,\mathbf1_{r\mid j}$ である。
+$Q$ が非定数なら $m=2\max(P_+,P_-)>2$ であり、
+\eqref{eq:conic-count}の係数は約数に関する帰納法で一意だから
+\[
+                         a_m\ge 1+\mathbf1_{h=m}.
+\]
+一方、補題\ref{lem:conic-centres}の類の像は $\pm e_i\pm e_j$ である。
+両方の根が有限点に向かうなら $z_i,z_j$ の極限は $\pm1$ となり、
+上で示した原始 $m$ 乗根の条件に反する。
+従って正の巡回が存在し、巡回和が商で零であることから
+その巡回内の差 $e_i-e_j$ に限られる。実際、この巡回の座標和は $T$ 不変である。
+$T^m\alpha=\alpha$ より $h\mid m$ であり、
+$T^h\alpha-\alpha$ は $\tau$ の整数倍なので同じ等式により零となる。
+原始的な巡回和から $h=m$ を得る。しかし同じ正の巡回内の二つの差は、
+一方を移動して添字を少なくとも一つ共有させれば直交しない。
+従って $a_m\le1$ となり矛盾する。
+
+第二の表示では $\delta=(t-A(s))^2-k(s^2-1)(s-a)$ である。
+$n\ge4$ より $d=\deg A\ge2$、$n=2d$ となる。
+判別曲線の完備正規化で $s$ の極は唯一で位数二である。
+実際、$s$ 直線の二次拡大を与える三次式は無限遠で奇数位数の極を持つ。
+この点で $t-A(s)$ は位数三の極、$t$ は位数 $2d$ の極を持つ。
+従って $T$ は長さ $2d$ の正の巡回一つで、
+$z_i\sim 2s_i$ となる成分を選べる。式\eqref{eq:conic-count}より $a_{2d}=1$ である。
+必要な根は再び同じ正の巡回内の差である。
+ところが $A$ の最高次係数を $a_d$ とすれば $s_i^d/t\to 1/a_d$ だから、
+$z_i/z_j$ の極限は $d$ 乗根であり、原始 $2d$ 乗根ではない。
+この矛盾で第二の表示も消えた。
+
+残る場合には $t$ を消去し、$p=X+sY,\ y=Y$ とすれば
+\eqref{eq:conic-polynomial}となる。$b=5,6$ の帰着は
+命題\ref{prop:cycle-conic}の直後の規格化を複素定数で行えばよい。
+\end{proof}

@@ -543,3 +543,52 @@ $z(c^2-1)(d_0^2-1)(c-d_0)-1$ から生成されるイデアルの
 被約 Gr\"obner 基底も $\Q[z,c,d_0]$ 上で全て $\{1\}$ となる。
 これで全候補が排除された。最後の主張は $d+e=6$ と定理\ref{th:four-complete}による。
 \end{proof}
+
+\subsection{一方が一次のときの巡回商曲面}
+\begin{proposition}\label{prop:cyclic-modification}
+$d=1$ とし、相反変換をどちら向きに繰り返しても
+交わりが空にならないとする。$p\mid q$ ならば $p=1$ である。
+\end{proposition}
+\begin{proof}
+$v$ を定数倍して $P=T^p-v$ とし、$Y=P/u$ と置く。
+$Y\in R$ であり、
+\[
+ R[1/v]=\C[T,u,Y,1/v],\qquad v=T^p-uY .
+\]
+標的の三空間で $S=V(T^p-uY)$、もとの三空間で $E=V(v)$ とする。
+補集合が同型であり、三空間のコンパクト台コホモロジーは六次以外で消えるから、
+整数係数で $H_c^3(E)\simeq H_c^3(S)$ である。
+$S$ は $(x,y)\mapsto(xy,x^p,y^p)$ による $\A^2$ の巡回商であり、
+$p$ 乗根の群 $\mu_p$ は $(x,y)\mapsto(\zeta x,\zeta^{-1} y)$ で作用する。
+従って原点を除けば $\mathbb R_{>0}\times(S^3/\mu_p)$ である。
+球面上の作用は自由で向きを保ち、商の基本群は $\mu_p$ だから、Poincaré 双対性より
+\[
+ H_c^3(S)\simeq H^2(S^3/\mu_p,\Z)
+          \simeq H_1(S^3/\mu_p,\Z)\simeq\Z/p\Z .
+\]
+
+いま $q=lp$ とし、$Q(T,u)=\sum_{i=0}^e c_i(T)u^i$ と書く。
+$u$ を $Y$ に替えたときの根の位数も非負なので $\mu_j\le p$ であり、
+$l\le e$ かつ $\ord_T c_i\ge q-ip$ である。そこで
+\[
+ g=\sum_{i\ge l}c_i(T)u^{i-l}
+   +\sum_{i<l}\frac{c_i(T)}{T^{p(l-i)}}Y^{l-i}
+       \in\C[T,u,Y]
+\]
+と置く。$S$ の $u\ne0$ 上で $g=Q/u^l$ となる。
+$W=g/v$ は $v$ を逆にしても $u$ を逆にしても正則なので $R$ に属し、
+\[
+ R=\C[T,u,Y,W]/\bigl((T^p-uY)W-g\bigr)
+\]
+が成り立つ。実際、右辺は $v$ が $g$ を割らないので整であり、
+$v$ を逆にすると左辺に一致する。$u$ を逆にしたときも
+$g-Q/u^l$ が $v$ で割れるため、補題\ref{lem:split-ring}によって一致する。
+また $g(0,0,Y)$ の $Y^l$ の係数は $c_0/T^q=1$ だから、
+右辺で $u=v=0$ の部分は余次元二以上である。
+従って超曲面の $S_2$ 性と左辺における $u,v$ の互いに素なことから等号が従う。
+
+よって $E$ は曲線 $\Gamma=V(v,g)\subset S$ と $\A^1_W$ の直積である。
+従って $H_c^3(E)\simeq H_c^1(\Gamma,\Z)$ に捩れはない。
+実際、曲線の一点コンパクト化の一次の被約コホモロジーに普遍係数定理を使えばよい。
+上で得た巡回群と比較して $p=1$ を得る。
+\end{proof}

@@ -32,7 +32,7 @@
 \title{アフィン三空間の log Calabi--Yau 開部分\\
 \large 三次表示と一変数について一次の表示の分類}
 \author{}
-\date{2026年12月22日\quad v0.8（研究草稿）}
+\date{2026年12月22日\quad v0.9（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,6 +51,8 @@
 第二 Betti 数が四以下の場合に三空間の座標を復元する。
 一般点上では分裂トーリック模型を持つ場合と、二重切断を持つ円錐曲線束、
 節点反標準曲線を持つ del Pezzo 曲面に分かれる。後二者では開部分がアフィンとなる。
+円錐曲線束では二重切断の分岐値が規格化後に一定となる場合を全次数で分類し、
+第二 Betti 数五なら必ずそのような射影があることを示す。
 一般の輪型の全空間の分類は未完である。
 \end{abstract}
 
@@ -162,11 +164,30 @@ $\C(t)$ 上定義されることを、系\ref{cor:hexagon}は $b_2(S)=2$ の
 交わりが常に空でない場合の極位数の最小の組と零の上の消滅位数は有限通りに絞れる
 （命題\ref{prop:finite-weights}）。分裂トーリック模型がなければ
 $U=D(f)$ であり、円錐曲線束または次数三以下の del Pezzo 曲面が現れる。
-円錐曲線束の二重切断の分岐値を規格化し、これが一定のときには
-三空間上で二種類の方程式に帰着する（定理\ref{th:constant-branch}）。
-$b_2(S)=5$ のときは、次数 $(3,3)$ に加え、$(2,4)$ の場合にも
-二直線型を得る（定理\ref{th:quartic-centers}、有限計算を含む）。
-従ってこの Betti 数で残るのは $(1,5)$ と円錐曲線束の場合である。
+
+\subsection{二重切断から得られる任意次数の族}
+円錐曲線束の無限遠に二点を持つ二重切断では、底の座標 $s$ の原点を分岐値の中点に取る。
+有限の $t$ で $s$ の付値を零に揃えると、二つの分岐値の平方 $c$ は多項式になる。
+$c$ が定数なら、座標と単元の定数倍を選んで
+\[
+ f=p^2-(s^2-1)y^2+L(s)y+H(s),\qquad
+       \deg L\le1,\qquad d=\deg H=b_2(S)-3\ge2
+\]
+と書ける。定理\ref{th:constant-branch}の二表示のうち、実際に残るものを
+無限遠での符号付き置換と整数周期から選び出すのが定理\ref{th:conic-infty}である。
+定理\ref{th:conic-poly}によれば厳密性は除去曲線がなく
+$\delta_f(s,0)=(s^2-1)H(s)+L(s)^2/4$ が重根を持たないことに同値である。
+$d\ge4$ の同型判定にはこの一変数多項式を定数倍と $s$ の符号変更を除いて取ればよい。
+$d=2,3$ は第\ref{sec:markov}節の二型になる。
+
+$b_2(S)=5$ では、三つの射影のいずれかで分岐値が一定となる
+（定理\ref{th:varying-reduction}）。三角形の頂点に孤立特異点が現れるごとに、
+局所モノドロミーの不変部分が少なくとも一次元生じる。
+これを三空間の Euler 数で制限する。
+従ってこの Betti 数では、円錐曲線束の場合は三角形型で尽くされる。
+分裂トーリック模型では次数 $(3,3)$ と $(2,4)$ の場合に
+二直線型を得る（定理\ref{th:four-complete}、\ref{th:quartic-centers}）。
+残るのは分裂型 $(1,5)$ である。
 一般の $b_2(S)\ge5$ での三空間上の式の復元とその分類は未完である。
 
 \input{sections/literature}
@@ -197,6 +218,9 @@ $b_2(S)=5$ のときは、次数 $(3,3)$ に加え、$(2,4)$ の場合にも
 \input{sections/weights}
 \input{sections/cycle-models}
 \input{sections/cycle-family}
+\input{sections/varying}
+\input{sections/strictconic}
+\input{sections/conicpoly}
 
 \bibliographystyle{alpha}
 \bibliography{references}
