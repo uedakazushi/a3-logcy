@@ -1,4 +1,4 @@
-"""v0.10 (2026-12-22). Exact checks of selected identities. Run without -O."""
+"""v0.12 (2026-12-22). Exact checks of selected identities. Run without -O."""
 from itertools import product
 from sympy import Matrix, cancel, diag, expand, eye, ones, symbols, zeros
 
@@ -195,4 +195,79 @@ for odd in (False,True):
                    for vec in cone for entry in vec)
         assert expand(Matrix.hstack(*cone).det()) in [-1,1]
 print("Conic scalings, flip, chart at infinity and all cone determinants checked.")
+# Sections 29 and 30. These are independent checks of selected equalities,
+# not a bound on the degrees in the proof.
+from fractions import Fraction
+from itertools import combinations
+from math import gcd, lcm
+
+for g in range(2, 21):
+    J = ones(g, g)
+    C = eye(g) - J/g
+    assert C * C.T + J/g == eye(g)
+    assert (C * ones(g, 1)).is_zero_matrix
+    for r0 in range(1, g):
+        if gcd(r0, g) == 1:
+            assert all((r0 * j) % g != 0 for j in range(1, g))
+
+# Check the chord estimate in Lemma 29.5 against discrete minimisation.
+def square_bound(d, p):
+    k = p // d
+    return (2*k+1)*p - d*k*(k+1)
+
+for d in range(1, 30):
+    for p in range(60):
+        k, rem = divmod(p, d)
+        assert square_bound(d, p) == (d-rem)*k*k + rem*(k+1)**2
+for p in range(2, 100):
+    for d, q in ((1, 2*p+1), (2, p+1)):
+        assert square_bound(d, p) + q*Fraction(p*p+p%2, 2*p) < p*q
+print("Expanded Gram blocks through 20 and selected slope inequalities checked.")
+
+# The Dynkin numbering is the one defined by the geometric basis, not
+# necessarily that of other tables. Compute the simple roots in the plane
+# blowup lattice and also enumerate the roots by successive reflections.
+expected = {
+    6: ([4,10,18,10,4,6], [12,9,7,9,12,11], 72),
+    7: ([4,12,24,15,8,3,7], [17,11,8,10,13,18,14], 126),
+    8: ([4,14,30,20,12,6,2,8], [23,13,9,11,14,19,29,17], 240),
+}
+for r, (cofactors, polar, size) in expected.items():
+    d, p = 9-r, r-3
+    U = eye(r+1)
+    roots = [U[:, j]-U[:, j+1] for j in range(1, r)]
+    roots.append(U[:, 0]-U[:, 1]-U[:, 2]-U[:, 3])
+    R = Matrix.hstack(*roots)
+    A = R.T * diag(-1, *([1]*r)) * R
+    assert A.det() == d
+    K = A.inv()
+    coeff = A.tolist()
+    todo = [tuple(map(int, v)) for v in eye(r).tolist()]
+    orbit = set(todo)
+    while todo:
+        w = todo.pop()
+        for i in range(r):
+            new = list(w)
+            new[i] -= int(sum(u*v for u,v in zip(coeff[i], w)))
+            new = tuple(new)
+            if new not in orbit:
+                orbit.add(new)
+                todo.append(new)
+    assert len(orbit) == size
+    assert [A.minor_submatrix(i,i).det() for i in range(r)] == cofactors
+    assert [d*K[i,i] for i in range(r)] == cofactors
+    assert [2*sum(K[i,:])/K[i,i] for i in range(r)] == polar
+    assert [sum(max(0, w[i]) for w in orbit)/K[i,i] for i in range(r)] == polar
+    assert [i+1 for i,n in enumerate(cofactors) if n == 6*p] == [3]
+    assert [i+1 for i,n in enumerate(polar) if n == r+1] == [3]
+    assert list(K[:,2]/K[2,2]) == [Fraction(1,3), Fraction(2,3), 1] + [
+        Fraction(j,p) for j in reversed(range(1,p))] + [Fraction(1,2)]
+    # For the two coordinate exponents and (1,1,1) the primitive
+    # plane normal has constant term lcm(a,b), computed by a cross product.
+    for a,b in combinations((p,3,2),2):
+        P,Q,H = Matrix([a,0,0]),Matrix([0,b,0]),ones(3,1)
+        normal = (Q-P).cross(H-P)
+        volume = gcd(*map(int, normal))
+        assert volume == gcd(a,b) and P.dot(normal)/volume == lcm(a,b)
+    print("E%d, %d roots, cofactors %s, poles %s" % (r, size, cofactors, polar))
 print("All identity checks passed.")
