@@ -1,6 +1,6 @@
 # 先行研究と分類問題の対応
 
-2026-12-22 / v0.14
+2026-12-22 / v0.15
 
 [研究方針](00_research_plan.md)・[主原稿](papers/a3-logcy.tex)・[Introduction の文献比較](papers/sections/literature.tex)・[曲面表示の照合（付録B）](papers/sections/pr-isom.tex)・[書誌](papers/references.bib)
 
@@ -207,4 +207,8 @@ J. Kollár, [Log K3 surfaces with irreducible boundary](https://arxiv.org/abs/24
 
 - Dolgachev–Iskovskikh, [Finite subgroups of the plane Cremona group](https://sites.lsa.umich.edu/idolga-new/wp-content/uploads/sites/1467/2024/08/manin09.pdf), §6.1, Lemma 6.1。幾何基底の変更と Weyl 群の同一視を命題29.3で使用。
 - Etingof–Oblomkov–Rains, [Generalized double affine Hecke algebras of rank 1 and quantized Del Pezzo surfaces](https://arxiv.org/pdf/math/0406480), v3, pp.41–43。掲載誌は Adv. Math. 212 (2007), 749–796, [DOI](https://doi.org/10.1016/j.aim.2006.11.008)。ページ番号は arXiv 版に従う。E₆, E₇, E₈ の曲面の係数と基本指標の明示的な対応がある。本稿は標識付きのトーラス商を吹上げから導出し、個々の指標の式や番号付けには依存しない。
-- [Ebeling, Theorems 2, 3](https://arxiv.org/pdf/1905.12435) は局所特異点の鏡映と整数基底。大域への移行には補題29.9で相対ホモロジーと球外の自明化が必要。[Matsui–Takeuchi, Theorem 3.6(i)](https://arxiv.org/pdf/0809.3149) は無限遠で非退化な比較鉛筆に使用。これだけから厳密な族の係数の定数性は従わない。
+### 第23・29節の適用条件
+
+- [Gross–Hacking–Keel, Proposition 1.3](https://arxiv.org/pdf/1106.4977v3) は、有理的な反標準輪の対に角の吹上げを加えてからトーリック模型を取れるという主張である。第14・29節では開層を変えずにこの操作を行う。完備曲線がないこと、内部吹上げ中心の数、被覆の連結性や周期の原始性は原典の命題そのものではない。
+- [Ebeling, Theorems 2, 3](https://arxiv.org/pdf/1905.12435) の局所 Milnor 格子での整数消滅基底・Picard–Lefschetz 公式を再確認した。第29節で全空間の可縮性と境界に沿う自明化を要するのは、これらの局所結果を一般アフィンファイバー全体へ移すためである。
+- [Matsui–Takeuchi, Theorem 3.6(i), (3.8)–(3.9)](https://arxiv.org/pdf/0809.3149) は Newton 多面体の座標部分空間ごとの面の格子距離と体積を使う。比較鉛筆は convenient（全座標軸に交わる）かつ無限遠で非退化であり、条件 (*) を満たす。三角形と辺の寄与には逆符号が付く。厳密な族にこの公式を直接当てはめているのではない。

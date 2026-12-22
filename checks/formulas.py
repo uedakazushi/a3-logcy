@@ -195,7 +195,7 @@ for odd in (False,True):
                    for vec in cone for entry in vec)
         assert expand(Matrix.hstack(*cone).det()) in [-1,1]
 print("Conic scalings, flip, chart at infinity and all cone determinants checked.")
-# Sections 29 and 30. These are independent checks of selected equalities,
+# Sections 23 and 29. These are independent checks of selected equalities,
 # not a bound on the degrees in the proof.
 from fractions import Fraction
 from itertools import combinations
@@ -210,7 +210,7 @@ for g in range(2, 21):
         if gcd(r0, g) == 1:
             assert all((r0 * j) % g != 0 for j in range(1, g))
 
-# Check the chord estimate in Lemma 29.5 against discrete minimisation.
+# Check the chord estimate in Lemma 23.5 against discrete minimisation.
 def square_bound(d, p):
     k = p // d
     return (2*k+1)*p - d*k*(k+1)
