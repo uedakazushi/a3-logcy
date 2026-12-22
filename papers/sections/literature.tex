@@ -34,11 +34,22 @@ $Y$ は有理で $\operatorname{Pic}^0(Y)=0$、また $\operatorname{Cl}(U)=0$ �
 Brown--McKernan--Svaldi--Zong \cite[Theorem 1.2, Corollary 1.3]{BMSZ} は
 $c\ge0$ を与え、$\ell=3$ では対がトーリックとなる。
 実際、得られるトーリック境界は $B$ を含み、差は有効かつ線形自明である。
-準 Albanese 写像は単元の基底で与えられる。川又の定理には
-Fujino \cite[Theorem 10.1]{Fujino} の証明を用いる。
-さらに Zhu \cite[Theorem 1.3]{Zhu} は射影的な対数標準 Calabi--Yau 対の
-klt 軌跡でこの写像の平坦性とファイバーの被約性・半対数標準性を示しており、
-最大階数の場合は \cite[Corollary 1.2]{ZhuII} からも従う。
+
+準 Albanese 写像 $\alpha:U\to\Gm^\ell$ は単元の基底で与えられ、
+川又の定理 \cite[Theorem 10.1, Corollary 10.2]{Fujino} により優勢で一般ファイバーは既約である。
+$\bar\kappa=0$ かつ対数不正則数が次元に等しい滑らかな多様体について、
+Mendes Lopes--Pardini--Tirabassi \cite[Theorem A, Corollary B]{MPT} および
+Fujino らによる訂正 \cite[Theorem 1.1, §3]{FMPT} から、準 Albanese 写像は
+双有理で底の余次元二以上の集合を除いて固有となる。特にアフィンならトーラスである。
+本稿では当初 $U$ は準アフィンであり、この系を使うにはアフィン性の証明を要する。
+
+射影的な対数標準 Calabi--Yau 対の klt 軌跡に対しては
+Zhu \cite[Theorems 1.2--1.4]{Zhu} が準 Albanese 写像の余次元一での全射性、
+平坦性およびファイバーの被約性・半対数標準性を示した。
+ここでの klt 軌跡は $U$ であり、除去した $f=0$ の特異点はこの定理からは分からない。
+最大階数で対自身がトーリックであることは \cite[Corollary 1.2]{ZhuII} からも従う。
+同論文 Theorem 1.1 の有限被覆後の積分解には底の余次元二以上を除く固有性が必要である。
+$\ell<3$ のとき、準アフィンな正次元の一般ファイバーは固有になり得ない。
 
 $\ell=2$ では指数一、有理連結かつ fine complexity が一以下なので
 Enwright--Li--Yáñez \cite[Theorems 2, 6]{ELY} により $Y$ は Fano type で、
@@ -53,22 +64,69 @@ $\Q$-factorial かつ complexity 一の場合の補集合のアフィン性と
 さらに円錐曲線束の判別曲線を、周囲の $\A^3$ のホモロジーを使って制限し
 （補題\ref{lem:puncture}）、同型を判定する。
 
+\paragraph{階数二で既知の構造定理から得られる表示}
+実際、cluster type のチャートからアフィン化の方程式までは次のように導ける。
+余次元二以上の部分を除いたトーラス $T^\circ\subset T=\Gm^3$ を $U$ に開埋め込みする。
+$\operatorname{Cl}(U)=0$ と単元の完全列より、$U\setminus T^\circ$ の素因子は一つ $E$ で、
+単元の基底 $p,h$ に $\ord_E A=1$ の指標を加えると $T$ の指標基底になる。
+体積形式はトーラス上の対数幾何種数が一なので、定数倍を除き
+$\eta=d\log p\wedge d\log h\wedge d\log A$ である。
+$E$ 上の留数が零なので $(p,h)(E)$ は稠密でない。像が一点なら、
+$p-p_0,h-h_0$ がともに一般点で $A$ で割れ、$\eta$ に零点が生じる。
+従って像の閉包は既約曲線 $F(p,h)=0$ である。その一般点の近傍で底の局所座標を
+$s,F$ として $B'=F/A$ とおけば、$\eta$ は単元倍を除き
+$ds\wedge dB'\wedge dA$ に等しい。従って $B'|_E$ は曲線の函数体上超越的で、
+Laurent 多項式 $\sum a_i(p,h) A^i$ の $E$ での位数は
+$\min_i(\ord_F a_i+i)$ となる。実際、最低位の係数は $B'|_E$ の異なる冪の和なので相殺しない。
+負の指数 $i$ に対し $F^{-i}\mid a_i$ を課せばよいから、正規性により
+\[
+ \Gamma(U,\mathcal O)=\C[p^{\pm1},h^{\pm1},A,B']/(AB'-F).
+\]
+この段階ではまだ $F=0$ が適当な指標座標で $h=P(p)$ となることは分からない。
+
+\paragraph{階数一と双有理模型}
 $\ell=1$ では $c=2$ となる。Moraga--Yáñez \cite[Theorem 1.4]{MY} は
-Fano type の仮定のもとで、crepant 双有理モデルについて、次数二以下の被覆と
-ファイブレーションによる構造定理を与える。本稿ではこの仮定を置かず、
-元の開部分を保つ必要がある。例えば単元の非零可約ファイバーから
-$\A^3$ への作用の延長を得る第\ref{sec:reducible}節以降の議論では、
-同じアフィン化を持つ二つの開部分を区別する。
+Fano type、指数一、$c=2$ の仮定のもとで、crepant 双有理モデルについて
+cluster type の対からの次数二以下の有限 crepant 被覆を持つ場合と、
+strict conic fibration の列とトーリック対上の相対次元二の束を持つ場合を扱っている。
+本稿では $Y$ に Fano type を仮定しない。
+
+crepant 双有理モデルでの complexity の最小値を $c_{\mathrm{bir}}$ とする。
+指数一のとき、$c_{\mathrm{bir}}=0$ は座標超平面を境界とする射影空間との
+crepant 双有理同値と同値である \cite[Theorem 1.6]{MM}。
+さらに三次元で coregularity 零（dlt 模型上に零次元の対数標準中心が存在）
+ならば、Moraga \cite[Theorems 1.2--1.3]{Moraga} により
+$c_{\mathrm{bir}}\in\{0,2,3\}$ であり、標準トーリック対の $\mathbb P^{3-c_{\mathrm{bir}}}$ へ
+crepant contraction を持つ模型がある。従って階数一でこの仮定を満たすときは
+$c_{\mathrm{bir}}\le c=2$ より $0,2$ の二通りに限られる。後者の底は $\mathbb P^1$ であるが、
+その射と元の $U$ の単元写像との関係は別に調べる必要がある。
+
+\paragraph{三空間への作用の延長}
+第\ref{sec:reducible}節では単元の非零可約ファイバー $f-a=pq$ から作用を作り、
+$\A^3$ へ延長する。ここで Stein 分解後の曲線が対数的一般型となる場合の排除に
+対数小平次元の加法公式 \cite[Theorem 6.1]{Fujino} を使う。
+$\A^3$ 上の乗法群作用は Koras--Russell の定理で線形化できる
+（証明の予告 \cite{KKMR} と \cite[Theorem 4.1]{Kaliman} を参照）。
+この定理は作用の延長後に適用できる。指定した $p,q$ の平面における
+固定曲線のグラフ表示や、同じアフィン化を持つ二つの開部分の区別には
+第\ref{sec:reducible}--\ref{sec:holes}節の議論が必要になる。
 
 \subsection{補空間問題と楕円型の逆問題}
 Blanc--Furter--Hemmig \cite[Theorem 1]{BFH} は平面の幾何既約曲線について
-補空間の同型が周囲に延びない場合の曲線を強く制限した。
+補空間の同型が周囲に延びなければその曲線がアフィン直線の開部分となることを示した。
 三次元では Poloni \cite[Theorem 1.1, Notation 2.1]{Poloni} により
 非同型な超曲面が同型な補空間を持ち得る。その反例の式
 $x^2y+z^2+xq(z^2)-c$ では $x\ne0$ の部分で $y$ をこの式の値で置き換えられる。
 補空間は稠密開集合 $\Gm^2\times\A^1_z$ を含み、厳密な log CY にはならない。
 実際、体積形式のこの開集合への制限は単元倍を除き二つの対数微分と $dz$ の積で、
 $z=\infty$ に二位の極がある。余次元二以上の除去後にも同じ議論が使える。
+
+射影三空間では Blanc--Poloni--Van Santen \cite[Theorems A, C]{BPVS} が
+既約な超曲面一枚ずつを除いた補空間を比較した。一方が三次曲面ならば
+補空間の同型から二曲面の区分同型と滑らかさの同値が従い、
+非有理な三次曲面ならば射影同値も従う。
+本稿の三次式で除くのは三次曲面と無限遠平面の和で、既約性の仮定から外れる。
+また、曲面の射影同値が分かっても、与えられた補空間の同型が延びるかという問題は残る。
 
 第\ref{sec:rigid}節で、滑らかな幾何既約の反標準曲線を境界とする
 一般ファイバーの同型が射影対へ延長する部分は Kollár \cite[Lemma 18]{KLog}
@@ -82,15 +140,34 @@ Dubouloz--Kishimoto--Nagaoka \cite[Theorem 14, Propositions 15--17]{DKN}
 の研究がある。特に $S$ が整で $S\cap H$ が既約かつ $S$ の滑らかな部分にあれば、
 $3H$ を除く全メンバーを保つ $\A^3$ の Mori 完備化がある。
 これは $S$ のアフィン部分に二重点がある場合も含む。
+\cite[Theorem B]{DKN} は次数一から六の del Pezzo ファイブレーションで
+任意の整平面三次曲線を水平境界のある閉ファイバーに実現する。
+一方、上の三次鉛筆の場合には有限パラメータ全体で切断が一定である。
+
+二次曲面ファイブレーションでは Nagaoka \cite[Theorems 1.3, 1.7, 1.8]{NagaokaQ}
+が一ファイバーと因子を除いたアフィンホモロジー三胞体を $\A^3$ と同定し、
+境界の双有理変換を調べた。また \cite[Problem 1.1, Theorem 1.1]{NagaokaF} は、
+可縮なアフィン三次元多様体の滑らかな Fano 完備化で
+$b_2=2$、$K_V+D_1+D_2\sim0$ となる $V$ の変形型を扱う。
+$D_1+D_2$ の SNC 性は仮定されず、内部が $\A^3$ ならば
+$\bar\kappa(\A^3)=-\infty$ なのでこの境界は SNC になり得ない。
+
 本稿で完備化するのは、さらに一つの有限ファイバーを除いた開部分である。
 第\ref{sec:ellbase}--\ref{sec:reconstruction}節では単元写像の両端を使い、
 楕円境界を持つという内在的条件から次数三を強制し、多項式座標と鉛筆を復元する。
+この逆向きの議論では、被約 SNC 対に対する lc-trivial fibration の
+モジュライ部分のネフ性 \cite[Definition 3.2, Theorem 3.6]{FG} を底の曲線上の次数評価に、
+相対基点自由定理と相対消滅定理 \cite[Theorems 4.5.5, 3.2.9]{FujinoKV} を
+それぞれ境界の縮約と切断の持上げに使う。
 重み付き鉛筆との比較は第\ref{sec:reconstruction}節末を参照されたい。
 
 一般複素ファイバーの有理性は Kojima \cite[Theorem 4.2]{Kojima11} からも従う。
-一方、Pe{\l}ka--Ra{\'z}ny \cite[Theorem 1.1]{KojPR} の分類の仮定には
+対数小平次元零の滑らかな階乗的アフィン曲面で単元が定数だけのものについては、
+Freudenburg--Kojima--Nagamine \cite[Theorem 5.1]{FKN} が
+二例に限るとした Gurjar--Miyanishi の主張に対して無限系列の例を与えた。
+Pe{\l}ka--Ra{\'z}ny \cite[Theorem 1.1]{KojPR} の分類の仮定には
 複素数体上の階乗性と単元が定数だけであることが含まれる。
-本稿の階乗性は $\C(f)$ 上の一般点ファイバーについてのものである。
+定理\ref{th:structure}の階乗性は $\C(f)$ 上の一般点ファイバーについてのものである。
 例えば滑らかな三次曲面から滑らかな平面切断を除いた複素曲面の Picard 階数は
 $7-1=6$ であり、階乗性は幾何学的な一般ファイバーへ移らない。
 同論文のプレプリントのパラメータの一意性と自己同型群の主張には
@@ -120,20 +197,35 @@ $u,v,(1+v)/u,(1+u+v)/(uv),(1+u)/v,u,v$ と巡る。
 第二座標はその一つ先なので五乗は恒等である。
 これは \cite[Proposition 5.2]{BD} の位数十の二面体群の記述と合い、
 \cite[Theorem 1.6(a)]{KojPR} の同版の位数二という記述とは合わない。
-以上は指定した版の二つの主張に限った指摘であり、表示の存在には触れない。
+第\ref{sec:pr-isom}節で、この表示を持つ曲面の同型と自己同型を全次数で決定する。
+表示の存在部分は使わず、第\ref{sec:pentagon}節では位数十の群の作用を利用する。
 \end{remark}
 
 \subsection{一変数について一次の式と二列の点配置}
 $f=xg-h$ のとき、$t=f$ とすれば $D(f)$ の環は
 $\C[y,z,t^{\pm1}][(h+t)/g]$ となる。これは Kaliman--Zaidenberg
 \cite[Proposition 1.1]{KZ} のアフィン変形の構成である。
-平面への降下後の $g$ の候補には Kojima \cite[§6]{Kojima20} の平面曲線補集合の
-分類を適用できる。第\ref{sec:reduction}節では体積形式の極がさらに候補を絞る。
+平面への降下後の $g$ の候補には Kojima \cite[§6, Lemmas 6.2--6.5, Theorem 6.6]{Kojima20}
+の平面曲線補集合の分類を適用できる。対数小平次元零のとき、被約な $g$ は
+座標変換と定数倍により $y^\epsilon(y^m z+p(y))$ となる。
+ここで $\epsilon=0,1$、$m\ge0$ で、$m=0$ なら $\epsilon=1,p=0$、
+$m>0$ なら $p(0)\ne0,\deg p<m$ である。
+同論文 Theorem 6.6 は二成分の特定の場合の定理で、既約の場合には
+直線を補うなどの準備が要る。標数零の先行研究として同論文の序論は
+Iitaka（1983年）とAoki（2000年）を挙げている。ここでは上記の §6 を用いる。
+第\ref{sec:reduction}節では体積形式の極がさらに候補を絞る。
 
 第\ref{subsec:a3-periods}項の曲面 $W(R,T)$ は
 $uvw=C_R(u)+C_T(v)-1$ と書ける。
-Blanc--Dolgachev \cite[Theorem 1, Proposition 3.7]{BD} は二項式の場合の
-自己同型群を計算し、より一般に標準多角形対の間の双有理写像を分解した。
+$C_R=1+u^n,C_T=1+v^m$ のとき、Blanc--Dolgachev
+\cite[Theorem 1, Propositions 3.7, 7.1]{BD} は自己同型群を決定し、
+順序なし次数対による分類を与えた。標準多角形対の間の双有理写像の分解はより一般に成り立つ。
+Rupel \cite[(2.1), Theorem 2.4 とその証明]{Rupel} はモニックな相反多項式に対し
+一般化クラスター代数を連続する四変数で生成する。任意の点配置から来る多項式は
+相反性を満たすとは限らない。Mandel \cite[Theorems 4.4, 4.7, §5.4]{Mandel} の
+階数二クラスター多様体の分類は変形を許しており、各列の点の位置を固定した同型判定には
+さらに不変量が必要となる。
+
 Kollár--Villalobos-Paz \cite[Definition 16, Paragraphs 26--27, Theorem 28]{KVP} に
 一列の反転があり、両列が三次で共通定数項と最高次係数が単元なら、
 整域上で異なる曲面間も含めた同型の生成元が与えられている。
@@ -167,41 +259,105 @@ Ribeiro \cite[Theorem 3.4, Tables 1, 5, 6]{Ribeiro} は三変数三次式を
 三角形の標準形と四孔球面の相対指標多様体については
 Goldman--Toledo \cite[Theorems 1--3]{GT} も参照されたい。
 
+\paragraph{トーラスのチャートと開トーラス}
+Enwright--Figueroa--Moraga \cite[Theorems 1.2, 1.3]{EFM} によれば、
+指数一で $c_{\mathrm{bir}}=0$ ならトーラスの開部分と同型な有限個のアフィン開集合で
+内部を余次元一まで覆える。cluster type ならばトーラスから余次元二以上を除いた
+チャートで足りる。同論文 Theorem 1.3(4) でトーラス全体を使う場合の仮定は
+$\Q$-factorial Fano であり、Fano type より強い。
+Corti \cite[Definitions 1--4, Theorem 23]{Corti} も余次元二以上の不定性を許し、
+mutation で得られる有限個のチャートを扱う。
+開トーラスの存在を仮定する Keel--Yu \cite{KY} の定理を使うにはこの差が重要である。
+
 体積形式を保つ双有理同値について Ducat \cite[Theorem 1.2, §3.4]{Ducat} は
 $\mathbb P^3$ の四次曲面対のうち coregularity が零または一の場合を記述した。
+どちらも $\mathbb P^1\times\mathbb P^2$ 上の
+$\{0,\infty\}\times\mathbb P^2+\mathbb P^1\times E$ という境界で表せ、
+順に $E$ は座標三角形または滑らかな平面三次曲線である。
 特に定理\ref{th:markov}の滑らかな場合にはトーリックな双有理モデルがある。
-開トーラスの存在は別の問題である
-（\cite[Theorems 1.2--1.3]{EFM}、開トーラスを用いる \cite{KY} も参照）。
-実際、この場合の $D(f)$ は開三次元トーラスを含まない。
+それでもこの場合の $D(f)$ は開三次元トーラスを含まない。
 無限遠平面と三次曲面の和は可約な指数一の境界であり、
 第\ref{sec:markov}節の crepant な吹上げで三重点を生じるので coregularity は零となる。
 三次曲面が無限遠に沿って滑らかであることから
 Alves da Silva--Figueroa--Moraga \cite[Theorems 2.9, 5.1, Proposition 5.7]{AFM}
 が適用できる。従って $(f,y,yz-1)$ または $(f,y,z)$ を開トーラス座標とする
 第\ref{sec:reduction}節の二族との区別は、滑らかな場合はこの定理からも分かる。
+境界が二成分の場合の判定は Moraga--Oda \cite[Theorem 1.3(1)]{MO} にも述べられている。
+なお \cite[Theorem 1.3]{AFM} により、指数一・coregularity 零の三次元対で
+$(\mathbb P^1,0+\infty)$ への crepant fibration があり、
+両端の逆像が境界に含まれれば、cluster type と底上の cluster type は同値である。
+この応用には単元写像の完備化が上の条件を満たすことを調べる必要がある。
+
+逆にトーラスのチャートがあっても $\A^3$ への開埋め込みが存在するとは限らない。
+例えば Ducat \cite[Lemma 4.1, Proposition 4.2]{Lyness} の
+$U_{\lambda,\mu}$ は三つの座標平面上の中心を吹き、平面の狭義変換を除いて得られる。
+$\lambda=1$ または $\mu=1$ では内部に節点がある。他の場合、各中心の一般点の上では
+対応する座標だけが一位で消える。従ってトーラス上の単項式が全体の単元になるのは
+定数の場合に限る。もし $\A^3$ の開部分なら補集合は余次元二以上で、
+アフィン性より全空間に等しい。しかしトーラス座標の対数微分の積は
+三つの例外因子に沿って零も極も持たない。実際、中心を局所的に $x=h=0$ とすると
+$d\log x\wedge dh$ は $h=xh'$ で $dx\wedge dh'$ となる。
+ゆえに三空間の標準体積形式もこの積の定数倍となる。対数微分の積はどの因子的付値でも
+高々単純極なので、標準体積形式が無限遠で四位の極を持つことに反する。
+
+\paragraph{固定曲面の同型と族の同型}
 
 三角形の場合の固定曲面の自己同型は Èl'-Huti \cite[Theorems 1, 2]{ElHuti}、
-Cantat--Loray \cite[Theorem 3.1]{CL} が扱っている。さらに Goldman--Neumann
+Cantat--Loray \cite[Theorem 3.1]{CL} が扱っている。
+三つの Vieta 対合は自由積を生成し、その指数は高々 $24$ である。
+Perepechko \cite[Theorem 3.3, Remark 3.8]{Perepechko} は
+$x^2+y^2+z^2-xyz=c$ の場合に双対グラフを用いた証明を与えた。
+Abboud \cite[Theorems A, B]{Abboud} によれば、有理曲線の輪で完備化される
+滑らかなアフィン曲面で自己同型群が非初等的なら、トーラスまたは Markov 型になる。
+これらは固定された曲面についての結果である。
+
+Goldman--Neumann
 \cite[Proposition 3, Theorem 5.2]{GN} は変形を含めて一般ファイバーの
 拡大 $D_4$ 型の交叉行列と、三変数多項式そのものを保つ自己同型群を求めている。
-直線と円錐曲線の場合の直交格子 $D_5$ は Bergvall--Gounelas
+反標準三角形と $D_4$ の関係は Colombo--van Geemen--Looijenga
+\cite[§§4--5]{CvGL} にも、直線と円錐曲線の場合の直交格子 $D_5$ は Bergvall--Gounelas
 \cite[§5.1]{BG} にも現れる。この場合は直線を縮約することで
-Kollár \cite[Theorems 2, 36]{KLog} の次数四の節点境界の場合に帰着できる。
+Kollár \cite[Theorems 2, 36, Paragraph 23]{KLog} の次数四の節点境界の場合に帰着できる。
+実際、縮約後の二次曲線の像は分裂節点を持つ既約な反標準曲線となる。
+異なる曲面間でも標的の二つの Geiser 型対合で調整すれば対の同型に延びる。
+節点を吹き直した三次曲面上では、この二つの対合は直線と二次曲線の交点からの
+射影に対応する Vieta 対合である。
+既約節点三次曲線を境界に持つ次数三の場合には、同論文 Theorem 2(2.2) により
+追加の対合は一つとなる。
 本稿では異なる二つの多項式の補空間の同型から出発し、
 単元の変換 $t\mapsto c t^{\pm1}$ を含めて比較する。
 零ファイバーに特異点があるときの厳密な模型の排除には、これと別に
-消滅格子の飽和を調べる必要がある。
+第\ref{sec:markov}節では消滅格子の飽和を調べる。
+第\ref{sec:nodal}節の既約節点型では、無限遠における超豊富性を用いる。
+Kollár の定理は開曲面の同型を扱い、三次元でのこの障害は別に調べる必要がある。
 
 \subsection{整数モノドロミーと証明の依存関係}
 交代トレースは A'Campo \cite[Théorèmes 1--3]{ACampo} の公式の開ファイバー版で、
-構成可能層を用いる方法には Matsui--Takeuchi \cite[Proposition 2.9]{MT} がある。
+構成可能層を用いる方法には Matsui--Takeuchi \cite[Proposition 2.9, (3.28)--(3.36)]{MT} がある。
+本稿では水平境界を除いた直像を使うので、水平成分が一つでも通る層では
+局所トーラスに円因子が残り交代トレースが消えることを確かめる。
 垂直成分上の巡回被覆は Denef--Loeser \cite[§2.3]{DL} の構成に含まれる。
+Achinger--Ogus \cite[pp.~3--4]{AO} の対数的近接サイクルの設定には
+射の飽和性が仮定されており、特性モノイドの写像が
+$\mathbb N\to\mathbb N,\ 1\mapsto m>1$ となる一般点にはそのまま適用できない。
+
+境界の位相については Kollár--Xu \cite[Paragraph 33]{KX} により、
+指数一の射影的 dlt 対で三次元かつ最大交叉ならば双対複体は二次元球面となる。
+Harder \cite[Theorem 1.1(1)]{Harder} は SNC log CY 対で
+最深の交叉層の近くの小トーラスへの制限により
+有理コホモロジーの最高重み部分を検出した。
 反標準輪の補集合の整数モノドロミーと根部分格子については、負定値の輪を持つ
 Type III 退化を扱う Engel--Friedman \cite[Theorem 0.5, Definition 9.4]{EF} とも関連する。
+同論文では中心ファイバーが被約で、根基による商上のモノドロミーは自明である。
+三次曲面の場合には輪の交叉形式は不定値で、この商上にも有限位数の作用が残り得る。
+
 本稿では重複度 $m$ の垂直成分から来る類 $\alpha$ に対して、
 モノドロミー $T$ による巡回和 $(1+T+\cdots+T^{m-1})\alpha$ が
 根基の原始生成元になることを用いる。単なる有理係数でのトレースからは
-この整除条件を得られない。
+この整除条件を得られない。これに組み合わせる低階数の格子の指数評価、
+すなわち最小ベクトルで生成された格子で独立な最小ベクトルの極大系が張る部分格子の指数は
+階数三以下で一、階数四と五で高々二という評価は Martinet
+\cite[Theorem 3.2 とその証明]{Martinet} からも得られる。
 
 $\mathrm{SL}_2$ を周囲とする研究草稿 \cite{SLtwo} と共通の証明は、
 第\ref{sec:open}節と第\ref{sec:conic}節前半のトーラス作用・固定曲線（同稿第2--3節）、

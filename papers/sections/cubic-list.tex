@@ -1,0 +1,62 @@
+% !TeX root = ../a3-logcy.tex
+\subsection{三次表示の全リスト}
+
+\begin{theorem}\label{th:cubic-list}
+ある多項式座標で補集合の因子的部分の被約方程式が次数三以下となる
+厳密な log CY 開部分の同型類は次の表で尽くされる。
+各行では参照先の根の条件と同型関係を課す。異なる行に重複はない。
+\[
+\begin{array}{c|l|l}
+\ell & \text{アフィン化とパラメータの範囲} & \text{非アフィン型がある条件}\\ \hline
+3 & \Gm^3 & \text{なし}\\
+2 & U_P,\quad \deg P\le2 & \text{なし}\\
+1 & V_P,\quad \deg P\le3 & \text{常にある}\\
+1 & \text{定理\ref{th:cubic}の楕円型} & \text{なし}\\
+1 & X_P,\quad \operatorname{supp}P\subset[-3,3] & (*)\\
+1 & \text{定理\ref{th:axis}の二列},\quad 2\le d,e\le3 & a\ne0\\
+1 & \text{定理\ref{th:markov}の二族で }V(f)\text{ が滑らか} & \text{なし}
+\end{array}
+\]
+$(*)$ は $P$ が反転を許して通常の多項式で、定数項が非零となることをいう。
+非アフィン型は存在すれば各アフィン化につき一種類である。
+\end{theorem}
+
+\begin{proof}
+被約方程式を $F$ とする。体積形式は素因子ごとに高々一位の極を持ち、
+$\A^3$ の座標環の階乗性から $H\Omega/F$（$H$ は多項式）と書ける。
+無限遠平面での極が高々一位だから $\deg F\ge3+\deg H$ である。
+従って $\deg F=3$ かつ $H$ は定数であり、
+命題\ref{prop:cubic-branches}の平面切断の議論は可約な $F$ にも使える。
+
+$\ell=3$ は定理\ref{th:conic}による。$\ell=2$ なら $F=pq$ で $p$ は一次式、
+$q$ は既約二次式である。無限遠で直線 $p_1=0$ と二次部 $q_2=0$ が二点で横断する。
+従って $p$ を座標に取り、他の二座標について二次部分を $AB$ として
+$p$ の一次以下の式で平行移動すれば $q=AB+R(p)$、$\deg R\le2$ となる。
+$R$ は零多項式でなく、$p$ を可逆にして一方の変数を $p$ の冪倍することで
+$R$ の原点での零を除ける。残る多項式 $P$ の重根は
+第\ref{sec:conic}節の固定曲線の議論で排除される。実際、$p,q$ と
+$\Omega/(pq)$ から得る作用は $A,B$ の重みが $1,-1$ のもので、
+固定曲線の各非零根の端で、$q$ の零の位数は一である。
+
+以下 $\ell=1$ とし $F=f$ と書く。可約ファイバーがあれば $f-a=pq$ と書ける。
+ここで $p$ は一次式で $q$ は二次式であり、後者の既約性は要らない。
+同じ二次部分の計算から $f=pAB+P(p)$、$P=a+pR$、$\deg P\le3$ となる。
+この表示での根の単純性は第\ref{sec:reducible}節末の固定曲線の計算から従う。
+実際、$dp\wedge dq$ に対応する作用の固定曲線はここでも $A=B=0$ である。
+存在と同型判定は定理\ref{th:linear}、\ref{th:fill}による。
+
+可約ファイバーがなければ命題\ref{prop:cubic-branches}を使う。
+射影閉包が無限遠に沿って滑らかな場合は定理\ref{th:cubic}、\ref{th:rigid}、
+\ref{th:markov}、\ref{th:nodal}で決まる。残る場合には
+$f=xg(y,z)-h(y,z)$ で $g$ の二次部が相異なる二直線の積である。
+従ってアフィン変換と定数倍で $g=yz-1$ または $yz$ とできる。
+$h$ を $g$ で割って混合項を除く操作は $x$ の平行移動で実現でき、
+剰余の次数は三以下である。両標準形における非定数性は全ファイバーの既約性から従う。
+一方の列が一次なら第\ref{sec:axis}節の変換で $X_P$ に移す。
+これで表の次数制限を得る。非零根の条件は定理\ref{th:winding}、
+同型判定は定理\ref{th:recovery}、\ref{th:axis}、非アフィン型の網羅性は
+定理\ref{th:noholes}、\ref{th:axis-holes}による。
+逆に表の範囲では各標準形の式自体が次数三を与え、各節の構成が適用できる。
+行の区別には単元階数、可約ファイバー、定理\ref{th:structure}の根基と
+定理\ref{th:axis}、\ref{th:markov}の格子の比較を使えばよい。
+\end{proof}

@@ -1,4 +1,4 @@
-"""v0.4 (2026-12-22). Exact checks of selected identities. Run without -O."""
+"""v0.5 (2026-12-22). Exact checks of selected identities. Run without -O."""
 from itertools import product
 from sympy import Matrix, cancel, diag, expand, eye, ones, symbols, zeros
 
@@ -75,4 +75,46 @@ for rank, expected in [(4, [5, 8, 9]), (5, [6, 10, 12])]:
         determinants.append(form.det())
     assert determinants == expected
     print("rank", rank, "two-row determinants", determinants)
+
+# §17. The double cover and the bound on the two branches.
+nodal = x**3 + y**3 + x*y*z + z**2 + u*x**2 + b*y**2 + p*x + q*y + r*z + d
+zp = -z-x*y-r
+assert expand(nodal.subs(z, zp)-nodal) == 0
+assert expand(z*zp - nodal.subs(z, 0) + nodal) == 0
+for c0 in range(3, 101):
+    assert 3*(c0//2)*(c0-c0//2) <= c0*(c0-1)
+
+# §18. The reflection for a degree-one row. Both variables are
+# expressed over the polynomial ring, using cancellation before composition.
+from sympy import Poly
+for e in range(1, 7):
+    B = z**e + sum((j+1)*z**j for j in range(1, e))
+    u0 = x*z-1
+    T = y*u0-B
+    J = cancel(x**e*(T+B.subs(z,1/x)))
+    up = cancel(J/u0)
+    z1 = cancel((1+up)/x)
+    y1 = cancel((T+B.subs(z,z1))/up)
+    assert Poly(y1,x,y,z).as_expr() == y1
+    assert expand(y1*(x*z1-1)-B.subs(z,z1)-T) == 0
+    assert expand(z1.subs({y:0,z:0})+sum((j+1)*x**(e-j-1) for j in range(1,e))) == 0
+E = symbols("E")
+D, M = E**2-3*E+1, E*(E-1)*(E-3)
+assert expand(D**2-(E-2)*M) == 1
+assert cancel(D-(E-2)-M/E) == 0
+
+# §§19-20. Truncated inverse and recovery of the polynomial coordinates.
+for n in range(1, 11):
+    Q = 1+sum((j+1)*y**j for j in range(1,n+1))
+    def reverse_jet(poly):
+        values = [1]
+        for j in range(1,n+1):
+            values.append(-int(j == 1)-sum(poly.coeff(y,k)*values[j-k] for k in range(1,j+1)))
+        return sum(c0*y**j for j,c0 in enumerate(values))
+    assert reverse_jet(reverse_jet(Q)) == Q
+A, P, W = symbols("A P W")
+T = P*(A*W-1)-W
+B, Q = A*P-1, A*W-1
+assert expand(B*Q-1-T*A) == expand(P*Q-T-W) == 0
+print("Nodal cubic, reflection (degrees 1-6), jets and pentagon checked.")
 print("All identity checks passed.")
