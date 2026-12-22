@@ -32,7 +32,7 @@
 \title{アフィン三空間の log Calabi--Yau 開部分\\
 \large 三次表示と一変数について一次の表示の分類}
 \author{}
-\date{2026年12月22日\quad v0.10（研究草稿）}
+\date{2026年12月22日\quad v0.11（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,7 +54,7 @@
 二重切断を持つ円錐曲線束の場合を全次数で分類する。
 第二 Betti 数 $b\ge7$ ではその同型類はアフィン直線上の相異なる $b-1$ 点の集合を
 同時符号変更で割ったものに対応する。
-一般の輪型の全空間の分類は未完である。
+分裂トーリック模型は全次数で一変数について一次の表示を持つ。残るのは節点 del Pezzo 型である。
 \end{abstract}
 
 \section{Introduction}
@@ -209,8 +209,15 @@ Laurent 多項式型に帰着する（定理\ref{th:quintic-complete}）。
 これらの証明には有理数体での有限計算を含む。
 円錐曲線束の三角形型を合わせた四つの型を定理\ref{th:five-complete}にまとめる。
 
-完全分類に向けて残るのは、輪型で全ての $f-a$ が既約の場合のうち、
-$b_2(S)\ge6$ の分裂トーリック模型と $b_2(S)=7,8,9$ の del Pezzo 型である。
+\subsection{二中心の任意次数での復元}
+定理\ref{th:all-split}は分裂トーリック模型の場合を全て一変数について
+一次の表示に帰着する。ここでは上の有限計算を使わない。
+二つの中心を同時に横断する切片の交点行列を、特殊ファイバーの
+$A$ 型特異点の消滅球面により分解する。節点を持つ切片は高々一つの成分で生じ、
+導手の貼り合わせにより二種類の局所方程式が得られる。
+巻数と交点行列の整数性を合わせると、中心の位数の分布が
+補題\ref{lem:small-spread}の狭い範囲に入り、行列式の値と矛盾する。
+従って完全分類に向けて残るのは $b_2(S)=7,8,9$ の del Pezzo 型である。
 
 \input{sections/literature}
 
@@ -244,6 +251,7 @@ $b_2(S)\ge6$ の分裂トーリック模型と $b_2(S)=7,8,9$ の del Pezzo 型�
 \input{sections/strictconic}
 \input{sections/conicpoly}
 \input{sections/conic-classification}
+\input{sections/split-rigidity}
 
 \bibliographystyle{alpha}
 \bibliography{references}

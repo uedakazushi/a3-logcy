@@ -1,6 +1,6 @@
 # 先行研究と分類問題の対応
 
-2026-12-22 / v0.10
+2026-12-22 / v0.11
 
 [研究方針](00_research_plan.md)・[主原稿](papers/a3-logcy.tex)・[Introduction の文献比較と注意1.1](papers/sections/literature.tex)・[書誌](papers/references.bib)
 
