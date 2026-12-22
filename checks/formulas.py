@@ -1,4 +1,4 @@
-"""v0.5 (2026-12-22). Exact checks of selected identities. Run without -O."""
+"""v0.6 (2026-12-22). Exact checks of selected identities. Run without -O."""
 from itertools import product
 from sympy import Matrix, cancel, diag, expand, eye, ones, symbols, zeros
 
@@ -117,4 +117,11 @@ T = P*(A*W-1)-W
 B, Q = A*P-1, A*W-1
 assert expand(B*Q-1-T*A) == expand(P*Q-T-W) == 0
 print("Nodal cubic, reflection (degrees 1-6), jets and pentagon checked.")
+# §21. The exceptional multiplicities at a double root of the cubic.
+from sympy import rem
+r, w = symbols("r w")
+for i, result in [(0,(w+1)*(w**2-2*w-1)), (1,w*(w**2-w-1)), (4,(w-1)**2*(w+1))]:
+    remainder = rem(r**i*(r-1)**(4-i), r**2+(w-1)*r+w**2-w, r)
+    assert expand(remainder.coeff(r,1) - result) == 0
+print("Cubic divided differences checked.")
 print("All identity checks passed.")

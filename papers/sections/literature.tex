@@ -201,6 +201,21 @@ $u,v,(1+v)/u,(1+u+v)/(uv),(1+u)/v,u,v$ と巡る。
 表示の存在部分は使わず、第\ref{sec:pentagon}節では位数十の群の作用を利用する。
 \end{remark}
 
+\paragraph{五角形の降下と全空間の復元}
+Harpaz \cite[Theorem 1.0.3, Proposition 3.4.5]{Harpaz} は標数零の体上で、
+幾何学的 Picard 群が零で del Pezzo コンパクト化を持つ ample log K3 曲面を調べた。
+次数五の del Pezzo 曲面の五角形への Galois 作用により、位数十の二面体群を
+$D_5$ と書くと同型類は $H^1(k,D_5)$ で分類される。
+自明な類の方程式は $(xy-1)z=x-1$ である。
+これは第\ref{sec:pentagon}節の五角形の曲面そのものである。
+実際 $x=-u,\ y=-Y,\ z=-X$ と置けば $xy-1=v$ である。
+ここでの問題は $k=\C(t)$ 上で何が起こるかである。
+幾何学的 Picard 群の消滅を第二 Betti 数から導き、有限点の付値を使って
+捻りを排除し、さらに各有限点を越えて三変数多項式環の座標を構成する。
+第\ref{sec:split-model}節では、幾何学的 Picard 群の階数が一、二の場合にも
+分裂トーリック曲面上の模型を構成し、中心の閉点の次数と
+その閉包が失う点を使って三次元の表示に戻す。
+
 \subsection{一変数について一次の式と二列の点配置}
 $f=xg-h$ のとき、$t=f$ とすれば $D(f)$ の環は
 $\C[y,z,t^{\pm1}][(h+t)/g]$ となる。これは Kaliman--Zaidenberg
@@ -231,6 +246,11 @@ Kollár--Villalobos-Paz \cite[Definition 16, Paragraphs 26--27, Theorem 28]{KVP}
 整域上で異なる曲面間も含めた同型の生成元が与えられている。
 第\ref{sec:axis}節で共通定数項は $a+t$ である。これは $\C(t)$ では単元だが、
 $a\ne0$ なら $\C[t^{\pm1}]$ では単元でない。特殊値 $t=-a$ での延長は別に必要になる。
+第\ref{sec:axis-holes}節では相反変換を反復したときの係数の整性を示し、
+相対豊富因子の切断で得られる局所環の滑らかさを用いて、除ける曲線を決定する。
+第\ref{sec:split-model}節では三次元の標準形を仮定せず、二閉点の変換によって
+中心曲線上の指標の極位数に漸化式を得る。
+次数の積が四のときにはこの漸化式と無限遠の整数巡回和を組み合わせる。
 
 de Saint Germain--Zhang \cite[§2, Remark 2.9, Lemma 2.12]{SZ} も
 Mordell--Schinzel 曲面の吹上げ表示と四変数表示を扱っている。

@@ -32,7 +32,7 @@
 \title{アフィン三空間の log Calabi--Yau 開部分\\
 \large 三次表示と一変数について一次の表示の分類}
 \author{}
-\date{2026年12月22日\quad v0.5（研究草稿）}
+\date{2026年12月22日\quad v0.6（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -48,7 +48,7 @@
 さらに無限遠が既約節点三次曲線で射影閉包がそこで滑らかな場合を排除し、
 補集合の因子的部分が三次以下で書ける場合の分類を得る。
 任意次数では輪型の幾何学的一般ファイバーの単元と Picard 群を制限し、
-第二 Betti 数一の場合に三空間の座標を復元する。一般の輪型は未完である。
+第二 Betti 数が三以下の場合に三空間の座標を復元する。一般の輪型は未完である。
 \end{abstract}
 
 \section{Introduction}
@@ -140,8 +140,18 @@ $f=a+x(yz-1)-y$ となることまで示す。証明は有限点での付値と�
 命題\ref{prop:pentagon-boundary}は水平境界の辺と節点が全て
 $\C(t)$ 上定義されることを、系\ref{cor:hexagon}は $b_2(S)=2$ の
 一般点ファイバーの方程式を与える。
-未分類の可能性が残るのは $b_2(S)\ge2$ で、三次表示も一変数について一次の表示も
-与えられていない輪型である。一般点上の表示を三次元の多項式座標へ戻すことが課題になる。
+
+第\ref{sec:split-model}節で、この記述を三次元の分類に結び付ける。
+一般点ファイバーが $\C(t)$ 上の分裂トーリック曲面の境界を吹いて得られれば、
+中心は二つの閉点である。二つの閉点の次数の積が四以下ならば、
+一変数について一次の表示を構成できる（定理\ref{th:split-finite}、\ref{th:split-four}）。
+特に $b_2(S)\le3$ では模型の存在も示され、全てが定理\ref{th:cubic-list}の表に入る
+（系\ref{cor:small-betti}、定理\ref{th:three}）。
+$b_2(S)=4$ でも模型の存在を示し、未決の範囲を次数 $(2,3)$ の中心に絞る
+（命題\ref{prop:four}）。
+従って一般分類に向けて残るのは $b_2(S)\ge4$ で、三次表示も一変数について一次の表示も
+与えられていない輪型である。水平境界が分裂するだけで
+分裂トーリック曲面上の模型が得られるとは仮定できない。
 
 \input{sections/literature}
 
@@ -167,6 +177,7 @@ $\C(t)$ 上定義されることを、系\ref{cor:hexagon}は $b_2(S)=2$ の
 \input{sections/cubic-list}
 \input{sections/pr-isom}
 \input{sections/pentagon}
+\input{sections/split-model}
 
 \bibliographystyle{alpha}
 \bibliography{references}

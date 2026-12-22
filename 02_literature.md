@@ -1,6 +1,6 @@
 # 先行研究と分類問題の対応
 
-2026-12-22 / v0.5
+2026-12-22 / v0.6
 
 [研究方針](00_research_plan.md)・[主原稿](papers/a3-logcy.tex)・[Introduction の文献比較と注意1.1](papers/sections/literature.tex)・[書誌](papers/references.bib)
 
@@ -18,6 +18,7 @@
 | §16 | 無限遠の標準形と Betti 数、固定多項式の群、交叉格子、開トーラスの非存在 | 特異な零ファイバーを含む異なる補空間間の同型、飽和と整数巡回和による厳密性判定 |
 | §17–18 | Kollár の次数三の対合、Kollár–Villalobos-Paz の相反変換 | 既約節点型の射影的 SNC 模型の排除、相反変換の特殊値での正則性と商の特異性、除去曲線の軌道、三次表示の分類 |
 | §19–20 | Blanc–Dolgachev の五角形、Gross–Hacking–Keel のトーリック模型 | 曲面表示の同型と群、幾何学的単元・捩れ・境界の降下、第二 Betti 数一での環の復元 |
+| §21 | Harpaz の五角形の降下、二列曲面の相反変換、曲面の角の吹上げと縮約 | 中心曲線の端と整数巡回和を結ぶ復元。第二 Betti 数三以下での全空間の分類、四での模型と次数の制限 |
 
 原典の定理番号は以下で指定した版に従う。対象の一致、仮定を確かめた上での系、ここで追加した推論を分けた。[SL₂ 草稿](https://github.com/uedakazushi/sl2-logcy/tree/941937df53407b0f9ab85baf11e2d69edd89a8ec) との重複は主原稿 §1 末を参照。この草稿を外部文献による独立な検証には数えない。
 
@@ -102,6 +103,8 @@ AFM Theorem 1.3 は指数一・coregularity 零の三次元対から $(\mathbb P
 重み付き鉛筆の具体例と次数の障害は主原稿第10節末に収録した。
 
 ### 曲面の仮定と三次元で使う定理
+
+- Y. Harpaz, [Geometry and arithmetic of certain log K3 surfaces](https://arxiv.org/pdf/1511.01285), Theorem 1.0.3, Proposition 3.4.5。標数零、幾何学的 Picard 群が零の ample log K3 曲面の分類は五角形の Galois 作用による。自明な類の式 $(xy-1)z=x-1$ は §20 の曲面と一致する。三空間に入る族について捻りを消すこと、有限点を越えた環の復元、幾何学的 Picard 階数が正の §21 の議論は別に必要である。
 
 - H. Kojima, [Open algebraic surfaces with $\bar\kappa=\bar p_g=0$ and $\bar P_2>0$](https://ir.library.osaka-u.ac.jp/repo/ouka/all/10009/ojm48_04_1063.pdf), Osaka J. Math. 48 (2011), 1063–1084, Theorem 4.2, p. 1082. 対数小平次元零の滑らかなアフィン曲面の有理性を含む。従って原稿の一般複素ファイバーの有理性は既知で、本文の短い証明は特殊な状況での直接証明である。
 - G. Freudenburg–H. Kojima–T. Nagamine, [Smooth factorial affine surfaces of logarithmic Kodaira dimension zero with trivial units](https://arxiv.org/pdf/1910.03494), Theorem 5.1 は Gurjar–Miyanishi の二例という主張に反例を与える。T. Pełka–P. Raźny, [Classification of smooth factorial affine surfaces of Kodaira dimension zero with trivial units](https://arxiv.org/pdf/2002.10995), Theorem 1.1 は複素数体上の訂正された分類を述べる（一意性には下記の反例がある）。原稿での階乗性は局所化による $\mathbb C(f)$ 上の性質であり、幾何学的階乗性とは違う。実際、一般複素ファイバーが三次曲面の楕円切断補集合なら、その Picard 群は階数七の群を切断類一つで割った階数六の群である。上の分類を直接適用できない。
