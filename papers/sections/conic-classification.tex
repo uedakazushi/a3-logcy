@@ -419,31 +419,3 @@ $L(\pm1)^2=4J(\pm1)$ を満たす一次以下の $L$ を補間で取る。
 は次数 $d$ の多項式で、$\delta_f(s,0)=J(s)$ となる。
 従って全ての点配置が実現され、平方根の選択によらず同じ同型類を与える。
 \end{proof}
-
-\subsection{第二 Betti 数五の分類}
-\begin{theorem}\label{th:five-complete}
-単元階数一の輪型で全ての $f-a$ が既約、$b_2(S)=5$ とする。
-アフィン化の方程式の型は次の四つである。
-\[
-\begin{array}{c|l|c}
- & f & |\det M|\\ \hline
- 1 & x(yz-1)-\widehat P(y,z),\quad P\text{ の極位数の和が五}&5\\
- 2 & xyz-A(y)-B(z)-a,\quad(\deg A,\deg B)=(2,4)&8\\
- 3 & xyz-A(y)-B(z)-a,\quad(\deg A,\deg B)=(3,3)&9\\
- 4 & \text{定理\ref{th:markov}の三角形型}&4
-\end{array}
-\]
-第一行の条件と同型は第\ref{sec:remaining}--\ref{sec:noholes}節、
-第二、第三行は定理\ref{th:axis}と第\ref{sec:axis-holes}節に従い、
-いずれも非アフィン型を含めてそれらの分類を適用する。
-第四行はアフィンで、零ファイバーの滑らかさと同型判定は定理\ref{th:markov}に従う。
-\end{theorem}
-\begin{proof}
-定理\ref{th:cycle-models}により分裂トーリック模型なら中心の次数の和が六であり、
-定理\ref{th:quintic-complete}、\ref{th:quartic-centers}、\ref{th:four-complete}から
-順に最初の三行となる。他の可能性は円錐曲線束だけで、定理\ref{th:all-conic}を使う。
-逆に各表示の一般ファイバーの格子は第\ref{sec:markov}節の比較で与えられ、
-根基を除いた階数は四、その行列式の絶対値は表の通りである。
-同型は単元による写像を定数倍と反転を除いて保ち、アフィン化の同型を誘導するので、
-異なる行の間に同型はない。
-\end{proof}

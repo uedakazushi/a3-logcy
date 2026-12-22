@@ -32,7 +32,7 @@
 \title{アフィン三空間の log Calabi--Yau 開部分\\
 \large 抽象同型による分類と単元写像の復元}
 \author{}
-\date{2026年12月22日\quad v0.12（研究草稿）}
+\date{2026年12月22日\quad v0.13（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,9 +56,14 @@
 \]
 となるとき、$U$ を厳密な log Calabi--Yau（log CY）と呼ぶ。
 同値関係は開多様体の代数的同型であり、埋め込みや体積形式は指定しない。
+ここでの厳密性は、対数標準な反標準対の開部分であるという条件より強い。
+特に滑らかな射影 SNC 模型が存在すること自体が分類の制約となる。
+両条件の違いと既存の分類との関係は後述する。
 $\A^3\setminus U$ の純次元性も仮定しない。
 $D(f)=\A^3\setminus V(f)$、$\ell=\operatorname{rank}(\Gamma(U,\mathcal O)^*/\C^*)$ と書く。
+$F$ は被約多項式とし、表示で用いる三つの変数は多項式座標を表す。
 
+\clearpage
 \subsection{主定理}
 \begin{theorem}[複素アフィン三空間の厳密な log CY 開部分]\label{th:classification}
 抽象同型類は次の七行で尽くされる。中央の欄はアフィン化 $D(F)$ を与え、
@@ -88,7 +93,7 @@ $D(f)=\A^3\setminus V(f)$、$\ell=\operatorname{rank}(\Gamma(U,\mathcal O)^*/\C^
 ある $a\in\A^3$ で $f(\boldsymbol x)=f_3(\boldsymbol x-a)$ となる。アフィン線形変換と式の定数倍で割る。
 \item $P(y)=\widehat P(y,1/y)$ は非定数 Laurent 多項式で、
 $\C^*$ 内の根は単純とする。$y$ の定数倍と反転、$P$ の定数倍で割る。
-$(*)$ は必要なら反転して $P\in\C[y]$ かつ $P(0)\ne0$ となる条件である。
+表中の条件 $(*)$ は必要なら反転して $P\in\C[y]$ かつ $P(0)\ne0$ となる条件である。
 このとき $\widehat P=P(y)$ として $x=y=0$ を除く。
 \item $A,B$ は定数項のない次数二以上の多項式で、
 $A+a,B+a$ の非零根は全て単純とする。
@@ -96,15 +101,24 @@ $A+a,B+a$ の非零根は全て単純とする。
 非アフィン型は $y=z=0$ を除いて得る。
 \item $\deg L\le1$、$d=\deg H\ge2$ とし、
 $P_0(s)=(s^2-1)H(s)+L(s)^2/4$ は重根を持たないとする。
-$d$ は同型不変量である。$d=2,3$ ではそれぞれ
-\eqref{eq:markov}の三角形型、直線・円錐曲線型に移し、
-定理\ref{th:markov}の有限群による同値関係を取る。
+$d$ は同型不変量である。$d=2,3$ ではそれぞれ三角形型、直線・円錐曲線型の正規形
+\[
+ \begin{aligned}
+ f_{\triangle}&=x^2+y^2+z^2+xyz+p x+q y+r z+h,\\
+ f_{LQ}&=x^3+xyz+y^2+z^2+c x^2+p x+q y+r z+h
+ \end{aligned}
+\]
+を取る。ただし零ファイバーは滑らかとする。
+三角形型では $h$ を固定し、$(p,q,r)$ の置換と偶数個の符号変更で割る。
+直線・円錐曲線型では $y,z$ の交換と
+$f'_{LQ}(\zeta^2x,\zeta y,\zeta^{-1}z)=\zeta^2 f_{LQ}(x,y,z)$
+（$\zeta^4=1$）による同値関係を取る（定理\ref{th:markov}）。
 $d\ge4$ では $P_0$ の根集合を同時符号変更で割る。
 \end{enumerate}
-\end{theorem}
 同じ行の二つの開部分が同型となるのは、アフィン性が一致し、
 パラメータが上記の意味で同値である場合に限り、その場合は常に同型である。
 特に非アフィン型も、ある三空間への埋め込みではアフィン化から直線一本を除くことで得られる。
+\end{theorem}
 
 \begin{proof}
 定理\ref{th:holes}、\ref{th:conic}で階数の範囲と (1)、(2) が決まる。
@@ -156,147 +170,69 @@ $b=b_2(S)$、$M=H_2(S,\Z)/\operatorname{rad}$ とし、根格子は負定値で�
 (6) では $de-b=(d-1)(e-1)>0$ である。
 \end{proof}
 
-\subsection{単元の階数と一般ファイバー}
-$\ell$ は補集合の因子的既約成分の個数である。
-階数二の $U_P=D(p(AB+P(p)))$ の復元では、周囲の三次ホモロジーが
-消えることが判別曲線の無限遠を強く制限する。
-階数一で可約ファイバーがあるときの $V_P=D(pAB+P(p))$ の復元では、
-$f-a=pq$ から得られるトーラス作用が $\A^3$ に延び、
-不変函数 $p,q$ の平面の上で $\A^3$ 自身が円錐曲線束となることが鍵である。
+\subsection{分類の仕組みと論文の構成}
+分類の中心となる内在的な写像は、単元の階数一のときの
+$t=f\colon D(f)\to\Gm$ である。$f$ は非零定数倍と反転を除いて決まる。
+全ての $f-a$ が既約という条件は、可約ファイバーを持つ第 (3) 行を
+区別した後に得られる。一般の複素ファイバーを $S$ とすると、
+境界が楕円曲線である場合と有理曲線の輪である場合は、
+$H_2(S,\Z)$ の交叉形式の根基の階数（それぞれ二、一）で区別できる。
+輪型では、さらに幾何学的一般点ファイバーの Picard 群が
+階数 $b_2(S)-1$ の自由群である。
 
-階数一では、一般ファイバーの二次ホモロジーの交叉形式の根基により、
-楕円型（階数二）と輪型（階数一）を区別できる（定理\ref{th:structure}）。
-楕円型では座標を選ぶと $f$ は最高次部分が滑らかな平面三次曲線を定める三次式となる
-（定理\ref{th:reconstruction}）。従って除去曲面は滑らかなものと楕円曲線上の錐に限られ、
-余次元二以上の集合をさらに除くことはできない（定理\ref{th:cubic}）。
-この表示で同型は全てアフィン線形変換から来る（定理\ref{th:rigid}）。
+以下の五段階で必要性・十分性と同型の条件を証明する。
+\begin{enumerate}
+\item 第\ref{sec:open}--\ref{sec:holes}節：
+アフィン化と単元の階数の制限、階数二以上の分類、
+非零可約ファイバーを持つ階数一の分類。
+二単元の場合には判別曲線の無限遠、一単元で可約ファイバーがある場合には
+三空間に延長したトーラス作用と固定曲線の位置が重要になる。
+\item 第\ref{sec:ellbase}--\ref{sec:reconstruction}節：
+楕円型の一般ファイバーから三次式を復元する。
+第\ref{sec:cubic}、\ref{sec:rigid}節における厳密性と剛性の判定により
+第 (4) 行が得られる。
+\item 第\ref{sec:reduction}--\ref{sec:axis-holes}節：
+一変数について一次の式と低次数の円錐曲線束の同型判定、厳密性、
+非アフィン型の分類を先に行う。
+点配置を復元する整数周期と、零ファイバーでの消滅格子が主な道具である。
+同じアフィン化の内部で除去できる曲線の位置が異なっても、
+非アフィン型が同型となることを第\ref{sec:axis-holes}節で示す。
+\item 第\ref{sec:pentagon}--\ref{sec:split-rigidity}節：
+一般点上の二中心を規格化し、輪型の一般点ファイバーを三種類の模型に分ける。
+分裂トーリック模型の場合は二中心における横断切片から整数交点行列を作り、
+重複度を持つ行・列を消滅球面の両端で分解する。
+中心の局所環と整数巻数の条件により、任意次数で一変数について一次の表示が得られる
+（定理\ref{th:all-split}）。
+\item 第\ref{sec:cycle-family}節以降：
+二重切断を持つ円錐曲線束では、分岐値の平方 $c$ を多項式に規格化する。
+コンパクト台の Leray スペクトル系列と無限遠での整数モノドロミーを比較して、
+$c$ が非零定数となる射影の存在を証明する（定理\ref{th:all-conic}）。
+最後に節点反標準曲線を持つ del Pezzo 型では、
+例外型 Weyl 群の周期と判別式から鉛筆を復元し、
+重み付き射影閉包の極と超豊富性の矛盾により排除する（定理\ref{th:exceptional}）。
+\end{enumerate}
 
-輪型のうち、系\ref{cor:all-lattices}の (5)、(6) は一変数について一次に書ける場合である。
-前者のアフィン化を $X_P$ と書く。後者で一方の次数を一とすると
-前者の片側だけに極を持つ場合になる。これらには任意次元のパラメータが現れる
-（系\ref{prop:many}）。
-定理\ref{th:noholes}より、余次元二以上の除去は (6) の表示（一次も許す）で
-$a\ne0$ のときの $f=-a$ に限る。定理\ref{th:axis-holes}はこの除去を完全に決定する。
-すなわち、空でない除去集合は $f$ を保つ多項式自己同型で $y=z=0$ に移る。
-従って各アフィン化に対する非アフィン型は高々一つである。
-一方、閉集合としての位置は二次式二本の場合に可算無限個にもなる
-（系\ref{cor:axis-positions}）。証明では相対豊富因子を境界成分で書き、
-負の係数を持つ成分の付値で曲線の位置を制限する。
+付録\ref{sec:low-betti}には第二 Betti 数四、五での独立な有限計算を収めた。
+これらは一般の復元定理の証明には使わない。
+付録\ref{sec:pr-isom}では隣接する曲面分類のパラメータの同値関係を扱う。
+そのうち五角形の自己同型群の結果を第\ref{sec:pentagon}節の降下に用いる。
+また定理\ref{th:cubic-list}は被約方程式の次数が三以下の場合の具体的な一覧を与える。
 
-定理\ref{th:markov}は三角形または直線と円錐曲線の横断和を無限遠に持つ
-三次式で、射影閉包が無限遠に沿って滑らかな場合の分類である。
-厳密な log CY となるのは $V(f)$ が滑らかで追加の除去がない場合に限る。
-一般ファイバーの交叉形式の根基を除いた格子は階数四または五で、行列式はどちらも四である。
-従って(5)、(6) の表示とは重ならない。
-同型は Vieta 対合と有限個の線形変換からなり、それぞれ四次元と五次元の族が得られる。
-
-これに対して、同じ滑らかさの仮定の下で無限遠が既約節点三次曲線のときは、
-アフィン部分の特異点の有無によらず厳密な log CY にならない（定理\ref{th:nodal}）。
-例えば $f=z^2+xyz+x^3+y^3+d$ で一般の $d$ を取ると、
-無限遠平面と滑らかな三次曲面の和は被約な対数標準反標準因子になる。
-実際、交線の節点でも無限遠平面への随伴の逆が適用できる。
-しかし二位の極を持つ境界付値には補題\ref{lem:nodal-valuation}の次数評価があり、
-滑らかな射影 SNC 対があれば超豊富束で分離できるはずの曲線が一点に写ってしまう。
-この障害と無限遠切断への随伴を合わせたものが
-\textbf{三次表示の全分類}（定理\ref{th:cubic-list}）である。
-
-\subsection{次数によらない制約と一般点での三分}
-階数一、輪型で全ての $f-a$ が既約とする。
-一般の複素ファイバーを $S$、幾何学的一般点ファイバーを $\overline F$ とすると
-\[
- \Gamma(\overline F,\mathcal O)^*=\overline{\C(t)}^*,\qquad
- \operatorname{Pic}(\overline F)\simeq\Z^{b_2(S)-1}.
-\]
-定理\ref{th:pentagon}では $b_2(S)=1$ ならば多項式座標で
-$f=a+x(yz-1)-y$ となることまで示す。証明は有限点での付値と留数により
-トーラス上の指標への慣性群の作用を調べ、有限点ごとの環を貼り合わせる。
-命題\ref{prop:pentagon-boundary}は水平境界の辺と節点が全て
-$\C(t)$ 上定義されることを、系\ref{cor:hexagon}は $b_2(S)=2$ の
-一般点ファイバーの方程式を与える。
-
-第\ref{sec:split-model}節で、この記述を三次元の分類に結び付ける。
-一般点ファイバーが $\C(t)$ 上の分裂トーリック曲面の境界を吹いて得られれば、
-中心は二つの閉点である。二つの閉点の次数の積が四以下ならば、
-一変数について一次の表示を構成できる（定理\ref{th:split-finite}、\ref{th:split-four}）。
-特に $b_2(S)\le3$ では模型の存在も示され、全てが定理\ref{th:cubic-list}の表に入る
-（系\ref{cor:small-betti}、定理\ref{th:three}）。
-さらに定理\ref{th:four-complete}で $b_2(S)=4$ も分類する。
-一般点上の中心の次数は $(1,4)$ か $(2,3)$ であり、後者からは
-二次と三次の二列が得られる。前者の Laurent 多項式は極位数の和が四であり、
-片側に四位の極がある場合も含む。従って三次表示の分類を越える。
-決め手は、中心の正規化上での消滅位数を三空間の体積形式により制限し、
-さらに一部の根だけを残した局所方程式の特異点を利用することである。
-一方の中心が一次の場合、命題\ref{prop:cyclic-modification}以下で、
-巡回商曲面の整数係数の捩れと、横断切片の局所交点数から得る制限も示す。
-
-一般の第二 Betti 数でも、定理\ref{th:cycle-models}により一般点上の
-模型は三種類に分かれる。分裂トーリック模型を持てば、二中心の次数を固定したとき
-交わりが常に空でない場合の極位数の最小の組と零の上の消滅位数は有限通りに絞れる
-（命題\ref{prop:finite-weights}）。分裂トーリック模型がなければ
-$U=D(f)$ であり、円錐曲線束または次数三以下の del Pezzo 曲面が現れる。
-
-\subsection{二重切断から得られる任意次数の族}
-円錐曲線束の無限遠に二点を持つ二重切断では、底の座標 $s$ の原点を分岐値の中点に取る。
-有限の $t$ で $s$ の付値を零に揃えると、二つの分岐値の平方 $c$ は多項式になる。
-\textbf{二重切断を持つ円錐曲線束型の全分類}（定理\ref{th:all-conic}）の要点は、
-$c$ が非零定数となる射影を必ず取れることである。
-従って座標と単元の定数倍を選んで
-\[
- f=p^2-(s^2-1)y^2+L(s)y+H(s),\qquad
-       \deg L\le1,\qquad d=\deg H=b_2(S)-3\ge2
-\]
-と書ける。定理\ref{th:constant-branch}の二表示のうち、実際に残るものを
-無限遠での符号付き置換と整数周期から選び出すのが定理\ref{th:conic-infty}である。
-定理\ref{th:conic-poly}によれば厳密性は除去曲線がなく
-$\delta_f(s,0)=(s^2-1)H(s)+L(s)^2/4$ が重根を持たないことに同値である。
-$d\ge4$ の同型判定にはこの一変数多項式を定数倍と $s$ の符号変更を除いて取ればよい。
-$d=2,3$ は第\ref{sec:markov}節の二型になる。
-
-$b_2(S)=5$ では、三つの射影のいずれかで分岐値が一定となる
-（定理\ref{th:varying-reduction}）。三角形の頂点に孤立特異点が現れるごとに、
-局所モノドロミーの不変部分が少なくとも一次元生じる。
-これを三空間の Euler 数で制限する。
-従ってこの Betti 数では、円錐曲線束の場合は三角形型で尽くされる。
-$b_2(S)\ge6$ では射影を固定したまま議論する。無限遠では判別式の根と
-分岐値の比が全て有界なら、有限被覆後の中央面に超豊富因子を制限して
-その滑らかさを得る。これを用いて有限点のモノドロミーから恒等写像を引いた
-写像の階数の和に下界を与える。一方、コンパクト台の Leray スペクトル系列は
-同じ和に上界を与え、等号条件と体積形式の消滅位数から分岐値の衝突を排除する。
-特に $b_2(S)\ge7$ の円錐曲線束型では $\delta_f(s,0)$ の根は
-同時符号変更を除いて任意に指定できる。
-
-\subsection{第二 Betti 数五での独立な計算}
-第二 Betti 数五では、分裂トーリック模型のうち次数 $(3,3)$ と $(2,4)$ から
-二直線型を得る（定理\ref{th:four-complete}、\ref{th:quartic-centers}）。
-次数 $(1,5)$ では、巡回商曲面の原点の逆像を横断する切片を取り、
-二枝の位数と整数交点数から節点の場合を排除する。
-滑らかな場合には、アフィン性により切片の方向と初項の比が異なる成分を区別する。
-この比を中心でのノルムから計算し、局所逆函数の展開と比較して
-Laurent 多項式型に帰着する（定理\ref{th:quintic-complete}）。
-これらの証明には有理数体での有限計算を含む。
-円錐曲線束の三角形型を合わせた四つの型を定理\ref{th:five-complete}にまとめる。
-
-\subsection{二中心の任意次数での復元}
-定理\ref{th:all-split}は分裂トーリック模型の場合を全て一変数について
-一次の表示に帰着する。ここでは上の有限計算を使わない。
-二つの中心を同時に横断する切片の交点行列を、特殊ファイバーの
-$A$ 型特異点の消滅球面により分解する。節点を持つ切片は高々一つの成分で生じ、
-導手の貼り合わせにより二種類の局所方程式が得られる。
-巻数と交点行列の整数性を合わせると、中心の位数の分布が
-補題\ref{lem:small-spread}の狭い範囲に入り、行列式の値と矛盾する。
-
-\subsection{例外型の排除}
-定理\ref{th:exceptional}は $b_2(S)=7,8,9$ の節点 del Pezzo 型を排除する。
-根格子 $E_r$ の周期が全ての有限点で有界であることを示し、境界の標識を降下させる。
-その結果、族は反標準模型の係数空間に入る多項式曲線になる。
-無限遠での整数モノドロミーと判別式の次数から、
-Dynkin 図の分岐点の基本重みに対応する軌道和だけが動く。
-定数項を動かす鉛筆でも同じことを Newton 多面体から導くと、両方の曲線は同じ方向の直線になる。
-こうして三空間の多項式座標を復元し、第\ref{sec:nodal}節の射影性の障害を
-重み付き射影閉包に拡張して矛盾を得る。
+厳密性の仮定が本質的である例として、
+$f=z^2+xyz+x^3+y^3+h$（$h$ 一般）では無限遠平面と三次曲面の和は
+対数標準な反標準因子になるが、$D(f)$ は厳密な log CY ではない
+（定理\ref{th:nodal}）。
+一方、定理\ref{th:classification}の第 (5)、(6)、(7) 行には任意に大きい Betti 数が現れ、
+分類空間の次元も有界ではない。
 
 \input{sections/literature}
 
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+\part{単元とアフィン化}
 \input{sections/open}
 \input{sections/conic}
 \input{sections/cubic}
@@ -305,8 +241,10 @@ Dynkin 図の分岐点の基本重みに対応する軌道和だけが動く。
 \input{sections/linear}
 \input{sections/holes}
 
+\part{楕円型の一般ファイバーの復元}
 \input{sections/elliptic-base}
 \input{sections/reconstruction}
+\part{輪型の標準形と同型判定}
 \input{sections/reduction}
 \input{sections/remaining}
 \input{sections/axis}
@@ -317,18 +255,27 @@ Dynkin 図の分岐点の基本重みに対応する軌道和だけが動く。
 \input{sections/nodal}
 \input{sections/axis-holes}
 \input{sections/cubic-list}
-\input{sections/pr-isom}
+\part{輪型の一般点モデルと分裂型の復元}
 \input{sections/pentagon}
 \input{sections/split-model}
 \input{sections/weights}
 \input{sections/cycle-models}
+\input{sections/split-rigidity}
+
+\part{残る二つの一般点モデル}
 \input{sections/cycle-family}
 \input{sections/varying}
 \input{sections/strictconic}
 \input{sections/conicpoly}
 \input{sections/conic-classification}
-\input{sections/split-rigidity}
 \input{sections/exceptional}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\part*{付録}
+\addcontentsline{toc}{part}{付録}
+\input{sections/low-betti}
+\input{sections/pr-isom}
 
 \bibliographystyle{alpha}
 \bibliography{references}

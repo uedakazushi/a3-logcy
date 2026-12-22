@@ -1,8 +1,8 @@
 # 先行研究と分類問題の対応
 
-2026-12-22 / v0.12
+2026-12-22 / v0.13
 
-[研究方針](00_research_plan.md)・[主原稿](papers/a3-logcy.tex)・[Introduction の文献比較と注意1.3](papers/sections/literature.tex)・[書誌](papers/references.bib)
+[研究方針](00_research_plan.md)・[主原稿](papers/a3-logcy.tex)・[Introduction の文献比較](papers/sections/literature.tex)・[曲面表示の照合（付録B）](papers/sections/pr-isom.tex)・[書誌](papers/references.bib)
 
 調査対象は複素数体上で、滑らかな射影 SNC 反標準対の内部として **ちょうど** 表される $\mathbb A^3$ の開部分。抽象代数的同型で比較し、単元・体積形式・埋め込みは固定しない。この全範囲を尽くす既存定理は確認できなかった。以下の「候補」は文献上の差分を指し、優先権や本稿の証明全体の正しさの認定ではない。
 
@@ -17,13 +17,13 @@
 | §14–15 | 巡回被覆・Lefschetz 数の公式・有理係数の重みの一般論 | 巡回和の原始性による非零重根の禁止、除去可能な値の限定 |
 | §16 | 無限遠の標準形と Betti 数、固定多項式の群、交叉格子、開トーラスの非存在 | 特異な零ファイバーを含む異なる補空間間の同型、飽和と整数巡回和による厳密性判定 |
 | §17–18 | Kollár の次数三の対合、Kollár–Villalobos-Paz の相反変換 | 既約節点型の射影的 SNC 模型の排除、相反変換の特殊値での正則性と商の特異性、除去曲線の軌道、三次表示の分類 |
-| §19–20 | Blanc–Dolgachev の五角形、Gross–Hacking–Keel のトーリック模型 | 曲面表示の同型と群、幾何学的単元・捩れ・境界の降下、第二 Betti 数一での環の復元 |
-| §21 | Harpaz の五角形の降下、二列曲面の相反変換、曲面の角の吹上げと縮約 | 中心曲線の端と整数巡回和を結ぶ復元。第二 Betti 数三以下での全空間の分類、四での模型と次数の制限 |
-| §22 | 曲面の相反変換、アフィン変形、平面曲線の交点数 | 三空間の三形式を使った位数の障害、中心の極位数の有限性、第二 Betti 数四の分類、(2,4) の十二候補の消去、(1,5) の巡回商の捩れと横断切片のノルムによる決定 |
-| §23–24 | 曲面のトーリック模型、円錐曲線束の判別二重被覆 | 基礎体上での三分、非分裂型のアフィン性、無限遠から来る原始類と分岐値一定の場合の二表示 |
+| §19・付録B | Blanc–Dolgachev の五角形、Gross–Hacking–Keel のトーリック模型 | 曲面表示の同型と群、幾何学的単元・捩れ・境界の降下、第二 Betti 数一での環の復元 |
+| §20 | Harpaz の五角形の降下、二列曲面の相反変換、曲面の角の吹上げと縮約 | 中心曲線の端と整数巡回和を結ぶ復元。第二 Betti 数三以下での全空間の分類、四での模型と次数の制限 |
+| §21・付録A | 曲面の相反変換、アフィン変形、平面曲線の交点数 | 三空間の三形式を使った位数の障害、中心の極位数の有限性、第二 Betti 数四の分類、(2,4) の十二候補の消去、(1,5) の巡回商の捩れと横断切片のノルムによる決定 |
+| §22・24 | 曲面のトーリック模型、円錐曲線束の判別二重被覆 | 基礎体上での三分、非分裂型のアフィン性、無限遠から来る原始類と分岐値一定の場合の二表示 |
 | §25–28 | [Milnor, Singular Points of Complex Hypersurfaces](https://doi.org/10.1515/9781400881819), Theorems 2.10, 5.11, 6.5（局所円錐構造、近接ファイバー、球面の一点和）と §14,16 の比較対象 | 三角形の辺の類による階数の損失、符号付き置換と整数巡回和、コンパクト台での特殊化による分岐値の変動の排除と全次数の分類 |
-| §29 | §14 の巡回和、§22 の局所交点数と差商 | 二中心の同時処理、導手の貼り合わせ、消滅球面による重根の分解と全次数での復元 |
-| §30 | del Pezzo 曲面の幾何基底、例外型の指標公式、局所 Picard–Lefschetz 公式、Newton 多面体 | 有限点での降下、根の極限と判別式の極、比較鉛筆による方向の決定、重み付き極の障害 |
+| §23 | §14 の巡回和、§21 と付録Aに関連する局所交点数と差商 | 二中心の同時処理、導手の貼り合わせ、消滅球面による重根の分解と全次数での復元 |
+| §29 | del Pezzo 曲面の幾何基底、例外型の指標公式、局所 Picard–Lefschetz 公式、Newton 多面体 | 有限点での降下、根の極限と判別式の極、比較鉛筆による方向の決定、重み付き極の障害 |
 
 原典の定理番号は以下で指定した版に従う。対象の一致、仮定を確かめた上での系、ここで追加した推論を分けた。[SL₂ 草稿](https://github.com/uedakazushi/sl2-logcy/tree/941937df53407b0f9ab85baf11e2d69edd89a8ec) との重複は主原稿 §1 末を参照。この草稿を外部文献による独立な検証には数えない。
 
@@ -145,10 +145,10 @@ AFM Theorem 1.3 は指数一・coregularity 零の三次元対から $(\mathbb P
 
 参照したのは Pełka–Raźny, [arXiv:2002.10995v2](https://arxiv.org/pdf/2002.10995v2) の Theorem 1.1、Construction 1.3、Theorem 1.6(a)。両多項式が定数 1 の場合も本文に含む。次の二点は同版の式から直接検証できる。
 
-- $S_{1,s}$ と $S_{1,s-1}$ は同型である。モニック多項式の順序なし対は異なる。詳細な環の計算は主原稿注意1.3、任意次数の同型と群の決定は[定理19.1](papers/sections/pr-isom.tex)にある。
+- $S_{1,s}$ と $S_{1,s-1}$ は同型である。モニック多項式の順序なし対は異なる。詳細な環の計算は主原稿注意B.1、任意次数の同型と群の決定は[定理B.2](papers/sections/pr-isom.tex)にある。
 - $S_{1,1}$ は $W(\{-1\},\{-1\})$ で、位数五の自己同型を持つ。[Blanc–Dolgachev, Proposition 5.2](https://arxiv.org/pdf/1306.0753#page=12) の位数十の二面体群の記述と一致する。一般の $W$ はトーラスの補集合にある $n+m$ 本の直線に対し $u,v$ の主因子が独立な二関係を与え、単元の完全列から Picard 階数が $n+m-2$ になる。階乗性は $(1,1)$ に限られる。
 
-[掲載誌の書誌](https://doi.org/10.2140/pjm.2021.311.385) は Pacific J. Math. 311 (2021), 385–422。[出版社索引](https://msp.org/index/ail.php?jpath=pjm&l=P)にも記載がある。掲載版の該当箇所との異同、既出の訂正、反例の新規性はいずれも未確認。訂正の有無は推測しない。
+[掲載誌の書誌](https://doi.org/10.2140/pjm.2021.311.385) は Pacific J. Math. 311 (2021), 385–422。[出版社索引](https://msp.org/index/ail.php?jpath=pjm&l=P)にも記載がある。掲載版の書誌は確認したが、DOI から本文を取得できなかった。掲載版の該当箇所との異同、既出の訂正、反例の新規性はいずれも未確認。訂正の有無は推測しない。
 
 ### 周期と動く根の比較
 
@@ -199,6 +199,6 @@ J. Kollár, [Log K3 surfaces with irreducible boundary](https://arxiv.org/abs/24
 
 ## 節点反標準曲線を持つ例外型
 
-- Dolgachev–Iskovskikh, [Finite subgroups of the plane Cremona group](https://sites.lsa.umich.edu/idolga-new/wp-content/uploads/sites/1467/2024/08/manin09.pdf), §6.1, Lemma 6.1。幾何基底の変更と Weyl 群の同一視を命題30.3で使用。
-- Etingof–Oblomkov–Rains, [Generalized double affine Hecke algebras of rank 1 and quantized Del Pezzo surfaces](https://arxiv.org/pdf/math/0406480), v3, pp.41–43。E₆, E₇, E₈ の曲面の係数と基本指標の明示的な対応がある。本稿は標識付きのトーラス商を吹上げから導出し、個々の指標の式や番号付けには依存しない。
-- [Ebeling, Theorems 2, 3](https://arxiv.org/pdf/1905.12435) は局所特異点の鏡映と整数基底。大域への移行には補題30.9で相対ホモロジーと球外の自明化が必要。[Matsui–Takeuchi, Theorem 3.6(i)](https://arxiv.org/pdf/0809.3149) は無限遠で非退化な比較鉛筆に使用。これだけから厳密な族の係数の定数性は従わない。
+- Dolgachev–Iskovskikh, [Finite subgroups of the plane Cremona group](https://sites.lsa.umich.edu/idolga-new/wp-content/uploads/sites/1467/2024/08/manin09.pdf), §6.1, Lemma 6.1。幾何基底の変更と Weyl 群の同一視を命題29.3で使用。
+- Etingof–Oblomkov–Rains, [Generalized double affine Hecke algebras of rank 1 and quantized Del Pezzo surfaces](https://arxiv.org/pdf/math/0406480), v3, pp.41–43。掲載誌は Adv. Math. 212 (2007), 749–796, [DOI](https://doi.org/10.1016/j.aim.2006.11.008)。ページ番号は arXiv 版に従う。E₆, E₇, E₈ の曲面の係数と基本指標の明示的な対応がある。本稿は標識付きのトーラス商を吹上げから導出し、個々の指標の式や番号付けには依存しない。
+- [Ebeling, Theorems 2, 3](https://arxiv.org/pdf/1905.12435) は局所特異点の鏡映と整数基底。大域への移行には補題29.9で相対ホモロジーと球外の自明化が必要。[Matsui–Takeuchi, Theorem 3.6(i)](https://arxiv.org/pdf/0809.3149) は無限遠で非退化な比較鉛筆に使用。これだけから厳密な族の係数の定数性は従わない。
