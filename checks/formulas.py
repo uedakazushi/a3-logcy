@@ -1,4 +1,4 @@
-"""v0.6 (2026-12-22). Exact checks of selected identities. Run without -O."""
+"""v0.7 (2026-12-22). Exact checks of selected identities. Run without -O."""
 from itertools import product
 from sympy import Matrix, cancel, diag, expand, eye, ones, symbols, zeros
 
@@ -124,4 +124,38 @@ for i, result in [(0,(w+1)*(w**2-2*w-1)), (1,w*(w**2-w-1)), (4,(w-1)**2*(w+1))]:
     remainder = rem(r**i*(r-1)**(4-i), r**2+(w-1)*r+w**2-w, r)
     assert expand(remainder.coeff(r,1) - result) == 0
 print("Cubic divided differences checked.")
+# §22. Reduced weights and the two-branch mutation on the exceptional cubic.
+from fractions import Fraction as Fr
+from math import gcd
+def remaining_poles(d, e, bound):
+    return [(p,q) for p in range(2,bound+1) for q in range(p+1,e*p//2+1)
+            if gcd(p,d)==gcd(q,e)==1 and
+            Fr((q+e-1)//e,p) + Fr((p+d-1)//d,q) > 1]
+assert remaining_poles(2,3,200) == [(3,4),(5,7)]
+assert remaining_poles(3,3,200) == []
+assert Fr(3,5)+Fr(3,8)<1 and Fr(4,9)+Fr(1,2)<1
+for order in range(2,101):
+    for alpha in [(order-1, order), (Fr(2*order-1,2),)*2]:
+        beta = (order, order)
+        for n in range(order,0,-1):
+            beta = tuple(sum(alpha)-j for j in beta)
+            assert beta == (n-1, n-1)
+            if n > 1:
+                alpha = tuple(sum(beta)-j for j in alpha)
+                assert min(alpha)>=0 and sum(alpha)==2*n-3
+print("Pole bounds and exceptional collisions checked.")
+
+# §§23-24. Conic determinant and changes of coordinates.
+s, p0, y0, L, H0, k, a, t0, A0, c = symbols("s p0 y0 L H0 k a t0 A0 c")
+conic = Matrix([[1,s,0],[s,c,L/2],[0,L/2,H0]])
+assert expand(conic.det()+(s**2-c)*H0+L**2/4) == 0
+D = s**2-1
+p1, y1 = s*p0+D*y0-L/2, p0+s*y0
+assert expand(p1**2-D*y1**2+s*L*y1+H0-L**2/4
+              -(p0**2-D*y0**2+L*y0+H0)) == 0
+assert expand(D*(H0-L**2/4)+(s*L)**2/4-(D*H0+L**2/4)) == 0
+v0 = t0-A0-D*y0/2
+assert expand(p0**2-D*y0**2+2*(t0-A0)*y0-k*(s-a)
+              -(p0**2+2*v0*y0-k*(s-a))) == 0
+print("Conic determinant and changes of coordinates checked.")
 print("All identity checks passed.")

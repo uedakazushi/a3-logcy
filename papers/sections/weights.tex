@@ -1,0 +1,438 @@
+% !TeX root = ../a3-logcy.tex
+\section{中心の消滅位数と三空間の滑らかさ}\label{sec:weights}
+第\ref{sec:split-model}節の記号を使う。
+$K$ 上で分裂トーリック模型を持つ場合に、中心の次数が大きくても使える障害を示す。
+
+\begin{theorem}\label{th:four-complete}
+単元階数一、輪型で全ての $f-a$ が既約、$b_2(S)=4$ とする。
+ある多項式座標で次のいずれかの表示が存在する。
+\begin{enumerate}
+\item $f=x(yz-1)-\widehat P(y,z)$ で、Laurent 多項式 $P$ の
+零と無限遠での極の位数の和が四である。
+\item $f=xyz-A(y)-B(z)-a$ で、$A,B$ の次数が二と三である。
+\end{enumerate}
+また $b_2(S)=5$ で分裂トーリック模型の中心の次数がともに三なら
+第二の式で両多項式が三次となる。
+根の条件、同型判定、非アフィン型は
+第\ref{sec:remaining}--\ref{sec:noholes}節と第\ref{sec:axis-holes}節に従う。
+\end{theorem}
+
+相反変換を正逆両方向に行っても $V(u,v)$ が空にならない場合を扱う。
+$T=t-a$ とし、中心の方程式 $P(T,v),Q(T,u)$ において底の変数を平行移動した。
+$p=m_u,\ q=m_v$ と書く。$P$ の $d$ 個の根 $v_i$ と $Q$ の $e$ 個の根 $u_j$ を
+$T$ の分数冪級数として取り、
+\[
+ \lambda_i=\ord_T v_i,\qquad \mu_j=\ord_T u_j,\qquad
+ \sum_i\lambda_i=p,\qquad\sum_j\mu_j=q
+\]
+と置く。いずれも非負であり、分岐指数に従って反復して数える。
+$P,Q$ は定数倍により $P(T,0)=T^p,\ Q(T,0)=T^q$ とする。
+$R$ の多項式座標を $x_1,x_2,x_3$ とすると、補題\ref{lem:pentagon-res}から
+\begin{equation}\label{eq:gauss-volume}
+ dx_1\wedge dx_2\wedge dx_3
+       =c\,dT\wedge d\log u\wedge d\log v,\qquad c\in\C^* .
+\end{equation}
+
+\subsection{単項式付値による障害}
+\begin{lemma}\label{lem:gauss-split}
+正の有理数 $A,B$ が
+\begin{equation}\label{eq:gauss-test}
+       A\ge\max_j\mu_j,\qquad B\ge\max_i\lambda_i,\qquad
+                   \frac A p+\frac B q\le1
+\end{equation}
+を満たすとする。原点と $(A,B)$ を結ぶ線分上に原点以外の整数点があれば矛盾する。
+最後の不等号が狭義なら、原点以外の半整数点
+$(r/2,s/2)$（$r,s\in\Z$）があるだけで矛盾する。
+\end{lemma}
+\begin{proof}
+$H\in R$ を補題\ref{lem:split-ring}によって
+\[
+               H=\sum_{i,j}h_{ij}(T)u^{-i}v^{-j},
+                      \qquad h_{ij}\in\C[T]
+\]
+と書く。零係数の位数は無限大とする。このとき
+\begin{equation}\label{eq:gauss-estimate}
+                   n_{ij}:=\ord_T h_{ij}\ge Ai+Bj
+\end{equation}
+である。狭義の場合は $(i,j)\ne(0,0)$ で狭義に成り立つ。
+
+実際、台の上で $i+j$ の大きい方から帰納法を用いる。
+$i,j\le0$ なら明らかである。それ以外では
+$Ai+Bj\le\max(pi,qj)$ であり、狭義の場合にはこの不等号も狭義である。
+$pi$ が最大なら $i>0$ で、第一の局所化から
+$P^{-i}\sum_j h_{ij}(T)v^{-j}\in\C[T,v^{\pm1}]$ である。
+一方、$v=0$ で展開すれば
+\[
+             P^{-i}=T^{-pi}\sum_{k\ge0}c_k(T)v^k,\qquad
+             c_0=1,\quad\ord_T c_k\ge-Bk .
+\]
+これは $P/T^p=\prod_l(1-v/v_l)$ による。
+$v^{-j}$ の係数を比較して
+\[
+            n_{ij}\ge\min\bigl(pi,\ \min_{k>0}(n_{i,j+k}-Bk)\bigr)
+\]
+を得る。従って帰納法が適用できる。狭義の場合も $i>0$ のままなので
+$(0,0)$ を用いることはない。$qj$ が最大なら第二の局所化を用いる。
+
+原点での評価 $n_{ij}\ge0$ と補間すれば、線分上の全ての点で同じ評価を得る。
+$(r/m,s/m)$ を仮定の点とし、$m=1$ または狭義の場合に $m=2$ とする。
+$T=z^m,\ u=z^r U_1,\ v=z^s V_1$ と代入する。
+$R$ の全ての元は $z=0$ で正則であり、$m=1$ の場合には
+$z=0$ の像は $V(u,v)$ に含まれる。これは余次元二以上なので、
+$x_1,x_2,x_3$ の定数項の $U_1,V_1$ に関する微分の階数は高々一である。
+従って\eqref{eq:gauss-volume}の左辺は $z$ で割れるが右辺は割れない。
+$m=2$ の場合には狭義性により三つの定数項が全て複素定数となるから、
+左辺は $z^2$ で割れる。右辺はちょうど一位で消える。いずれも矛盾する。
+\end{proof}
+
+\subsection{固定した中心次数に対する有限性}
+\begin{lemma}\label{lem:center-spread}
+$F,G\in\C[r]$ は次数がそれぞれ $e,q$ の非定数多項式で $\gcd(e,q)=1$ とする。
+$G$ の零は $F$ の零に限られ、$F\ne0$ 上で $(F,G)$ が二次元トーラスへの閉埋め込みを与えるとする。
+$F$ の相異なる根を $a_1,\ldots,a_k$ とし、
+\[
+ n_i=\ord_{a_i}F,\qquad m_i=\ord_{a_i}G,\qquad \lambda_i=m_i/n_i
+\]
+と書く。$k=1$ なら $\lambda_1=q/e$ である。$k\ge2$ なら
+\[
+ \sum_{i<j}n_i n_j|\lambda_i-\lambda_j|
+            \le (e-1)(2k-3),
+ \qquad
+ \max_i \lambda_i\le \frac{q}{e}+\frac{(e-1)(2k-3)}e .
+\]
+\end{lemma}
+\begin{proof}
+$k\ge2$ とする。$T=F(r)$ の $T=0$ における $e$ 個の局所逆函数を
+分数冪級数として取り、そのうち相異なる順序対を $x,y$ と書く。
+$\ord T=1$ と規格化する。各根 $a_i$ に収束する $n_i$ 個の逆函数では
+$\ord G(x)=\lambda_i$ となる。
+\[
+ L(x,y)=\frac{F(x)-F(y)}{x-y},\qquad M(x,y)=\frac{G(x)-G(y)}{x-y}
+\]
+を考える。$L$ と $M$ の最高次斉次部分は $\gcd(e,q)=1$ により
+射影直線上で共通零点を持たない。有限部分の共通零点は閉埋め込みの仮定により
+$F(x)=F(y)=0$ の上に限られる。従って
+\[
+                     \sum_{x\ne y}\ord M(x,y)=(e-1)(q-1).
+\]
+実際 $L=0$ は $T=F(x)$ の直線上有限で、一般点では相異なる二根の順序対を表し、
+特に被約である。有限点における局所交点数は正規化した各枝での消滅位数の和である。
+分岐指数 $b$ の枝は $b$ 個の順序対を与え、各対での位数はその枝での位数の
+$1/b$ 倍になるため、上の等式は Bézout の定理に従う。
+$q=1$ では $M$ は非零定数で同じ等式が成り立つ。
+
+同じ $a_i$ へ収束する相異なる二枝は $T^{1/n_i}$ の係数が異なるので
+$\sum_{x\ne y}\ord(x-y)=e-k$ である。従って
+\[
+       \sum_{x\ne y}\ord(G(x)-G(y))=(e-1)q-(k-1).
+\]
+各対での位数から $\min\{\ord G(x),\ord G(y)\}$ を引いた非負の差を
+$\delta(x,y)$ と書くと
+\[
+   \sum_{x\ne y}\delta(x,y)=\sum_{i<j}n_i n_j|\lambda_i-\lambda_j|-(k-1).
+\]
+
+この差を対数微分で評価する。
+\[
+ W(r)=\frac{d\log G(r)}{d\log F(r)}=\frac{A(r)}{B(r)},\qquad
+ A(r)=\sum_i m_i\prod_{j\ne i}(r-a_j),\qquad
+ B(r)=\sum_i n_i\prod_{j\ne i}(r-a_j).
+\]
+分母は $F$ の全ての根で非零である。$W$ が定数ならば全ての $\lambda_i$ が
+$q/e$ となり、各 $n_i$ は $e$ の倍数となるので $k\ge2$ に反する。
+$\delta=\delta(x,y)>0$ なら $G(x)/G(y)=1+cT^\delta+\cdots$（$c\ne0$）であり、
+\[
+              W(x)-W(y)=T\frac{d}{dT}\log\frac{G(x)}{G(y)}
+\]
+の位数もちょうど $\delta$ である。
+多項式 $N=(A(x)B(y)-A(y)B(x))/(x-y)$ の全次数は
+分子の双次数 $(k-1,k-1)$ の項が相殺するので $2(k-2)$ 以下である。
+$L=0$ のうち $N$ が恒等的に零となる成分は正の $\delta$ に寄与しない。
+それ以外の成分と $N=0$ に Bézout の定理を適用すれば
+\[
+ \sum_{x\ne y}\delta(x,y)\le e-k+2(e-1)(k-2)
+\]
+となる。これで第一の不等式を得た。$\lambda_i$ が最大のとき
+$n_i(e\lambda_i-q)=\sum_j n_i n_j|\lambda_i-\lambda_j|$ だから、
+第二の不等式も従う。
+\end{proof}
+
+\begin{proposition}\label{prop:finite-weights}
+$de>4$ とし、相反変換で交わりが常に空でないとする。
+$p+q$ を最小にする表示を取ると
+\[
+ \frac2d\le\frac qp\le\frac e2,\qquad
+ \min(p,q)<\frac{C_d+C_e}{1/2-2/(de)},\qquad
+ C_n=1+\frac{(n-1)\max(0,2n-3)}{n}
+\]
+である。従って固定した $d,e$ に対して調べるべき $p,q$ と
+消滅位数の多重集合は有限通りである。
+\end{proposition}
+\begin{proof}
+第一の範囲は一回の相反変換の式から従う。
+各中心の完備化で $T$ の極を無限遠に取ると、補題\ref{lem:split-ends}より
+$T$ と指標は多項式であり、$T\ne0$ で二次元トーラスへの閉埋め込みを与える。
+補題\ref{lem:split-coprime}から次数は互いに素である。
+補題\ref{lem:center-spread}を両方に適用し、
+$A=\lceil\max_j\mu_j\rceil,\ B=\lceil\max_i\lambda_i\rceil$ と取れば
+\[
+      1<\frac Ap+\frac Bq
+        \le\frac{q}{ep}+\frac{p}{dq}+\frac{C_e}{p}+\frac{C_d}{q}.
+\]
+最初は補題\ref{lem:gauss-split}による。
+右辺の初めの二項の和は $q/p$ の凸函数であり、
+両端でともに $1/2+2/(de)$ となる。従って第二の評価を得る。
+分岐指数と消滅位数はそれぞれ所定の次数を和とする非負整数だから、
+最後の主張も従う。中心曲線の係数の有限性を主張するものではない。
+\end{proof}
+
+\subsection{三次の中心の全次数での表示}
+\begin{lemma}\label{lem:cubic-powers}
+一方の中心の次数が $e=3$ であるとし、他方の次数には条件を課さず、
+$q=m_v=3h+\varepsilon$（$\varepsilon=1,2$）とする。
+$C_v$ の完備化で $T=t-a$ の極を無限遠とする座標 $r$ を取り、
+$T=F(r),\ u=G(r)$ と書く。$r$ と $u$ の定数倍により両多項式をモニックに規格化する。
+このとき次のいずれかである。
+\begin{enumerate}
+\item $G=F^h D$ で、$D$ は $F$ の次数 $\varepsilon$ のモニックな約数である。
+\item $\varepsilon=1,\ h\ge1$ で、$r$ の平行移動により、ある $b\in\C^*$ に対して
+\[
+                  F=r(r^2-b^2),\qquad G=F^{h-1}(r^2-b^2)^2
+\]
+となる。
+\end{enumerate}
+特に $T=0$ の上の各点 $c$ で
+$\ord_c(G)/\ord_c(F)\le\lceil q/3\rceil$ が成立する。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:split-coprime}より $3\nmid q$ である。
+$G=F^k H$ とし、$k$ を最大に取る。
+$l=\deg H=q-3k$ は三の倍数でなく、$H$ の零は $F$ の零に限られる。
+$F\ne0$ で $(F,H)$ は $(F,G)$ と同じく閉埋め込みを与える。
+従って補題\ref{lem:first-pair}と同じく
+\[
+ B(w)=\text{$H(r)$ を $(F(r)-F(w))/(r-w)$ で割った余りの $r$ の係数}
+\]
+と置くと、$B$ の零は $F(w)=0$ に限られる。
+また $\deg B=l-1$ である。実際、最高次部分を計算するには
+$r^2+wr+w^2$ を法として $r^l$ を簡約すればよい。
+$r^3=w^3$ となり、$l$ を三で割った余りが一、二に応じて
+$r$ の係数はそれぞれ $w^{l-1},-w^{l-1}$ である。
+
+$F$ に三重根がある場合は $F\nmid H$ より $l\le2$ となり第一の場合である。
+相異なる三根の場合、$H$ がただ一つの根で消えるなら $B$ は零を持たない。
+よって $l=1$ である。$H$ が二根 $r_1,r_2$ で消えるなら、
+$B$ の零は残りの根 $r_3$ だけである。
+$w=r_3$ で $F(w)$ は局所座標であるから、
+$F(x)=F(y)=F(w)$ で $x(r_3)=r_1,\ y(r_3)=r_2$ となる二枝に沿って
+$H(x)-H(y)$ の消滅位数は $l-1$ である。
+$H$ の二根の重複度が異なるならこの位数は小さい方の重複度で、$l-1$ に満たない。
+従って二つの重複度は等しく、これを $n$ とすると
+$H=F^n/(r-r_3)^n$ である。$n=1$ なら $H$ は $F$ を割る。
+
+$n>1$ のとき $(x-r_3)/(y-r_3)$ はある $n$ 乗根 $\zeta$ に対して
+$\zeta$ との差がちょうど $n-1$ 位で消える。実際 $l-1=2n-1$ から
+共通因子 $F(w)^n$ の位数を引けばよい。
+$(x,y)$ は二次曲線 $(F(x)-F(y))/(x-y)=0$ 上の滑らかな枝を一重に動く。
+実際 $x,y$ の微分はともに非零で、同曲線の $x$ 偏微分もこの点で非零である。
+直線 $x-r_3=\zeta(y-r_3)$ がこの枝を含むことは、
+消滅位数が有限であることに反する。よって二次曲線と直線の局所交点数から
+$n-1\le2$ である。$3\nmid l$ より $n=2$ に限られ、
+$\zeta=-1$ なので $r_3$ が $r_1,r_2$ の中点である。これが第二の場合を与える。
+
+最後に二重根と単根があるとする。変数の一次変換と定数倍で一時的に
+$F=r^2(r-1),\ H=r^i(r-1)^j$ とする。
+$F\nmid H$ より $i<2$ または $j=0$ である。
+$i=0$ なら $B(0)\ne0$ かつ $B(1)=H'(0)\ne0$ なので $l=1$ である。
+$i=1,\ j>0$ ならやはり $B(1)\ne0$ である。
+$w=0$ の近くで残り二根を $x,y$ とすると $x+y=1-w,\ xy=w(w-1)$ であり、
+$x(0)=0,\ y(0)=1$ とすれば $x$ の位数は一、$y-1$ の位数は二となる。
+従って $B$ の零の位数は一で $l=2$ を得る。
+$j=0$ の場合は $i>0$ で $B(0)\ne0$ である。
+$w=1$ の近くで $x+y$ と $xy$ はともに一位で消え、二根 $x,y$ の
+位数はともに $1/2$、初項は互いに逆符号である。従って $i$ が奇数なら
+$(x^i-y^i)/(x-y)$ の位数は $(i-1)/2$ となる。
+$i$ が偶数なら $x+y$ をくくり出すと、残る差商は
+$x^2,y^2$ の初項が等しいので位数 $i/2-1$ となり、全体の位数は $i/2$ である。
+いずれも $i-1$ に等しいので $i=1,2$ に限られる。
+以上、二重根の場合は常に $H$ が $F$ を割る。
+各表示から最後の上界も直ちに従う。
+\end{proof}
+\subsection{一部の根を選んだチャートと衝突の障害}
+
+根を選ぶために、$\C(T)$ の有限拡大 $L$ と、その滑らかな曲線上の $T=0$ を覆う点での
+局所環 $D$ を取る。付値は $\ord_T T=1$ と規格化する。
+$A(v),B(u)$ を $D$ 上のモニック多項式で、定数項が零でないものとし、
+$L(u,v)$ 内で
+\[
+ \mathcal R_D(A,B;u,v)=D[v^{\pm1},u,A(v)/u]\cap D[u^{\pm1},v,B(u)/v]
+\]
+と置く。補題\ref{lem:split-ring}より $R\subset\mathcal R_D(P,Q;u,v)$ である。
+以下では包含を保つ操作だけを用い、拡大後の共通部分が三空間の環であるとは仮定しない。
+
+\begin{lemma}\label{lem:subcharts}
+$R\subset\mathcal R_D(A,B;u,v)$ とする。$A,B$ の一方または両方を
+$D$ 上のモニックな約数に替えても包含は保たれる。
+また $u'=A(v)/u$ とし、$B$ の根 $b_j$ を
+$A(0)/b_j$ に替えたモニック多項式 $B'$ が $D$ 上定義されれば
+\[
+                R\subset\mathcal R_D(A,B';u',v).
+\]
+$v$ についても同様である。
+\end{lemma}
+\begin{proof}
+約数への置換は両チャートの環を大きくする。
+相反変換では $v$ を可逆とした環は不変である。
+$H\in R$ は従って $D[u'^{\pm1},v^{\pm1}]$ に属する。
+$L$ 上で $v=0$ の近くでは $A(v)$ が可逆で、
+$B(A(v)/u')$ は $v$ を法として $B'(u')$ の単元倍である。
+従って $H$ は $L[u'^{\pm1},v,B'(u')/v]$ に属する。
+実際に $A(v)$ を逆にしたときにこの表示ができ、$v$ を逆にしてもよく、
+両開集合は $A(0)\ne0$ により全体を覆う。
+よって $H$ の $v^{-j}$ の係数は $j>0$ のとき $B'(u')^j$ で割れる。
+モニック性よりこの可除性は $D[u'^{\pm1}]$ でも成立する。
+\end{proof}
+
+\begin{lemma}\label{lem:balanced-subset}
+$P,Q$ の根の添字の部分集合 $I,J$ で
+\[
+ \sum_{i\in I}\lambda_i=\sum_{j\in J}\mu_j,\qquad
+ \sum_{i\in I}\min(1,\lambda_i)\ge2,\qquad
+ \sum_{j\in J}\min(1,\mu_j)\ge2
+\]
+を満たすものは存在しない。
+\end{lemma}
+\begin{proof}
+全ての根を含む $L$ を取り、両列で指定した根だけを残す。
+得られた多項式の定数項の位数は等しいから、一方を $D$ の単元倍して
+$A(0)=B(0)=c$ とできる。補題\ref{lem:subcharts}を適用し、
+\[
+                       W=\frac{A(v)+B(u)-c}{uv}
+\]
+と置けば $R\subset D[u,v,W]$ である。
+実際、この右辺は表示した一関係式で定まる整な超曲面環であり、
+$u$ または $v$ を逆にした二つの環はちょうど選んだチャートの環である。
+$u=v=0$ なら $c=0$ なのでこの閉集合は余次元二であり、
+$S_2$ 性により二つの環の共通部分は超曲面環に一致する。
+$\ord_T$ を $u,v$ ともに重み一とする単項式付値に延ばすと
+$A(v),B(u),c$ の位数は全て二以上であるから $W$ の位数は非負となる。
+その $\C(T,u,v)$ への制限は $T,u,v$ が全て位数一の単項式付値である。
+これは補題\ref{lem:gauss-split}で用いた体積形式の障害に反する。
+実際、三空間上の中心は $V(u,v)$ に含まれるが、
+$dT\wedge d\log u\wedge d\log v$ の位数は零である。
+\end{proof}
+
+\begin{lemma}\label{lem:root-collision}
+$D$ が $T=0$ 上で不分岐とする。
+補題\ref{lem:subcharts}の操作で得られるどの組でも、
+一方の多項式が $D$ 上に二つの根を持ち、
+その二根が同じ非零の剰余を持つことはない。
+\end{lemma}
+\begin{proof}
+現在の組を $A,B;u,v$ と書き、$B$ の二根が衝突するとする。
+$R=\C[x,y,z]$ の三つの座標は
+\[
+                 D[u^{\pm1},v,w]/(H),\qquad H=vw-B(u)
+\]
+の元である。一方、\eqref{eq:eta}と補題\ref{lem:pentagon-res}および
+相反変換が対数二形式を符号を除き保つことから、
+函数体上で
+\[
+       dx\wedge dy\wedge dz=c_0\,dT\wedge d\log u\wedge d\log v
+                              \qquad (c_0\in\C^*)
+\]
+である。不分岐性により $dT$ は $\Omega^1_{D/\C}$ の基底である。
+$x,y,z$ を周囲の環に持ち上げ、$dH\wedge dx\wedge dy\wedge dz$ の
+$dT\wedge du\wedge dv\wedge dw$ に関する係数を $H$ を法として取ると、
+$v\ne0$ で上式から $\pm c_0/u$ となる。従って超曲面全体で単元である。
+しかし $T=v=w=0$、$u$ が二根の共通の剰余となる点では、
+$B$ が消える二つの一次因子を持つため $dH=0$ である。これは矛盾である。
+\end{proof}
+
+\begin{corollary}\label{cor:cubic-exceptional}
+$d=2,e=3$ で $p=2k-1,\ q=3k-2$（$k\ge2$）のとき、
+補題\ref{lem:cubic-powers}の第二の場合は起こらない。
+\end{corollary}
+\begin{proof}
+第二の場合には $T=r(r^2-b^2)$、$u=T^{k-2}(r^2-b^2)^2$ である。
+$T=0$ における三根は相異なるので、$r$ の三枝を含む不分岐な
+$D$ が取れる。実際、モニック三次式の判別式はこの点で単元であり、
+根を順次添加する有限エタール拡大の一点で局所化すればよい。
+$r=\pm b$ に向かう二枝だけを残す。
+それらの $u=T^k/r^2$ は位数 $k$ で、$T^k$ で割った剰余はともに $b^{-2}$ である。
+一方、補題\ref{lem:first-pair}から $P$ の二根の位数は
+$(k-1,k)$ または $(k-\tfrac12,k-\tfrac12)$ である。
+この二根の位数は代数閉包で計算するだけで、$D$ に二根を添加する必要はない。
+
+一般に $n=k$ から始め、二次式 $A$ の根の位数が
+$(n-1,n)$ または $(n-\tfrac12,n-\tfrac12)$、
+二次式 $B$ の二根が位数 $n$ で同じ初項を持つとする。
+$u'=A(v)/u$ に替えると $A(0)$ の位数は $2n-1$ なので
+$B'$ の二根は位数 $n-1$ となり、やはり初項が等しい。
+$n\ge2$ ならさらに $v'=B'(u')/v$ に替える。
+$A$ の各根の位数を $2n-2$ から引いた二数は
+$(n-2,n-1)$ または $(n-\tfrac32,n-\tfrac32)$ となる。
+各段階で根の位数が非負なので、変換後の対称式は $D$ に属し、
+補題\ref{lem:subcharts}を適用できる。こうして $n$ を一つ減らせる。
+$n=1$ で $u'$ への変換を行えば、$B'$ の二根が同じ非零の剰余を持ち、
+補題\ref{lem:root-collision}に反する。
+\end{proof}
+
+\subsection{二次と三次の中心からの復元}
+\begin{proof}[定理\ref{th:four-complete}の証明]
+$b_2(S)=4$ なら命題\ref{prop:four}により $(1,4),(2,3)$ の二通りであり、
+前者は定理\ref{th:split-four}で既に解決した。
+$(d,e)=(2,3),(3,3)$ の場合は交わりが空になることはない。
+両方向に相反変換を行って $p+q$ を最小にする。
+命題\ref{prop:split-degrees}により $\min(p,q)=1$ または $p=q$ なら結論を得る。
+実際、二つの指標がともに一次となるときの二つの多項式の次数は
+中心から $t$ への被覆次数である。以下、残りの場合を排除する。
+
+まず $d=e=3$ のとき交換して $p<q$ とする。
+最小性と互いに素性により $2\le p<q\le3p/2$、$3\nmid p,\ 3\nmid q$ である。
+補題\ref{lem:cubic-powers}を両列に適用し
+$A=\lceil q/3\rceil,\ B=\lceil p/3\rceil$ とする。
+ここで同補題の証明は一列の次数が三であることしか用いない。
+$p\ge5$ なら
+\[
+    A/p+B/q\le q/(3p)+p/(3q)+4/(3p)
+                       \le 13/18+4/15 <1 .
+\]
+$p<5$ では $(p,q)=(4,5)$ だけであり、このときも $A/p+B/q=9/10$ である。
+いずれも補題\ref{lem:gauss-split}に反する。
+
+次に $d=2,e=3$ のときは命題\ref{prop:four}により
+$p\ge3$ は奇数、$p<q\le3p/2,\ 3\nmid q$ である。
+補題\ref{lem:first-pair}と補題\ref{lem:cubic-powers}から
+$A=\lceil q/3\rceil,\ B=(p+1)/2$ が根の位数を押さえる。
+従って
+\[
+             1<A/p+B/q\le q/(3p)+p/(2q)+7/(6p)
+                                     \le 5/6+7/(6p).
+\]
+最後は $1\le q/p\le3/2$ での凸性による。
+従って $p<7$ であり、$(p,q)=(3,4),(5,7)$ に限られる。
+いずれも系\ref{cor:cubic-exceptional}から $T=F(r),\ u=F(r)^h(r-\beta)$、
+$F(\beta)=0$ である。
+
+$(5,7)$ なら $h=2$ で各 $\mu_j\ge2$ である。
+一度 $u'=P(T,v)/u$ に移ると $q'=3p-q=8$ で各位数は
+$5-\mu_j\le3$、他方の列の各位数も三以下である。
+よって $A=B=3$ と取ると $3/5+3/8<1$ となり矛盾する。
+ここでは再び最小表示にする必要はない。
+
+$(3,4)$ なら $h=1$ である。
+$F$ に $\beta$ 以外の根があれば位数一の $u_j$ を一つ除くと、
+残る二根は位数がともに一以上で和が三である。
+他方の二次の二根も同じ条件を満たし、補題\ref{lem:balanced-subset}に反する。
+$F$ が三重根を持つなら三つの $\mu_j$ は全て $4/3$ である。
+$A=4/3,\ B=2$ として
+\[
+                  A/p+B/q=4/9+1/2<1,\qquad
+                  (1,3/2)=\tfrac34(A,B)
+\]
+であるから、補題\ref{lem:gauss-split}の半整数点の場合に反する。
+これで表示を得た。逆方向と同型、除去集合は
+定理\ref{th:recovery}、\ref{th:axis}、\ref{th:winding}、
+\ref{th:noholes}、\ref{th:axis-holes}および補題\ref{lem:period}による。
+\end{proof}

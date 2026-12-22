@@ -32,7 +32,7 @@
 \title{アフィン三空間の log Calabi--Yau 開部分\\
 \large 三次表示と一変数について一次の表示の分類}
 \author{}
-\date{2026年12月22日\quad v0.6（研究草稿）}
+\date{2026年12月22日\quad v0.7（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -48,7 +48,10 @@
 さらに無限遠が既約節点三次曲線で射影閉包がそこで滑らかな場合を排除し、
 補集合の因子的部分が三次以下で書ける場合の分類を得る。
 任意次数では輪型の幾何学的一般ファイバーの単元と Picard 群を制限し、
-第二 Betti 数が三以下の場合に三空間の座標を復元する。一般の輪型は未完である。
+第二 Betti 数が四以下の場合に三空間の座標を復元する。
+一般点上では分裂トーリック模型を持つ場合と、二重切断を持つ円錐曲線束、
+節点反標準曲線を持つ del Pezzo 曲面に分かれる。後二者では開部分がアフィンとなる。
+一般の輪型の全空間の分類は未完である。
 \end{abstract}
 
 \section{Introduction}
@@ -147,11 +150,21 @@ $\C(t)$ 上定義されることを、系\ref{cor:hexagon}は $b_2(S)=2$ の
 一変数について一次の表示を構成できる（定理\ref{th:split-finite}、\ref{th:split-four}）。
 特に $b_2(S)\le3$ では模型の存在も示され、全てが定理\ref{th:cubic-list}の表に入る
 （系\ref{cor:small-betti}、定理\ref{th:three}）。
-$b_2(S)=4$ でも模型の存在を示し、未決の範囲を次数 $(2,3)$ の中心に絞る
-（命題\ref{prop:four}）。
-従って一般分類に向けて残るのは $b_2(S)\ge4$ で、三次表示も一変数について一次の表示も
-与えられていない輪型である。水平境界が分裂するだけで
-分裂トーリック曲面上の模型が得られるとは仮定できない。
+さらに定理\ref{th:four-complete}で $b_2(S)=4$ も分類する。
+一般点上の中心の次数は $(1,4)$ か $(2,3)$ であり、後者からは
+二次と三次の二列が得られる。前者の Laurent 多項式は極位数の和が四であり、
+片側に四位の極がある場合も含む。従って三次表示の分類を越える。
+決め手は、中心の正規化上での消滅位数を三空間の体積形式により制限し、
+さらに一部の根だけを残した局所方程式の特異点を利用することである。
+
+一般の第二 Betti 数でも、定理\ref{th:cycle-models}により一般点上の
+模型は三種類に分かれる。分裂トーリック模型を持てば、二中心の次数を固定したとき
+交わりが常に空でない場合の極位数の最小の組と零の上の消滅位数は有限通りに絞れる
+（命題\ref{prop:finite-weights}）。分裂トーリック模型がなければ
+$U=D(f)$ であり、円錐曲線束または次数三以下の del Pezzo 曲面が現れる。
+円錐曲線束の二重切断の分岐値を規格化し、これが一定のときには
+三空間上で二種類の方程式に帰着する（定理\ref{th:constant-branch}）。
+残る問題は $b_2(S)\ge5$ での三空間上の式の復元とその分類である。
 
 \input{sections/literature}
 
@@ -178,6 +191,9 @@ $b_2(S)=4$ でも模型の存在を示し、未決の範囲を次数 $(2,3)$ の
 \input{sections/pr-isom}
 \input{sections/pentagon}
 \input{sections/split-model}
+\input{sections/weights}
+\input{sections/cycle-models}
+\input{sections/cycle-family}
 
 \bibliographystyle{alpha}
 \bibliography{references}
