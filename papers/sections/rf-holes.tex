@@ -1,0 +1,206 @@
+% !TeX root = ../ricci-flat.tex
+\section{余次元二の除去と完備性}\label{sec:rf-holes}
+
+非アフィン型 (3), (5), (6) では、アフィン化の内部にある直線を除く。
+除いた直線に近づくときの計量を、そこを横切る正則円板で調べる。
+以下の議論は分類の網羅性を使わない。
+
+$X$ を複素次元 $n\ge 2$ の複素多様体、$Z\subset X$ を閉解析集合、
+$M=X\setminus Z$ を連結とする。$Z$ の滑らかな余次元二の点 $b$ を固定し、
+$b$ を中心とする多重円板 $U$ で $Z=\{z_1=z_2=0\}$ と書く。
+$M$ 上の完備 Kähler 計量 $g$ の Kähler 形式を $\omega$ とし、
+$o\in M$ からの距離を $D$ と書く。
+
+\begin{lemma}\label{lem:rf-disc}
+小さい $a\ne0$、十分大きな $t$ に対して
+\[
+ E_a(t)=\{(z_1,a,0,\ldots,0)\mid |z_1|\le e^{-t}\},
+ \qquad A(t)=\lim_{a\to0}\int_{E_a(t)}\omega
+\]
+と置くと、極限は存在し、$0<A(t)<\infty$ である。
+$u(t,\theta)=(e^{-t+i\theta},0,\ldots,0)$ とすると
+\[
+ -A'(t)=\int_0^{2\pi}|u_\theta|_g^2\,\dd\theta
+       =\int_0^{2\pi}|u_t|_g^2\,\dd\theta.
+\]
+従って穿孔円板 $E_0(t)\setminus\{b\}$ の面積は有限で
+$A(t)-\lambda$ に等しい。ただし $\lambda=\lim_{t\to\infty}A(t)\ge0$ とする。
+\end{lemma}
+
+\begin{proof}
+$U\setminus Z$ は三次元球面に変形収縮するので、ここで
+$\omega=\dd\beta$ と書ける。Stokes の公式により $A(t)$ は
+$\partial E_0(t)$ 上での $\beta$ の積分である。境界は正の向きを取り、
+$t$ を固定したとき極限は $U\setminus Z$ のコンパクト集合の中で取れる。
+二つの半径で差を取ると、もう一度 Stokes の公式によりその間の円環の面積を得る。
+円環のパラメータ $(t,\theta)$ が等角なので微分公式が従う。
+各 $A(t)$ は非負で狭義減少だから正である。
+\end{proof}
+
+\subsection{正則関数の増大度}
+
+\begin{theorem}\label{th:rf-growth}
+$g$ が Ricci 平坦で、$M$ 上の正則関数 $f_1,\ldots,f_n$ の
+$b$ への正則延長がそこで局所座標を与えるとする。
+\[
+ H(R)=1+\log\left(1+\sup_{D(q)\le R}\max_j|f_j(q)|\right)
+\]
+と置くと
+\begin{equation}\label{eq:rf-growth}
+ \int_1^\infty \frac{R}{H(R)}\,\dd R<\infty.
+\end{equation}
+特に、上記三つの非アフィン型では、三空間の座標の絶対値がすべて
+$\exp(C(1+D)^2\log(2+D))$ 以下となる完備 Ricci 平坦 Kähler 計量は存在しない。
+\end{theorem}
+
+\begin{proof}
+完備性により $H$ は各有限半径で有限である。
+$U$ を縮めて $f_j$ を座標とし、この座標での Hermite 行列を $G$ とする。
+Ricci 平坦性より $\log\det G$ は多重調和である。
+$U\setminus Z$ は単連結なので、ある正則関数 $h$ により
+$\log\det G=\operatorname{Re}h$ と書ける。
+Hartogs の延長定理で $h$ は $U$ 上へ延びるから、さらに小さい近傍で
+$\det G\le C$ を得る。大域的な平行体積形式は仮定していない。
+
+この近傍内の $q\in M$ で $D(q)\le 2R$、$R\ge 1$ とする。
+$B_g(q,1)$ 上で各 $f_j$ の実部と虚部は調和関数であり、
+$\exp(H(4R))$ を加えると正になる。
+Cheng--Yau の局所勾配評価 \cite{CYgradient} を適用して
+\[
+  |\dd f_j(q)|_g\le C\exp(H(4R))
+\]
+を得る。従って $G^{-1}$ の最大固有値は $C\exp(2H(4R))$ 以下である。
+$\det G$ の上界と合わせると、元の $z$ 座標に戻しても
+\[
+ g_q\le C\exp(C H(4R))\,g_{\mathrm{eucl}}
+\]
+となる。ここで $C$ は $R$ に依存せず、行ごとに取り直す。
+
+補題\ref{lem:rf-disc}により、角度を一つ固定して
+$q(t)=u(t,\theta)$、$v(t)=|q'(t)|_g$ に対し
+$\int_{t_0}^\infty v^2\,\dd t<\infty$ とできる。
+$t_0>0$ は上の近傍に入った後に取る。
+$q(t)$ は $M$ のすべてのコンパクト集合を出るので $D(q(t))\to\infty$ である。
+十分大きい $R=2^k$ について、距離が初めて $2R$ に達する時刻と
+それ以前で最後に $R$ となる時刻の間を $I_k$ とする。
+これらの区間の内部は互いに交わらず、
+\[
+ R\le\int_{I_k}v\,\dd t,\qquad
+ v(t)\le C\exp(C H(4R)-t)\quad(t\in I_k).
+\]
+定数 $C_1$ を十分大きく選べば、$t\ge C_1H(4R)$ の部分の長さは
+$1$ 以下である。残りに Cauchy--Schwarz を用いて
+\[
+ (R-1)^2\le C_1H(4R)\int_{I_k}v^2\,\dd t
+\]
+を得る。従って $\sum_k4^k/H(2^{k+2})<\infty$ である。
+$H$ の単調性により、添字をずらしたこの級数の収束から
+\eqref{eq:rf-growth} が従う。最後の増大度なら被積分関数は
+大きな $R$ で $c/(R\log R)$ 以上となり、矛盾する。
+\end{proof}
+
+\subsection{正則断面曲率と Kähler 形式の原始形式}
+
+\begin{theorem}\label{th:rf-defect}
+$U\setminus Z$ 上で正則断面曲率が定数 $K>0$ 以下なら
+\[
+                       \lambda\ge 4\pi/K.
+\]
+ここで正則断面曲率は $J$ 不変な実二平面の断面曲率とする。
+特に完備 Kähler 計量の正則断面曲率の正部分が $b$ への接近とともに
+一様に零に収束することはない。この結論に Ricci 平坦性は不要である。
+\end{theorem}
+
+\begin{proof}
+$a\ne0$ のとき $E_a(t)$ は正則円板であり、極小性と Gauss の方程式から
+誘導計量の Gauss 曲率も $K$ 以下である。
+Bol の等周不等式 \cite[Corollary~1(iii)]{Topping} をこの円板に用いる。
+必要なら少し大きい円板の計量を外側で滑らかに変更して完備曲面上で適用する。
+曲率の上界を使うのは元の円板の上だけである。
+$a\to0$ とし、$\partial E_0(t)$ の長さを $L(t)$ と書けば、
+\[
+ A(t)\bigl(4\pi-KA(t)\bigr)\le L(t)^2\le -2\pi A'(t).
+\]
+ある $t_1$ で $A(t_1)<4\pi/K$ なら、単調性により
+$t\ge t_1$ で $-A'(t)\ge c A(t)$ となる定数 $c>0$ がある。
+従って $A(t)$ は指数的に減衰する。一方、各整数 $m\ge t_1$ で
+\[
+ \int_m^{m+1}\int_0^{2\pi}|u_t|_g\,\dd\theta\,\dd t
+ \le \sqrt{2\pi A(m)}.
+\]
+右辺は総和可能なので、ほとんどすべての放射線の長さが有限となり、
+完備性に反する。最後の主張は、近傍を縮めても固定した円板族の
+$\lambda$ は変わらないことから従う。
+\end{proof}
+
+\begin{corollary}\label{cor:rf-primitive}
+定理\ref{th:rf-defect}の仮定の下で $U\setminus Z$ 上の
+$\omega$ の原始形式 $\beta$ が $|\beta|_g\le B(1+D)$ を満たすとする。
+$B\colon[1,\infty)\to(0,\infty)$ が非減少なら
+$\int_1^\infty B(s)^{-1}\,\dd s<\infty$ である。
+従って Jost--Zuo の消滅定理で用いられる線形成長の原始形式
+\cite[Theorem~2]{GYZ} は、この局所領域上にさえ存在しない。
+\end{corollary}
+
+\begin{proof}
+$S=E_0(t_0)\setminus\{b\}$ の境界を含めて考える。
+$D|_S$ は固有で、誘導計量に関して $1$-Lipschitz である。
+これを一様誤差 $1$ 以内、勾配ノルム $2$ 以下の滑らかな関数 $s$ で近似する。
+実際、計量が一定計量と十分近い局所有限な座標被覆を取り、各座標で畳み込み、
+一の分割で貼ればよい。第 $j$ 項の分割関数を $\chi_j$ とすれば、
+局所誤差を $2^{-j-2}/(1+\sup|\dd\chi_j|)$ 以下にできる。
+境界付近では円板を少し延長して同じ操作を行う。
+
+十分大きな正則値 $r$ に対し、$S$ 内の $\{s\le r\}$ に Stokes の公式を使う。
+もとの境界上の積分は $A(t_0)$ で、部分領域の面積は高々 $A(t_0)-\lambda$ だから、
+\[
+ \lambda\le\left|\int_{s=r}\beta\right|
+ \le B(r+2)\operatorname{length}_g\{s=r\}.
+\]
+ここで水準集合の全成分に境界の向きを付けて積分した。
+余面積公式により、十分大きな $r_0$ に対し
+\[
+ \lambda\int_{r_0}^\infty\frac{\dd r}{B(r+2)}
+ \le\int_S |\dd s|_g\,\dd\operatorname{area}_g
+ \le 2\bigl(A(t_0)-\lambda\bigr).
+\]
+定理\ref{th:rf-defect}により $\lambda>0$ なので結論を得る。
+\end{proof}
+
+\begin{remark}[局所ポテンシャルと定数の最良性]\label{rem:rf-sharp}
+$\dd^c=\tfrac i2(\bar\partial-\partial)$ とする。
+定理\ref{th:rf-defect}の下で $\omega=\dd\dd^c\varphi$ と書けるなら、
+$\varphi$ は $U\setminus Z$ 上で下に有界にならない。
+実際、$\partial E_0(t)$ 上の角度平均 $m(t)$ は
+$-\pi m'(t)=\int_{\partial E_0(t)}\dd^c\varphi=A(t)\ge4\pi/K$ を満たす。
+
+一般の完備 Kähler 計量について定数 $4\pi$ は最良である。
+$\C^2$ の穿孔単位球で $u=\log(|z_1|^2+|z_2|^2)$、
+$t=-u$ とし、$a,b_0>0$ に対して
+\[
+ \Phi(u)=au-b_0\log(-u),\qquad f=\Phi'=a+b_0/t,\qquad
+ \omega=\dd\dd^c\Phi(u)
+\]
+とする。プライムは $u$ 微分を表す。
+$U(2)$ 不変性により $(r,0)$ で計算すればよい。
+Hermite 行列は $r^{-2}\operatorname{diag}(f',f)$ であり、
+実計量の動径成分は $b_0\,\dd t^2/(2t^2)$ だから両端で完備である。
+半径 $e^{-T}$ の円上での平均は $\Phi(-2T)$ なので、$A(T)=2\pi f(-2T)$、$\lambda=2\pi a$ となる。
+
+$G_{j\bar k}=e^{-u}f\delta_{jk}+e^{-2u}(f'-f)\bar z_jz_k$ を用いる。
+動径と直交方向の正則断面曲率 $H_1,H_2$ と両方向の正則双断面曲率 $B_{12}$ は
+\[
+ H_1=-\frac{(\log f')''}{f'}=-\frac2{b_0},\qquad
+ H_2=\frac{2(f-f')}{f^2},\qquad
+ B_{12}=-\frac{(\log f)''}{f'}=-\frac2{tf}+\frac{b_0}{t^2f^2}<0.
+\]
+実際、$z_2=0$ 上では計量行列が対角なので $z_1$ 方向の曲率は
+対角成分の対数微分で得られる。$z_2$ 方向では
+$\partial_2 G_{2\bar k}=0$、$\partial_2\partial_{\bar 2}G_{2\bar 2}=2r^{-4}(f'-f)$
+を使った。$z_2$ の回転不変性と Kähler 対称性により、単位ベクトルの動径複素直線への
+射影の長さの二乗を $s$ とすれば、その正則断面曲率は
+$H_1s^2+4B_{12}s(1-s)+H_2(1-s)^2$ である。
+従って上限は $t\to\infty$ の $H_2$ の極限 $2/a$ である。
+平坦因子を掛けてもこの上限と $\lambda$ は変わらない。
+この例は Ricci 平坦ではない。
+\end{remark}

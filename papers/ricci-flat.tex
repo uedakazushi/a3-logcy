@@ -1,0 +1,170 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Om}{\Omega}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{アフィン三空間の対数 Calabi--Yau 開部分の\\完備 Ricci 平坦 Kähler 計量\\
+\large 平行な対数微分、Stokes データと無限遠の幾何}
+\author{}
+\date{2026年12月23日\quad v0.1（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+非定数の代数的単元の対数微分が平行となる完備 Ricci 平坦 Kähler 計量を調べる。
+単元階数一の標準形では、斉次三次式と、二列の次数の積が四以下の
+単項式型がちょうどそのような計量を許す。
+曲面の端のモノドロミーが必要条件を与え、十分性には
+野生指標多様体上の超 Kähler 計量とその有限群作用を使う。
+平行性を仮定せず、負の Euler 数をもつ標準形などで制限ホロノミーを決定する。
+三次式では二つの異なる構成の測度付き無限遠錐を具体的に求める。
+さらに余次元二の除去が完備計量の曲率と正則関数の増大度に課す制約を証明する。
+\end{abstract}
+
+\section{Introduction}
+複素アフィン三空間の開部分 $U$ で、被約境界が反標準となる滑らかな射影単純正規交叉
+コンパクト化を持つものを考える。非コンパクトの場合には完備 Ricci 平坦 Kähler 計量の存在と
+対数体積形式 $\Om$ に対する $\omega^3=c\,i\Om\wedge\overline{\Om}$ の
+完備解の存在を区別する必要がある。さらに本稿では、単元による写像が平坦な円筒への
+局所直積となる計量の存在を調べる。この条件を
+\begin{equation}\label{eq:par}
+ \exists\,g\ \text{完備 Ricci 平坦 Kähler 計量},\qquad
+ \exists\,f\in\mathcal O_{\mathrm{alg}}(U)^*\setminus\C^*,\quad
+ \nabla^g(\dd\log f)=0
+\end{equation}
+と書く。この条件自体では体積を指定しない。単元階数一なら生成元を使えばよい。
+以下の結果は\cite[定理1.1]{A3} の各表示についてのもので、同論文の網羅性や
+同型類の重複排除の証明には依存しない。
+
+\subsection{標準形と結果}
+$D(F)=\C^3\setminus V(F)$ とし、表の中央の式から $X=D(F)$ を作る。
+$U=X$ または右欄の条件の下で $U=X\setminus Z$ とする。
+$\ell$ は定数を法とする単元の階数である。
+\[
+\begin{array}{ccll}
+ &\ell& F & Z\ne\varnothing\text{ の場合}\\ \hline
+ (1)&3&xyz&---\\
+ (2)&2&p(AB+P(p))&---\\
+ (3)&1&pAB+P(p)&p=A=0\\
+ (4)&1&f_3+f_{\le2}&---\\
+ (5)&1&x(yz-1)-\widehat P(y,z)&x=y=0\quad (*)\\
+ (6)&1&xyz-A(y)-B(z)-a&y=z=0\quad(a\ne0)\\
+ (7)&1&p^2-(s^2-1)y^2+L(s)y+H(s)&---
+\end{array}
+\]
+(2),(3) の $P$ は $P(0)\ne0$ で重根がない（定数を許す）。
+(4) は $f_3$ が滑らかな平面三次曲線を定め、$V(F)$ が滑らか、または
+平行移動後に $F=f_3$ となる。(5) の $P(y)=\widehat P(y,1/y)$ は
+非定数 Laurent 多項式で $\C^*$ で重根がない。$(*)$ では必要なら反転して
+$\widehat P=P\in\C[y],\ P(0)\ne0$ とする。(6) では $A(0)=B(0)=0$、
+両次数は二以上、$A+a,B+a$ の非零根は単純とする。
+(7) では $\deg L\le1,\ \deg H=m\ge2$ で
+$\Delta=(s^2-1)H+L^2/4$ は重根を持たない。
+単元は一意分解と余次元二での延長により $F$ の既約因子で生成される。
+(7) の既約性は一般の $s$ 上で非退化なアフィン二次曲線を得ることによる。
+
+\begin{theorem}[平行な対数微分]\label{th:main}
+上の表示のうち \eqref{eq:par} を満たすものは次の通りである。全てアフィンである。
+\begin{enumerate}
+\item[(1)] $(\C^*)^3$。
+\item[(4)] 平行移動で斉次となるもの。
+\item[(5)] $P=c y^{\pm d}$、$c\ne0$、$1\le d\le4$。
+\item[(6)] $a=0$、$A,B$ がともに二次の単項式。
+\end{enumerate}
+(4)--(6) のこのリストでは $f=F$ と取れ、構成する計量の全ホロノミーは
+$\SU(2)$ である。(5),(6) での体積増大は $R^3$ のオーダーである。
+列挙した全ての場合に、$\Om=\dd x_1\wedge\dd x_2\wedge\dd x_3/F$ に対して
+$\omega^3=C\,i\Om\wedge\overline{\Om}$ を任意の $C>0$ で満たすように取れる。
+(2) の定数の場合の排除には Li--Liu \cite[付録A]{LL} の曲面の議論を用いる。
+\end{theorem}
+
+\begin{theorem}[分解の障害]\label{th:hol}
+体積を指定せず、完備 Ricci 平坦 Kähler 計量があると仮定する。
+次の場合、制限ホロノミーは $\SU(3)$ である。
+\begin{enumerate}
+\item 全ての非アフィン型、および $\chi(U)<0$ の全ての表示。
+\item (3) の全て。
+\item (2) の $P$ が定数の場合で、標準束の平坦接続のホロノミーが有限の場合。
+\end{enumerate}
+特にこれらの範囲で対数体積を指定した完備解があれば全ホロノミーは $\SU(3)$ である。
+\end{theorem}
+さらに (4) は全てに対数体積を指定した完備解がある。
+定理\ref{thm:rf-cubic} は滑らかな場合の扇形の角度 $5\pi/6$ と斉次の場合の
+角度 $\pi$ を、同じ形の測度の式で記述する。
+非アフィン型の定理\ref{th:rf-growth}と定理\ref{th:rf-defect}は
+単元の平行性にも体積の指定にもよらない。例えば三空間の座標が距離の二乗の
+指数関数以下に収まることも、曲率が一様に零へ減衰することもない。
+本稿は \eqref{eq:par} の不成立から一般の計量の非存在を結論しない。
+
+\subsection{先行研究と本稿の役割}
+滑らかな豊富反標準因子の補集合の Tian--Yau 計量 \cite{TY} と、
+比例する二つの豊富因子の補集合の Collins--Li 計量 \cite{CL} が
+三次式の二つの構成の出発点である。Collins--Guenancia \cite[定理A,C, 4.14]{CG} は
+これらの計量のホロノミーや普遍被覆を調べた。
+本稿では二次元の実 Monge--Ampère 方程式を部分 Legendre 変換し、
+極限の角度・重み・スペクトルを求める。また制限ホロノミーについては、
+個別の漸近展開を仮定せずに、被覆の位相から判定する。
+
+Li--Liu \cite{LL} の定理1.1は $2\le m<n$ 個の滑らかな豊富成分の
+単純正規交叉を許す。一方、定理1.2は曲面の二つの豊富成分の場合の非存在を述べる。
+(2) の $P$ が定数の場合はその曲面と円筒の積であるが、因子の非存在だけから
+積上の任意の計量を排除することはできない。
+本稿の分解の障害と曲面端の判定には Ozuch \cite[定理A]{Oz} の有限エネルギー定理、
+Sun--Zhang \cite[定理1.2, 系7.6]{SZ} の重力インスタントンの結果を用いる。
+\cite{Oz,LL} は最近のプレプリントであり、引用結果の正しさを前提とする。
+
+二列の曲面は Blanc--Dolgachev \cite{BD} の階数二のクラスター曲面である。
+Biquard--Boalch \cite{BB} の完備性、Boalch \cite{Boalch,Sibuya} と
+van der Put--Saito \cite{vdPS} による Stokes データの記述を用いる。
+ここで三次元への降下には、有限巡回被覆の作用が超 Kähler 計量を保つことが必要になる。
+曲線の回転、テンソル積および固定点集合を使い、この作用を各次数で同定する。
+
+\input{sections/rf-topology}
+\input{sections/rf-surfaces}
+\input{sections/rf-wild}
+\input{sections/rf-cubic}
+\input{sections/rf-functions}
+\input{sections/rf-holes}
+
+\section{残る問題}
+最も単純な未決定例は $(\C^*)\times\{AB\ne1\}$ と $\{xyz\ne1\}$ である。
+いずれでも対数体積を指定すれば、存在する解は既約でなければならない。
+前者では二つの単元があっても、どちらかを平行とした変数分離は使えない。
+後者では可約ファイバーがある。特に $|xyz-1|$ の対数は
+臨界点を持つ調和関数となる。これを一次増大と仮定する根拠はなく、
+第\ref{sec:rf-cubic}節では同様の関数が超一次増大する例を見た。非アフィン型では、局所的な面積の集中と
+Ricci 平坦性が同時に成立し得るかが残る。
+\input{sections/rf-bibliography}
+\end{document}

@@ -1,0 +1,179 @@
+% !TeX root = ../ricci-flat.tex
+\section{三次式の補空間と無限遠の扇形}\label{sec:rf-cubic}
+
+(4) の三次式を $f$、その最高次部分を $f_3$ とし、
+$E=\{f_3=0\}\subset\Pj^2$ は滑らかとする。
+$U=\C^3\setminus V(f)$ 上で $\Om=\dd z_1\wedge\dd z_2\wedge\dd z_3/f$ とおく。
+分類表の二つの場合をそれぞれ次の計量で比較する。
+無限遠の錐では距離を $R^{-1}$ 倍し、測度は基点中心の単位球の質量を
+$1$ に正規化する。以下の $c$ は正の定数を表し、式ごとに異なり得る。
+
+\begin{theorem}\label{thm:rf-cubic}
+$V(f)$ が滑らかな場合、または平行移動により $f=f_3$ となる場合に、
+$U$ には $\omega^3=c\,i\Om\wedge\overline{\Om}$ を満たす
+完備 Ricci-flat Kähler 計量が存在し、Kähler 形式 $\omega$ は完全形式である。
+以下に構成する計量のホロノミー、体積増大の指数 $\kappa$、
+無限遠の扇形の開き角 $\pi\beta$ は次で与えられる。
+\[
+\begin{array}{c|ccc}
+ &\operatorname{Hol}&\kappa&\beta\\ \hline
+ V(f)\ \text{が滑らか}&\mathrm{SU}(3)&12/5&5/6\\
+ f=f_3 &\mathrm{SU}(2)&7/3&1
+\end{array}
+\]
+両者で $\operatorname{Vol}B(o,R)\asymp R^\kappa$ であり、
+測度付き無限遠錐は次の閉扇形である。
+\begin{equation}\label{eq:rf-sector}
+ 0\le\theta\le\pi\beta,\qquad
+ g_\infty=\dd r^2+r^2\dd\theta^2,\qquad
+ \dd\mu_\infty=c\,r^{\kappa-1}\sin^{1/3}(\theta/\beta)\,\dd r\,\dd\theta .
+\end{equation}
+さらに $R^{-1/\beta}\log|f|$ の極限は向きと定数倍を除いて
+$r^{1/\beta}\cos(\theta/\beta)$ であり、
+$\sup_{B(o,R)}|\log|f||\asymp R^{1/\beta}$ である。
+\end{theorem}
+
+\subsection{滑らかな三次曲面の場合}
+$\Pj^3$ における無限遠の平面を $D_1$、
+$V(f)$ の射影閉包を $D_2$ とする。$f_3$ の射影零点が滑らかなので、
+$D_2$ は無限遠でも滑らかで、$D_1$ と $E$ に沿って横断的に交わる。
+両者の次数は $(d_1,d_2)=(1,3)$、和は反標準因子であり、
+$\operatorname{div}(\Om)=-D_1-D_2$ である。
+Collins--Li の存在定理と大域ポテンシャルの構成
+\cite[定理1.2, 5.1]{CL} が適用でき、ホロノミーは
+\cite[定理C(1)]{CG} による。
+
+$\mathcal O(1)$ の共通の Hermite 計量から誘導したノルムで、
+$D_i$ を定める切断 $S_i$ の深さを $x_i=-\log\|S_i\|$ と書く。
+\cite[\S\S 2.3--2.7, \S 3, \S 5.3末尾]{CL} によれば、
+距離を $R^{-1}$ 倍した極限では $R^{-6/5}x_i$ が象限の座標であり、
+計量は同次次数 $5/3$ の狭義凸関数の Hessian 計量の完備化、
+測度は Lebesgue 測度の定数倍である。ここではこの極限の記述を用い、
+扇形の角度と測度を求める。
+
+測度については局所的にも確認できる。$T=R^{6/5}$ とし、
+$E$ の近傍で $D_i=\{\xi_i=0\}$ となる局所座標 $(\xi_1,\xi_2,w)$ を取る。
+$\Om=a(\xi,w)\,\dd\log\xi_1\wedge\dd\log\xi_2\wedge\dd w$
+で $a$ は正則かつ非零である。$x_i=-\log|\xi_i|+O(1)$ なので、
+コンパクト台を持つ連続関数を $x/T$ に代入し $T^{-2}\omega^3$ で積分すると、
+$-\log|\xi_i|=T X_i$ という置換と優収束により、
+角度と $w$ の積分を係数とする $\dd X_1\,\dd X_2$ が極限に現れる。
+分割関数を用いて足し合わせると、一成分だけを含む座標近傍の寄与は
+$O(T^{-1})$、内部のコンパクト部分は $O(T^{-2})$ である。
+従って辺に集中する測度はない。
+
+極限座標も $x_i$ と記し、$y_i=x_i/d_i$、
+$s=y_1+y_2,\ t=y_1-y_2$ とおく。全体の定数をポテンシャル $u$ に
+吸収する。$s>|t|$ で $p=u_s$ と書けば、
+\cite[補題2.1, 式(8), (9), (24)]{CL} から
+\begin{equation}\label{eq:rf-ma}
+ g_\infty=D^2_{s,t}u,\qquad p>0,\qquad
+ p\det D^2_{s,t}u=C>0,\qquad \lim_{s\downarrow |t|}p(s,t)=0 .
+\end{equation}
+実際、$\sum d_i u_{x_i}=2u_s$ であり、両端の条件は
+この和が各辺で消えることを表す。$t=0$ では同次性から従う。
+
+\begin{lemma}\label{lem:rf-flatten}
+式 \eqref{eq:rf-ma} の計量と $\dd s\,\dd t$ は、
+$\beta=5/6,\ \kappa=12/5$ の \eqref{eq:rf-sector} を与える。
+\end{lemma}
+\begin{proof}
+$q=2p^{3/2}/(3\sqrt C)$ とおく。固定した $t$ に対し $p$ は $s$ とともに
+狭義増加し、$s\to\infty$ で $p(s,t)=s^{2/3}p(1,t/s)\to\infty$ である。
+従って $(t,q)$ は上半平面全体の座標になる。平方完成により
+\[
+ g_\infty=\frac{\dd p^2+(C/p)\dd t^2}{u_{ss}}
+          = A(\dd q^2+\dd t^2),\qquad A=\frac{C}{p u_{ss}} .
+\]
+$(t,q)=\rho(\cos\varphi,\sin\varphi)$ と書く。同次性から
+$L=s\partial_s+t\partial_t=\rho\partial_\rho$ で、
+$g_\infty(L,\cdot)=\frac23\dd u=A\rho\,\dd\rho$ である。
+この一形式が閉じているため $A$ は $\rho$ だけに依存し、
+次数から $A=A_0\rho^{-1/3}$ となる。そこで
+$r=\sqrt{A_0}\rho^\beta/\beta,\ \theta=\beta\varphi$ とすれば
+計量は極座標の Euclid 計量になり、完備化は開き角 $5\pi/6$ の閉扇形である。
+また
+\[
+ \dd s\,\dd t
+ =A\sqrt{p/C}\,\dd q\,\dd t
+ = c\,\rho\sin^{1/3}\varphi\,\dd\rho\,\dd\varphi
+ = c\,r^{7/5}\sin^{1/3}(\theta/\beta)\,\dd r\,\dd\theta .
+\]
+\end{proof}
+
+元の座標では $3t=\log|S_2/S_1^3|=\log|f|+O(1)$ である。
+従って補題の $t=\rho\cos\varphi$ が所要の極限を与える。
+上からの増大評価には \cite[\S 4.7, 補題4.14, 定理5.1]{CL} による
+$1+|x|\asymp(1+\operatorname{dist}(o,\cdot))^{6/5}$ を使い、
+下からは極限の単位球の内部で $t\ne0$ の点を取ればよい。
+
+\subsection{斉次三次式の場合}
+$Y=\Pj^2\setminus E$ とおき、$\pi(z)=[z]$ を考える。
+\[
+ (\pi,f)\colon U\longrightarrow Y\times\C^*
+\]
+は次数三の有限エタール被覆である。実際、同次座標の局所的な選択で
+$z=a\,v$ と書けば、$f(z)=a^3 f(v)$ かつ $f(v)\ne0$ である。
+Euler ベクトル場 $L=\sum z_i\partial_{z_i}$ による縮約
+$\iota_L\Om$ はスカラー作用に関して不変かつ水平で、$Y$ 上の二形式
+$\eta$ に降下する。アフィン座標で見ると $\eta$ の極因子は $E$ であり、
+\[
+ \pi^*\eta\wedge \dd\log f=3\Om .
+\]
+従って $Y$ の Tian--Yau 計量 \cite{TY} と
+$\C^*$ の平坦円筒計量 $|\dd\log w|^2$ の積を引き戻せばよい。
+曲面には \cite[定理4.2]{CL} の大域ポテンシャルを持つ計量を取り、
+円筒にも $(\log|w|)^2$ の定数倍を使える。
+有限被覆なので完備性を保つ。積のホロノミーは
+\cite[定理A(1)]{CG} により $\mathrm{SU}(2)$ であり、
+有限被覆で制限ホロノミーは変わらず、この群は連結なので全ホロノミーも同じである。
+
+無限遠で被覆の三枚がどうつながるかを見るため、
+$S=\{v\in\C^3:f(v)=1\}$ を取る。$S$ は滑らかな射影三次曲面
+$\{f(v)=b^3\}\subset\Pj^3$ から $E$ を除いたものである。
+$S\times\C^*\to U,\ (v,a)\mapsto av$ は
+$(v,a)\mapsto(\zeta v,\zeta^{-1}a)$、$\zeta^3=1$ による商であり、
+上の計量はこの被覆上で $S\to Y$ による引き戻しと
+$9|\dd\log a|^2$ の積になる。
+
+曲面端では $E$ への対数深さ $x$ に対して Calabi 模型の動径は
+$b_0=c x^{3/4}$、円周と楕円曲線の長さの尺度はそれぞれ
+$x^{-1/4},x^{1/4}$ である
+\cite[\S 2.2, 定理4.2]{CL}。$S\to Y$ は法方向で三乗なので、
+引き戻した等位面も連結で、直径は $O(b_0^{1/3})$ である。
+模型との誤差は指数減衰するので、極限は半直線であり、
+極限測度は $\dd x=c b_0^{1/3}\dd b_0$ に比例する。
+円筒の極限座標 $t=3\log|a|=\log|f|$ と $b_0$ はいずれも
+商群が固定する。従って商の極限も同じ半平面となり、
+$(t,b_0)=r(\cos\theta,\sin\theta)$ の極座標で
+\eqref{eq:rf-sector} を得る。これで定理\ref{thm:rf-cubic} の証明が終わる。
+
+\subsection{扇形の角方向のスペクトル}
+\begin{proposition}\label{prop:rf-link}
+\eqref{eq:rf-sector} の角方向に、閉区間上の滑らかな関数を
+$\int (|v|^2+|v'|^2)\sin^{1/3}(\theta/\beta)\,\dd\theta$
+をノルムの二乗として完備化した形式領域を取る。この自然境界条件での非負 Laplacian の
+固有値は全て単純で、
+\[
+ \lambda_j=\frac{j(j+1/3)}{\beta^2},\qquad j=0,1,2,\ldots
+\]
+である。従って測度付き錐上の非負同次次数を持つ調和関数の次数は $j/\beta$ である。
+\end{proposition}
+\begin{proof}
+$z=\cos(\theta/\beta)$ と変換すると、測度は
+$(1-z^2)^{-1/3}\dd z$ の定数倍になり、作用素の $\beta^2$ 倍は
+\[
+ -(1-z^2)\partial_z^2+\tfrac43 z\partial_z
+\]
+となる。$z$ の多項式は両端で重み付き法線微分が零となるので、
+部分積分により作用素の定義域に入る。次数 $j$ 以下の多項式の空間は
+不変で、最高次係数に対する作用は $j(j+1/3)$ 倍である。
+従って直交化した多項式 $P_j$ が固有関数となる。
+多項式はこの有限測度について $L^2$ に稠密なので、これで全てである。
+動径部分から同次次数 $\gamma\ge0$ は
+$\gamma(\gamma+\kappa-2)=\lambda_j$ を満たす。
+$\kappa-2=1/(3\beta)$ より $\gamma=j/\beta$ であり、
+$r^\gamma P_j(\cos(\theta/\beta))$ は頂点でも弱調和である。
+実際、半径 $\epsilon$ の円弧を通る境界項は
+$O(\epsilon^{\kappa-2+\gamma})$ で零に収束する。
+\end{proof}

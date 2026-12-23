@@ -1,12 +1,20 @@
 # 複素アフィン三空間の log Calabi–Yau 開部分
 
-2026-12-22 / v0.15
+2026-12-23 / v0.16（分類稿 v0.15、計量稿 v0.1）
 
 [研究方針](00_research_plan.md) → [主原稿](papers/a3-logcy.tex) → [研究ノート](01_research_notes.md) → [文献ノート](02_literature.md)。
 
 滑らかな射影 SNC コンパクト化で被約境界が反標準となる、複素アフィン三空間の開部分の抽象同型分類を目指す公表用研究草稿。補集合の純次元性、アフィン性、方程式の次数の上限を仮定しない。[定理1.1](papers/a3-logcy.tex)に七つのアフィン化の族、パラメータの同値関係および非アフィン型の存在条件をまとめた。非アフィン型は各アフィン化につき高々一つで、存在すれば直線一本を除く表示がある。
 
 **証明の状態**　全分岐について証明案を収録している。第23節（定理23.12）と第29節（定理29.1）の証明の連鎖を重点的に再読し、整数係数での接続写像・巡回和・消滅基底・根基の周期・判別式の極位数の記述を補った。反例は今回の範囲では得ていないが、全証明の独立な再構成と優先権の確認は未了である。詳細は [研究方針](00_research_plan.md) の公表前の課題。正本はこのリポジトリの main。作業時は [AGENTS.md](AGENTS.md) を参照。
+
+## 完備 Ricci 平坦 Kähler 計量
+
+[独立稿](papers/ricci-flat.tex)は下表の各表示を直接扱う。主稿の網羅性の証明には依存しない。定理1.1は非定数の代数的単元の対数微分が平行になる完備解の判定である。トーラス、斉次三次式、(5) の指数の絶対値が 1–4 の単項式、(6) の定数項零の二次単項式二列で構成する。滑らかな (4) でも Collins–Li の計量がある。この計量には平行な非零一形式がない。
+
+- [第2節](papers/sections/rf-topology.tex)は負の Euler 数の全例、非アフィン型、(3) 全例などで存在を仮定して制限ホロノミーを決定する。
+- [第3節](papers/sections/rf-surfaces.tex)・[第4節後半](papers/sections/rf-wild.tex)は曲面の端の判定、五つの曲面の超 Kähler 計量と降下、[第5節](papers/sections/rf-cubic.tex)・[第6節](papers/sections/rf-functions.tex)は三次式二型の測度付き無限遠錐と普遍被覆の正則関数環、[第7節](papers/sections/rf-holes.tex)は直線除去での座標増大と正則断面曲率の障害を扱う。
+- 証明案の段階。Ozuch と Li–Liu のプレプリント、Biquard–Boalch の対応などを使用し、再検証点は[研究方針](00_research_plan.md)と[研究ノート](01_research_notes.md)を参照。平行性のない一般の存在判定は未完である。
 
 ## 分類表と証明の参照先
 
@@ -56,7 +64,9 @@ LuaTeX-ja と和文フォントを含む TeX Live または MacTeX、latexmk、B
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/a3-logcy.tex"
 ```
 
-出力は build/a3-logcy.pdf と build/a3-logcy.synctex.gz。VS Code ではこのディレクトリを開いて LaTeX Workshop の既定レシピを使う。PDF は追跡しない。外部データは使わない。定理A.7、A.18は整数の有限列挙と有理数体上の厳密計算を含む。
+計量稿は `latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ricci-flat.tex"` で組版し、`build/ricci-flat.pdf` と同じ場所に SyncTeX が出力される。引用は稿内に含む。Python 3 と SymPy で `python -B checks/rf.py` を実行すると、端の行列と五つの曲面の多項式恒等式を検査する。これは等長性・完備性や引用定理の独立検証を含まない。
+
+分類稿の出力は build/a3-logcy.pdf と build/a3-logcy.synctex.gz。VS Code ではこのディレクトリを開いて LaTeX Workshop の既定レシピを使う。PDF は追跡しない。外部データは使わない。定理A.7、A.18は整数の有限列挙と有理数体上の厳密計算を含む。
 
 定理A.7の計算は Python 3 と SymPy（1.14.0 で実行）で `python checks/quartic.py` を実行する。十二候補と八組の終結式の最大公約数の指数を出力し、独立に Gröbner 基底も計算する。いずれの検算も Python の最適化は無効にする。
 

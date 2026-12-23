@@ -1,0 +1,88 @@
+% !TeX root = ../ricci-flat.tex
+\section{距離から見た単元}\label{sec:rf-functions}
+単元の平行性と抽象的な分解との隔たりを、距離が境界の対数座標で
+上から制御できる場合に調べる。滑らかな射影単純正規交叉コンパクト化で、
+各境界座標近傍の小さい多重円板上で
+\begin{equation}\label{eq:rf-logbound}
+ 1+D\le C\left(1+\sum_{i=1}^k|\log|z_i||\right)^N,\quad
+ D=\operatorname{dist}(o,\cdot),\quad \partial U=\{z_1\cdots z_k=0\}
+\end{equation}
+とする。ここで $\partial U$ はコンパクト化の境界を指す。
+
+\begin{lemma}\label{lem:rf-char}
+\eqref{eq:rf-logbound} の下で、普遍被覆上の正則関数 $h$ が
+ユニタリ指標に従って変換し $|h|\le C(1+D)^a$ ならば定数である。
+\end{lemma}
+\begin{proof}
+境界の各メリディアンに対する指標を $e^{2\pi i\alpha_i}$、
+$0\le\alpha_i<1$ と表す。局所で $h\prod z_i^{-\alpha_i}$ は一価正則で、
+他の座標を固定した Laurent 展開に負べきが現れない。
+実際、極限での増大は $|z_i|^{-1}$ より小さい。多重 Laurent 展開で
+多重円板全体に延びる。よって $|h|$ はコンパクト化上の連続な多重劣調和関数に延びる。
+境界での多重劣調和性は上に有界な多重劣調和関数の除去可能性による。
+最大値原理から一定となる。
+\end{proof}
+
+\begin{proposition}\label{prop:rf-unit}
+単元階数一の表の $U$ 上で完備 Ricci 平坦 Kähler 計量が
+\eqref{eq:rf-logbound} を満たすとき、制限ホロノミーが $\SU(3)$ より小さい
+ことと $\dd\log F$ が平行であることは同値である。
+特に次数積が四を超える単項式型では、この増大条件だけでも
+制限ホロノミーは $\SU(3)$ に限られる。
+\end{proposition}
+\begin{proof}
+平坦なら $U$ は円周とホモトピー同値となる。Euler 数と定理\ref{th:hol}から
+残るのは斉次三次式と単項式型だけであるが、その普遍被覆はそれぞれ
+$\C$ と三次式の Milnor ファイバー、または $\C$ と単連結な
+$S_{d,e}$ の積で、いずれも第二ホモロジーを持つ。
+従って真の分解では普遍被覆の平坦因子は $\C$ である。
+その座標を $w$ とすると生成元は $w\mapsto aw+b$ と作用する。
+$a\ne1$ なら原点を移して $b=0$ とし、各点への最短経路の持ち上げを使うと
+$|w|\le C+D$ である。補題\ref{lem:rf-char}に反する。
+$a=1$ の場合、$\log F$ の増分を $2\pi i$ と選ぶと
+$w-b\log F/(2\pi i)$ は一価である。これが対数座標の多項式増大を持つことには
+一つ注意が要る。最短経路上の $\log F$ の虚部を評価する代わりに、
+実部を用いる。$b=0$ は補題で除かれる。
+一価関数 $h=2\pi i w/b-\log F$ の実部は $C(1+D)+|\log|F||$ 以下の
+絶対値を持ち、$F$ は境界で有理型なので対数座標で多項式増大である。
+一変数の円周上で実部の Fourier 係数を取ると、$h$ の負の Laurent 係数は
+すべて零である。実際、次数 $-j<0$ の係数は
+$(a_{-j}r^{-j}+\overline{a_j}r^j)/2$ となる。従って $h$ がコンパクト化へ延びて
+定数となり、$\dd\log F$ は平行である。逆は直ちに従う。
+\end{proof}
+
+\begin{theorem}\label{th:rf-ring}
+定理\ref{thm:rf-cubic}の計量とその普遍被覆を考える。
+距離の $a$ 乗以下の増大の正則関数の空間を $\mathcal O_a$ とする。$a\ge0$ ならば
+\[
+ \mathcal O_a(U)=\C,\qquad
+ \mathcal O_a(\widetilde U)=
+  \bigoplus_{0\le j\le\lfloor\beta a\rfloor}\C\,(\log f)^j .
+\]
+従って普遍被覆上の多項式増大正則関数環とその増大度から、二つの場合を区別できる。
+\end{theorem}
+\begin{proof}
+滑らかな場合の距離の比較は第\ref{sec:rf-cubic}節にある。
+斉次の場合は原点の吹上げを使えば $Y$ への射影が正則に延び、
+楕円曲線への対数深さと $|\log|f||$ はいずれも境界の対数座標で一次以下となる。
+距離を上から評価するには、有限被覆の下で基点の像からの最短経路を逆向きに
+持ち上げ、有限個の端点と基点の距離を加えればよい。
+よって両方とも \eqref{eq:rf-logbound} が成立し、底の主張は補題\ref{lem:rf-char}による。
+
+$\ell_f=\log f$ を普遍被覆上に取る。実部の増大度 $1/\beta$ と
+Cheng--Yau 勾配評価から半径 $R\ge1$ の球上で
+$|\dd\ell_f|\le C R^{1/\beta-1}$ である。実部と虚部は共役なので、
+球の二倍での実部の上界に勾配評価を使えばよい。
+積分すると $|\ell_f|\le C(1+R)^{1/\beta}$ であり、
+底の球への全射性から実部だけでこの次数に達する。
+
+Colding--Minicozzi の定理 \cite{CM} により $\mathcal O_a(\widetilde U)$ は有限次元である。
+被覆生成元の引戻しを $T$ とする。固有関数を一つ取ると、
+両方向の軌道の距離が高々一次なので固有値の絶対値は一である。
+その絶対値は最短経路の持ち上げで底の距離の多項式以下となり、
+補題\ref{lem:rf-char}によって固有関数は定数である。従って $T$ はユニポテントである。
+$T\ell_f=\ell_f+2\pi i$ なので、$(T-1)h$ が $\ell_f$ の多項式ならば
+多項式の差分を取ることで同じ差分を持つ多項式が存在する。
+差し引いた不変関数は多項式増大であるから定数である。
+冪零次数の帰納法と $\ell_f$ の増大度から従う。
+\end{proof}
