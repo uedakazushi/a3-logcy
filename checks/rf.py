@@ -73,4 +73,35 @@ check([x*y*z-1-y**2-z**2], [x,y,z], x1*z-1-y**2, x4*y-1-z**2, x1*x4-y*z-x)
 check([a*z-1-y**2, d*y-1-z**2], [a,d,y,z],
       (a*d-y*z)*y-z-a, (a*d-y*z)*z-y-d, (a*d-y*z)*y*z-1-y**2-z**2)
 
-print("Torus bundle monodromy and all five surface presentations verified.")
+# Threefold positive vertex: the six ordered chambers and the endpoint equations.
+rays = [s.Matrix(v) for v in [(1, 0), (0, 1), (-1, -1)]]
+collapsing = [s.Matrix(v) for v in [(0, 1), (1, 0), (1, -1)]]
+A, B0, N, j = s.symbols("A B0 N j", positive=True)
+for i, vi in enumerate(rays):
+    assert vi.dot(collapsing[i]) == 0
+    for k, vk in enumerate(rays):
+        if k == i:
+            continue
+        assert abs(s.Matrix.hstack(collapsing[i], collapsing[k]).det()) == 1
+        alpha = A*vi - B0*vk
+        p = N*A*vi
+        assert (p-j*alpha - ((N-j)*A*vi+j*B0*vk)).applyfunc(s.expand).is_zero_matrix
+        assert s.simplify(s.Matrix.hstack(p, alpha).det()**2-(A*B0*N)**2) == 0
+# lambda = l + i h, |u|^2 = tau. Nonzero Jacobian of the two real endpoint equations.
+l, h0, tau = s.symbols("l h0 tau", real=True)
+system = s.Matrix([A-B0*(l**2+h0**2), 2*l-tau*(l**2+h0**2)])
+for sign in [1, -1]:
+    pt = {tau: 0, l: 0, h0: sign*s.sqrt(A/B0)}
+    assert system.subs(pt).is_zero_matrix
+    assert s.simplify(system.jacobian([l, h0]).det().subs(pt)**2 - 16*A*B0) == 0
+
+# Legendre reduction: Schur complement and determinant for two circle directions.
+g11, g12, g22, u1, u2, v1, v2, W0 = s.symbols("g11 g12 g22 u1 u2 v1 v2 W0")
+G = s.Matrix([[g11,g12],[g12,g22]])
+D = s.diag(G,G)
+U1, U2 = s.Matrix([u1,u2]), s.Matrix([v1,v2])
+Bmix = U1.row_join(U2).col_join((-U2).row_join(U1))
+schur = W0*s.eye(2)-Bmix.T*D.inv()*Bmix
+assert s.simplify(schur-schur[0,0]*s.eye(2)).is_zero_matrix
+assert s.factor(D.det()*schur.det()-(G.det()*schur[0,0])**2) == 0
+print("Monodromy, five surface presentations, Schur complement and vertex identities verified.")

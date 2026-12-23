@@ -1,0 +1,253 @@
+% !TeX root = ../ricci-flat.tex
+\section{周期的な判別集合と生成場の増大}\label{sec:rf-gap}
+
+前節の記号で $k=m+2$ と置く。$M$ の $o$ を中心とする計量球を $B_R$ と書き、
+\[
+             L_g(R)=1+\max_{1\le a\le m}\sup_{B_R}|K_a|_g
+\]
+とする。最短経路を持ち上げれば、元の空間の球で計算しても同じ値を得る。
+
+\begin{theorem}[生成場の増大の下限]\label{th:rf-gap}
+$U_{d,\ell}$ 上の $T^m$ 不変な完備 Ricci 平坦 Kähler 計量で、
+対数体積を指定したものについて
+\[
+          \liminf_{R\to\infty}\frac{\log L_g(R)}{\log R}>0 .
+\]
+$\ell=0$ のとき左辺には $d$ だけに依存する正の下界がある。
+特に $\{xyz\ne1\}$ では、二つの生成場がともに有界な場合や
+対数のべきで抑えられる場合に完備解はない。
+\end{theorem}
+
+これは対称性と増大条件を伴う非存在結果である。証明の要点は、
+増大が遅いと仮定すると、ある尺度で調和関数 $h$ が球の半径をほとんど保ち、
+その像での計量係数が平均で定数に近づくことである。
+一方、同じ尺度で周期的に繰り返す判別集合は、係数の二階微分に
+零にならない寄与を与える。
+
+\subsection{判別集合に沿う分布の等式}
+\begin{lemma}\label{lem:rf-source}
+定理\ref{th:rf-moment}の仮定の下で $V,W$ は局所可積分である。
+$P(p)=\max(0,-p_1,\ldots,-p_{d-1})$ とすると $\R^m\times\C$ 上で
+\begin{equation}\label{eq:rf-source}
+ \Delta_w V+D_p^2 W
+ =-2\pi\sum_{j\in\Z}D_p^2P(p-j\alpha)\,\delta_{w_j}
+\end{equation}
+が分布として成り立つ。$D_p^2$ は $p$ に関する Hessian を表す。
+\end{lemma}
+\begin{proof}
+\eqref{eq:rf-box} の $L(w)$ は任意の有限次数で局所可積分である。
+これは先の Riesz 分解で対数核の各有限次数の積分が極の位置によらず
+局所有界であることから従う。また $V$ は正定値で、
+$\int_B\operatorname{tr}V\,\dd p$ は $\Phi_p$ の境界流束だから $CL(w)$ 以下である。
+従って $\Phi,V,W$ は局所可積分であり、ほとんど全ての $w$ で
+$p$ の全域において $D_p^2\Phi=V$ なのでこの式は分布としても成立する。
+
+$w_j$ の近くの $w$ の円板で $q=p-j\alpha$ と置き、ポテンシャルから
+$j\alpha\cdot s$ を引いて勾配を $q$ にする。Legendre 変換は
+$\Phi(p,w)$ のままである。$q_1,\ldots,q_{d-1},0$ の最小値を達成する項が
+唯一であれば、その零座標を除いたチャートで $w_j$ の上でも自由である。
+最小値が $0$ のとき $\Phi$ はこの点の近くで滑らかである。
+
+最小値が $q_i<0$ のとき、$x_i$ を除き $x_d$ を入れたチャートに移る。
+こちらのモーメントは $x_d$ に $-q_i$、他の $x_a$ に $q_a-q_i$、
+$y$ には元の $q$ の対応成分を取る。二つのチャートのポテンシャルはこの
+規格化で、共通部分では $w$ の調和関数の差しかなく、差は $w_j$ に滑らかに延びる。
+最後の点を確かめるため、$x=0,w=w_j,y_a=1$ の近くで局所不変ポテンシャルを取る。
+$y$ は単位円を含む小円環とし、$x$ の多重円板との積では二次コホモロジーが
+零なので前節と同じ構成が使える。$x$ の回転のモーメントは固定点で零、
+$y$ については一次式で調整する。この局所ポテンシャルと各チャートの差は
+対数半径の微分が零であり、除かなかった座標を小さい非零定数に
+（$y$ は $1$ に）固定した切断上で $w_j$ まで滑らかである。
+小さい $|1-e^w|>0$ の各ファイバーでこの局所領域の対数半径の範囲は凸なので、
+二つの切断での比較は同じ差を与える。
+
+$\log|x_i|=\log|1-e^w|-\sum_{a\ne i}\log|x_a|$ を使うと
+$q\cdot s$ は新チャートの対応する内積と $q_i\log|1-e^w|$ の和である。
+従って $\Phi$ は $w_j$ の近くで滑らかな項と
+$-P(q)\log|1-e^w|$ の和となる。
+$\Delta_w\log|1-e^w|=2\pi\sum_j\delta_{w_j}$ だから、ほとんど全ての
+固定した $p$ に対し $\Delta_w\Phi=-W-2\pi\sum_j P(p-j\alpha)\delta_{w_j}$
+を得る。例外は可算個の壁の和に含まれる。局所可積分性と Fubini の定理で
+この等式を全変数の分布として得た後、$p$ で二度微分すればよい。
+\end{proof}
+
+\subsection{増大の遅い尺度の選択}
+ここからは \eqref{eq:rf-schur} の $c(w)=c>0$ が定数であることを使う。
+$\rho$ を $o$ からの距離、$v(R)$ を $B_R$ の体積として
+\[
+ N_R(a)=\sup_{B_R}|\nabla(a\cdot h)|,\quad
+ I(R)=\int_{B_R}(R^2-\rho^2)\,\dd\operatorname{vol}_g,\quad
+ F(R)=R^{-k-2}I(R).
+\]
+$h$ は自由点で階数 $k$ を持つので $N_R$ は $\R^k$ 上のノルムである。
+以下 $C_g,c_g$ は計量ごとに決められる正定数で、行ごとに変わり得る。
+\eqref{eq:rf-quotient} により $|\nabla t|^2=|\nabla\theta|^2=c^{-1}\det G$、
+$|\nabla p_a|=|K_a|$ である。特に $R\ge1$ で
+\begin{equation}\label{eq:rf-volupper}
+ c_g|a|\le N_R(a)\le C_g L_g(R)^m |a|,\qquad
+ v(R)\le C_g R^k L_g(R)^{3m}\quad(R\gg_g1).
+\end{equation}
+実際、$h(B_R)$ の最初の $m$ 座標は絶対値が $RL_g(R)$ 以下で、
+残る二座標は $C_g RL_g(R)^m$ 以下である。
+\eqref{eq:rf-density} より $\int_{B_R}|\nabla t|^2$ は像の Lebesgue 測度の
+$(2\pi)^m$ 倍以下である。Bochner 公式で $|\nabla t|^2$ は劣調和であり、
+固定した自由点で正なので平均値不等式 \cite[定理4.1(a)]{HKX} が上の体積評価を与える。
+
+\begin{lemma}\label{lem:rf-scales}
+次元と $\ell$ を固定し、計量 $g_i$ の列で
+$\liminf_{S\to\infty}\log L_{g_i}(S)/\log S\to0$ とする。
+定数列を許す。各計量にあらかじめ任意の下限 $R_{*,i}\ge i$ を指定しても、
+$R=R_i\ge R_{*,i}$ を選んで
+\begin{equation}\label{eq:rf-scale}
+ \sup_{a\ne0} N_{2R}(a)/N_R(a)=1+o(1),\qquad
+ RF'(R)/F(R)\le o(1)
+\end{equation}
+とできる。ここで $o(1)$ は $i\to\infty$ に関する。
+\end{lemma}
+
+\begin{proof}
+$D(R)=-\log\operatorname{vol}_{\R^k}\{a:N_R(a)\le1\}$ は非減少である。
+各 $i$ で十分大きい $S_i$ を選び $\log L_{g_i}(S_i)=o(\log S_i)$ とし、
+$R_{*,i}$ と \eqref{eq:rf-volupper} の各定数、$D(R_{*,i})$、
+$\log F(R_{*,i})$ に由来する固定項は $\log S_i$ で割ると零に近づくようにできる。
+\eqref{eq:rf-volupper} から $D(S_i)\le o(\log S_i)$、
+$\log F(S_i/2)\le o(\log S_i)$ である。
+$[R_{*,i},S_i/2]$ において測度 $\dd R/R$ を確率に規格化すると、
+$D(2R)-D(R)$ は非負で平均が $o(1)$ である。
+$RF'/F$ の平均も上から $o(1)$ であり、$I$ の単調性から下界 $-k-2$ がある。
+従って前者が $o(1)$ となる相対測度 $1-o(1)$ の部分に、後者が $o(1)$ 以下の点がある。
+
+単位球を $E_{2R}\subset E_R$ と書く。ある方向でノルムの比が $1+\delta$ を
+超えれば、$E_{2R}$ の極集合（双対ノルムの単位球）の元で、$E_R$ 上の最大値
+$M_0$ が $1+\delta$ を超える線形形式がある。
+最大点を $a_0$ とすると、$\sigma=\delta/(3+3\delta)$ に対して
+$(1-\sigma)a_0+\sigma E_R$ では値が $(1-2\sigma)M_0>1$ となる。
+少なくとも $\sigma^k$ の体積比が失われるので、選んだ半径での一様性が従う。
+\end{proof}
+
+\subsection{調和写像による半径の比較}
+補題\ref{lem:rf-scales}の列で、計量と半径の添字を省き
+\[
+ Q=\frac1{v(R)}\int_{B_R}\mathcal G\,\dd\operatorname{vol}_g
+   =\operatorname{diag}(A,b I_2),\qquad
+ H=Q^{-1/2}h=(u,\operatorname{Re}z,\operatorname{Im}z)
+\]
+とする。ここで $u=A^{-1/2}p,\ z=w/\sqrt b$ である。
+
+\begin{lemma}\label{lem:rf-balls}
+この規格化で
+\begin{gather}
+ \sup_{B_R}\|\dd H\|_{\mathrm{op}}\le1+o(1),\qquad
+ \frac1{v(R)}\int_{B_R}\|Q^{-1/2}\mathcal G Q^{-1/2}-I_k\|\,\dd\operatorname{vol}_g=o(1),
+ \label{eq:rf-gram}\\
+ H^{-1}\bigl(B^{\mathrm{eucl}}_{R/4}(0)\bigr)\subset B_{R/2}
+ \quad(i\gg1).\label{eq:rf-cover}
+\end{gather}
+さらに $Q\ge c_g I_k$ であり、$c_g$ は半径の選択前に各計量で指定できる。
+\end{lemma}
+
+\begin{proof}
+$N_{2R}(a)^2-|\nabla(a\cdot h)|^2$ は $B_{2R}$ 上非負かつ優調和である。
+弱 Harnack 不等式 \cite[定理4.1(b)]{HKX} と \eqref{eq:rf-scale} により、
+その $B_R$ 平均は
+$C(n)(N_{2R}(a)^2-N_R(a)^2)=o(1)N_R(a)^2$ 以下である。
+従って $a^{\mathsf T}Qa=(1+o(1))N_R(a)^2$ が一様に成立する。
+これと \eqref{eq:rf-volupper} で下界と作用素ノルムの上界が従う。
+規格化後の Gram 行列は平均が単位行列で各固有値が $1+o(1)$ 以下だから
+\eqref{eq:rf-gram} の積分評価も従う。
+
+$H(o)=0$ なので $|H|\le (1+o(1))\rho$ が $B_R$ で成り立つ。
+Bishop--Gromov 比較により $I(R)\asymp R^2v(R)$ で、比較定数は次元だけによる。
+調和性と \eqref{eq:rf-gram} により、Lipschitz 切断関数 $(R^2-\rho^2)_+$ で
+部分積分して
+\[
+ (k+o(1)) I(R)=\int_{B_R}(R^2-\rho^2)|\dd H|_{\mathrm{HS}}^2
+ =2\int_{B_R}\rho\langle\dd H(\nabla\rho),H\rangle
+ \le (2+o(1))\int_{B_R}\rho |H|.
+\]
+一方、$I'(R)=2Rv(R)$ なので
+\[
+ \frac{RF'(R)}{F(R)}=\frac{2\int_{B_R}\rho^2}{I(R)}-k .
+\]
+\eqref{eq:rf-scale} と合わせて
+$\int_{B_R}\rho\,(\rho-|H|)_+=o(R^2v(R))$ となる。
+もし $\rho=R/2$ で $|H|<R/3$ の点があれば、その点の半径 $R/40$ の球上で
+被積分関数が $c_n R^2$ 以上となる。球の体積は中心を移した
+Bishop--Gromov 比較から $c_n'v(R)$ 以上なので矛盾する。
+最後に定理\ref{th:rf-moment}から、原点を含む Euclid 球の逆像は連結である。
+実際、コンパクト連結群の商写像は開写像でファイバーが連結である。
+従ってこの逆像は半径 $R/2$ の球面を越えず、\eqref{eq:rf-cover} を得る。
+\end{proof}
+
+\subsection{分布の等式との矛盾}
+\begin{proof}[定理\ref{th:rf-gap}の証明]
+まず一つの計量で下極限が零と仮定し、定数列に前の二補題を適用する。
+後で異なる計量の列にも使えるよう、規格化での定数を追跡する。
+$S=A^{1/2}$ と書き、新座標で
+\[
+ \widehat V=S V S,\qquad \widehat W=bW,\qquad
+ \widehat{\mathcal G}=\operatorname{diag}(\widehat V^{-1},\widehat W^{-1} I_2)
+       =Q^{-1/2}\mathcal G Q^{-1/2}.
+\]
+$\det\widehat V/\widehat W=\det A/(bc)$ は点によらない。
+\eqref{eq:rf-gram} により $\widehat{\mathcal G}$ が単位行列に近づく点を選べるので、
+この定数は $1+o(1)$ である。
+\eqref{eq:rf-density} の体積密度は新座標で
+$(2\pi)^m\det S\,\widehat W$ である。$\widehat W^{-1}$ の $B_R$ 平均は一、
+$H(B_R)$ は半径 $2R$ の Euclid 球に含まれるので
+\[
+ v(R)=\int_{B_R}\widehat W^{-1}\,\dd\operatorname{vol}_g
+ \le C_n\det S\, R^k .
+\]
+$E=B^{\mathrm{eucl}}_{R/4}(0)$ と置く。$\operatorname{adj}$ を余因子行列の転置とすると
+\[
+ \widehat V=(\det\widehat V)\operatorname{adj}(\widehat V^{-1})
+ = (1+o(1))\widehat W\operatorname{adj}(\widehat V^{-1}).
+\]
+右辺の多項式は有界な行列の範囲で Lipschitz である。従って
+\eqref{eq:rf-gram}、\eqref{eq:rf-cover} と体積密度の式から、Lebesgue 測度で
+\begin{equation}\label{eq:rf-lone}
+ \int_E\left(|\widehat W-1|+\|\widehat V-I_m\|\right)\,\dd u\,\dd^2 z=o(R^k).
+\end{equation}
+ここで逆行列を直接評価する必要はない。
+$|\widehat W-1|=\widehat W|1-\widehat W^{-1}|$ と書けば、両項とも
+$\widehat W$ を重みにした \eqref{eq:rf-gram} の誤差で制御できる。
+
+\eqref{eq:rf-source} を変換し、$\Delta_z=b\Delta_w$ と
+$b\delta_{w_j}(\sqrt b\,z)=\delta_{w_j/\sqrt b}(z)$ を用いてトレースを取ると
+\begin{equation}\label{eq:rf-trace}
+ \Delta_z\operatorname{tr}\widehat V+\Delta_u\widehat W
+ =-2\pi\sum_{j\in\Z}\Delta_u\bigl[P(Su-j\alpha)\bigr]\,
+                          \delta_{w_j/\sqrt b}.
+\end{equation}
+単位球の $1/4$ 倍に台を持ち $1/8$ 倍で一となる滑らかな非負関数を
+$(u/R,z/R)$ で評価して試験関数とする。左辺では定数を差し引けるので、
+\eqref{eq:rf-lone} により積分は $o(R^{k-2})=o(R^m)$ である。
+
+右辺の各測度の符号は同じである。$Q\ge c_g I_k$ により、ある $\eta_g>0$ を
+半径を選ぶ前に固定でき、$|j|\le\eta_g R$ なら
+$|S^{-1}j\alpha|,|w_j|/\sqrt b\le R/32$ である。
+この各項で $S^{-1}j\alpha$ を中心とする半径 $R/32$ の $u$ 球を取る。
+$P(Su)$ は凸かつ一次同次なので半径 $r$ の球内の Laplacian の質量は
+\[
+ r^{m-1}\int_{\mathbb S^{m-1}}P(S\xi)\,\dd\sigma(\xi)
+ \ \ge\ c_m r^{m-1}\max_{a<d}|S e_a| .
+\]
+実際、動径微分を球面で積分すればよい。弱形式でも動径試験関数から同じ式を得る。
+不等式は $P(S\xi)\ge(-\langle S e_a,\xi\rangle)_+$ による。
+従って右辺の積分の絶対値は
+\begin{equation}\label{eq:rf-mass}
+              c_m'\eta_g R^m\max_{a<d}|S e_a|
+\end{equation}
+以上である。固定した計量では $\max_{a<d}|S e_a|\ge\sqrt{c_g}$ であり矛盾する。
+
+最後に $\ell=0$ で次元だけから決まる正の下界がないと仮定する。
+下極限が零に近づく計量列を選ぶ。今示したことから各 $L_{g_i}$ は非有界である。
+$\eta_{g_i}$ は $N_1$ の下界と $\alpha$ のみからあらかじめ選べる。
+そこで $R_{*,i}$ を大きく取り、
+$\eta_{g_i}(L_{g_i}(R_{*,i})-1)\ge 2$ としてから補題\ref{lem:rf-scales}を用いる。
+$a<d$ が全生成場を走るので、補題\ref{lem:rf-balls}の証明中の
+ノルム比較から $\max_{a<d}|S e_a|\ge (L_{g_i}(R_i)-1)/2$ となる。
+従って \eqref{eq:rf-mass} は列に沿っても $c_m' R_i^m$ 以上であり、
+同じ矛盾を得る。
+\end{proof}

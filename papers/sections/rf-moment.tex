@@ -1,0 +1,186 @@
+% !TeX root = ../ricci-flat.tex
+\section{正頂点の大域的なモーメント写像}\label{sec:rf-vertex}
+
+二つの基本例を同時に扱うため $d\ge2$、$\ell=0,1$、$n=d+\ell$、$m=n-1$ として
+\[
+ U_{d,\ell}=\{x_1\cdots x_d\ne1\}\subset\C^d\times(\C^*)^\ell,\qquad
+ \Om=\frac{\dd x_1\wedge\cdots\wedge\dd x_d}{1-x_1\cdots x_d}
+       \wedge\bigwedge_{a=1}^{\ell}\dd\log y_a
+\]
+と置く。$U_{3,0}$ は (3) の定数型、$U_{2,1}$ は (2) の定数型である。
+$T^m$ の最初の $d-1$ 個の円周は $x_j,x_d$ を重み $1,-1$ で回し、
+残りは $y_a$ を回す。周期 $2\pi$ の生成場を $K_j$ とする。
+対数体積の指定とは、$\omega^n$ が $i^{n^2}\Om\wedge\overline\Om$ の正の定数倍となることをいう。
+
+\begin{theorem}[完備性と軌道空間]\label{th:rf-moment}
+$U_{d,\ell}$ 上に $T^m$ 不変な完備 Ricci 平坦 Kähler 計量があるとする。
+$\ell=1$ のときは対数体積を指定する。連結な巡回被覆
+\[
+ M=\{x_1\cdots x_d=1-e^w\},\qquad w=t+i\theta\in\C
+\]
+上には $\dd p_j=-\iota_{K_j}\omega$ で定まるモーメント写像 $p$ が存在する。
+$h=(p,t,\theta)$ の成分は調和関数であり、$h$ は固有で
+\[
+                  M/T^m \xrightarrow{\ \sim\ } \R^m\times\C
+\]
+という同相を誘導する。$p$ は $o=(x=0,w=0,y_a=1)$ で零とする。
+被覆変換は $(p,w)\mapsto(p+\alpha,w+2\pi i)$ と作用し、
+$w_j=2\pi ij$ 上の非自由軌道は
+\[
+  \min\bigl(0,p_1-j\alpha_1,\ldots,p_{d-1}-j\alpha_{d-1}\bigr)
+        \quad\text{が二項以上で達成される集合}
+\]
+と一致する。それ以外の $w$ では全軌道が自由である。
+\end{theorem}
+
+ここで $\alpha\in\R^m$ の消滅は仮定しない。$\ell=0$ のとき $M$ は普遍被覆であり、
+$\ell=1$ のときには $y$ の円周の基本群を残している。
+特に三次元の正頂点では三本の辺がそれぞれ半直線全体となる。
+
+\subsection{調和関数と部分 Legendre 変換}
+$x_1,\ldots,x_{d-1}\ne0$ のチャート $M^\circ$ は
+$(x_1,\ldots,x_{d-1},y,w)$ によって $(\C^*)^m\times\C$ と同型である。
+その基本群から $\pi_1(M)$ への写像は全射で、各 $x_j$ の円周は
+$w=0,\ x_d=0$ の中で縮む。$y$ の円周があるときは射影によりその生成元が残る。
+$\omega(K_i,K_j)$ は不変性と閉性により定数で、$x=0$ で軌道次元は高々一だから零である。
+従って閉一形式 $-\iota_{K_j}\omega$ の全周期が消え、$p_j$ が存在する。
+被覆変換での差は定数である。
+
+$\ell=0$ のとき単連結性により平行な正則体積形式がある。
+各回転は $o$ で複素行列式が一だからこの形式を保つ。
+$\Om$ との比は不変正則関数であり、正則性により複素化軌道上でも一定である。
+従って $M^\circ$ の切断 $x_1=\cdots=x_{d-1}=1$ での値から、
+比は $w$ のみの零点のない整関数となる。
+$\ell=1$ では仮定から $\Om$ 自身が平行である。
+いずれも $JK_j$ は平行体積形式を保つ。実際、正則最高次形式への
+$JK_j$ の縮約は $K_j$ の縮約の $i$ 倍である。
+従って $\nabla p_j=-JK_j$ の発散は零で、$t,\theta$ も正則関数の実部、虚部である。
+
+$d^c\phi=-\dd\phi\circ J$ とする。$M^\circ$ は Stein で、その二次ホモロジーは
+実トーラスの二次ホモロジーで生成される。等方性から $\omega$ は完全であり、
+実原始形式の $(0,1)$ 成分に対して $\bar\partial$ を解くことで
+$\omega=\dd d^c\phi$ を得る。平均して $\phi$ を不変とし、
+複素トーラスの対数座標を $s_j+i\vartheta_j$ と書く。
+$s$ の一次式を加えて $p=\phi_s$ とできる。特に
+\[
+ G=(g(K_i,K_j))=\phi_{ss}>0 .
+\]
+各 $w$ で $s\mapsto p$ は開凸集合への微分同相である。実際、
+$\Phi(p,w)=\sup_s(p\cdot s-\phi(s,w))$ が有限な領域の内部がその像となる。
+内部の点を囲む箱の頂点で有限なら、$\phi-p\cdot s$ は
+無限遠で少なくとも一次で増大し、唯一の最小点を持つ。逆は逆関数定理による。
+
+像の上で $s=\Phi_p$ と書く。$\Delta_w=\partial_t^2+\partial_\theta^2$ として
+\begin{equation}\label{eq:rf-schur}
+ V=\Phi_{pp}=G^{-1},\qquad
+ W=-\Delta_w\Phi=\Delta_w\phi-\sum_{a=t,\theta}\phi_{as}G^{-1}\phi_{sa}
+   =c(w)\det V .
+\end{equation}
+ここで $c(w)>0$ は滑らかで、対数体積を指定したときは定数である。
+実際、実座標 $(s,\vartheta,t,\theta)$ で計量の最初の二つの対角ブロックは
+$G,G$ で、間のブロックは零である。残る二方向から
+$K_j,JK_j$ への射影を引くと、それらは互いに直交し、長さの二乗が
+上の Schur 補 $W$ となる。体積密度は $\det G\,W$ であり、
+$\Om$ は符号を除き $\bigwedge_j(\dd s_j+i\dd\vartheta_j)\wedge\dd w$
+だから最後の等式を得る。従って商計量、$h$ の勾配の Gram 行列と体積の像は
+\begin{align}
+ g_{\mathrm{quot}}&=\dd p^{\mathsf T} V\dd p+W|\dd w|^2,\qquad
+ \mathcal G=(\langle\nabla h_i,\nabla h_j\rangle)
+          =\operatorname{diag}(G,W^{-1}I_2),\label{eq:rf-quotient}\\
+ h_*(\dd\operatorname{vol}_g)&=(2\pi)^m W\,\dd p\,\dd t\,\dd\theta .
+ \label{eq:rf-density}
+\end{align}
+これらはまず $w\notin2\pi i\Z$ の像上の式である。残りのファイバーは体積零である。
+
+\subsection{例外値を含む全射性}
+$p$ を固定すると $-\Phi(p,\cdot)$ は劣調和か恒等的に $-\infty$ である。
+これは Kiselman の最小原理 \cite{Ki} であるが、ここでは
+$\phi-p\cdot s+\epsilon |s|^2$ の最小値を取ればよい。
+$\epsilon>0$ では滑らかな最小点があり、\eqref{eq:rf-schur} と同じ
+Schur 補の正値性から最小値は劣調和である。$\epsilon\downarrow0$ での減少極限を取る。
+
+各 $w$ における開凸像を $D_w$ とする。その合併の凸包は $\R^m$ 全体である。
+そうでなければ分離超平面により非自明な $p_j$ の線形結合が $M^\circ$ で、
+従って $M$ で片側有界となる。完備非負 Ricci 曲率上の正調和関数の
+Liouville 定理 \cite{CYgradient} と $G>0$ から矛盾する。
+合併に可算稠密集合を選ぶと、その各点で $\Phi$ はある $w$ で有限である。
+従ってほとんど全ての $w$ でその全ての点において有限である。
+凸性と内部の記述から、そのような $w$ で $D_w=\R^m$ となる。
+特に任意の $p$ で $-\Phi(p,\cdot)$ は恒等的に $-\infty$ ではない。
+
+任意の $(p_0,w_0')$ を取る。$p_0$ を中心とする箱 $B$ を取り、
+大きい同心の箱 $2B$ の頂点の集合を $E$ とする。小円板上で
+\[
+ L(w)=1+\sum_{v\in E}|\Phi(v,w)|
+\]
+と置く。$L(w)<\infty$ なら $B\subset D_w$ である。
+$s=0$ を代入した下界と凸性による頂点からの上界を使うと
+\begin{equation}\label{eq:rf-box}
+ \sup_{p\in B}\bigl(|\Phi|+|\Phi_p|\bigr)\le C L(w),\qquad
+ \int_B W\,\dd p\le C L(w)^m .
+\end{equation}
+後者は $p\mapsto\Phi_p$ の像の体積に \eqref{eq:rf-schur} を使ったものである。
+
+$r_j=2^{-j}$ とする。角度 $\gamma$ を一つ選んで、大きな全ての $j$ で
+\[
+ \sup_{r_{j+1}\le r\le r_j} L(w_0'+r e^{i\gamma})\le C_\gamma j^3
+\]
+とできる。実際、各劣調和関数の局所 Riesz 分解で、調和部分は小円板上で有界、
+残る項は有限正測度に対する対数ポテンシャルである。
+$\zeta\ne w_0'$ に対して
+\[
+ |w_0'+r e^{i\gamma}-\zeta|
+ \ge r_{j+1}|\sin(\gamma-\arg(\zeta-w_0'))|
+\]
+であるから、対数の負部分の区間上限の角度積分は $O(1+j)$ である。
+$\zeta=w_0'$ でも同じ上界が成り立つ。従って $L$ の上限の角度積分は $O(1+j)$ で、
+$j^{-3}$ を掛けた総和が有限になる。半径を十分小さくして
+開線分が $2\pi i\Z$ と交わらないようにする。
+
+この半径に沿って商で有限長の道を作る。$\delta_j=r_j^{1/m}$ とし、
+$|p-p_0|<\delta_j$ で一定の $p$ における径方向の長さを平均する。
+\eqref{eq:rf-quotient}、\eqref{eq:rf-box} と Cauchy--Schwarz により、
+\[
+ \frac{1}{\operatorname{vol} B_{\delta_j}^{\mathrm{eucl}}}
+ \int_{|p-p_0|<\delta_j}\int_{r_{j+1}}^{r_j}\sqrt{W}\,\dd r\,\dd p
+ \le C r_j\delta_j^{-m/2}j^{3m/2}.
+\]
+この上界以下となる $p=p^{(j)}$ を選ぶ。両端で $p_0$ と $p^{(j)}$ を結ぶ線分の
+長さはそれぞれ $C\delta_j^{1/2}j^{3/2}$ 以下である。
+実際、単位方向 $e$ の線分に沿う $e^{\mathsf T}Ve$ の積分は
+$e\cdot\Phi_p$ の両端での差である。二種類の長さとも総和可能である。
+これらをつないだ道を水平に持ち上げる。各閉区間ではコンパクト群の主束上の
+持ち上げであり、完備性により全体の終点が $M$ に存在する。
+その像は $(p_0,w_0')$ である。この議論は判別集合上の点にも適用できる。
+
+\subsection{軌道の一意性と固有性}
+$w=w_j$ で $q_i=p_i-j\alpha_i$ ($1\le i<d$)、$q_d=0$ とする。
+$x_i=0$、$x_a\ne0$ とする。$x_a,x_i$ を逆向きに回す円周の
+モーメント $q_a-q_i$ は $x_a=x_i=0$ の連結な固定集合上で零である。
+$x_i=0$ のまま $|x_a|$ を零から増やすと、このモーメントは狭義に増加する。
+従って零座標の添字集合は最小値を達成する添字集合と一致する。
+各層では、非零座標と $y$ の絶対値の対数を動かしたとき、
+対応するモーメントの微分は有効な円周群の正定値 Gram 行列である。
+二点を線分で結び積分すれば単射性が従う。偏角は同じ軌道内で全て動く。
+これで全てのファイバーでの軌道の一意性が従う。
+
+商が位相多様体であることは標準平坦計量のモーメント
+$(|x_i|^2-|x_d|^2)/2$ と追加の $\log|y_a|$ を使って確認できる。
+実際、差を固定すると全ての $|x_i|^2$ は一つの共通の加法定数を除いて決まり、
+その積が $|1-e^w|^2$ となる非負の選択は一意で連続に変わる。
+この標準写像は固有で商を $\R^m\times\C$ に同相に写す。
+従って $h$ の誘導する連続全単射も領域不変性により同相である。
+コンパクト群の商写像が固有であることから定理\ref{th:rf-moment}を得る。
+
+\begin{corollary}\label{cor:rf-slag}
+対数体積を指定し $\alpha=0$ なら、$(p,\log|1-x_1\cdots x_d|)$ は
+$U_{d,\ell}$ 上の固有な特殊 Lagrange トーラスファイブレーションを与える。
+特異値は $t=0$ 上の定理\ref{th:rf-moment}の集合である。
+\end{corollary}
+\begin{proof}
+被覆変換で割ると軌道空間は $\R^m\times\R\times S^1$ である。
+正則ファイバーは円周上の主 $T^m$ 束であり、従ってトーラスである。
+軌道の等方性とモーメントの一定性から Lagrange となる。
+$\Om$ を全ての $K_j$ で縮約すると定数倍の $\dd w$ となるので位相は一定である。
+非自由軌道ではモーメントが階数を落とし、自由軌道では商座標の微分が全射である。
+\end{proof}
