@@ -39,7 +39,7 @@
 \title{アフィン三空間の対数 Calabi--Yau 開部分の\\完備 Ricci 平坦 Kähler 計量\\
 \large トーラス作用と完備性、平行な対数微分と無限遠の幾何}
 \author{}
-\date{2026年12月24日\quad v0.3（研究草稿）}
+\date{2026年12月24日\quad v0.4（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,6 +49,10 @@
 体積形式、Kähler 類、無限遠の漸近形は指定しない。
 正則 Killing 場の倍増評価から体積形式を決定し、巡回被覆の軌道空間において
 調和関数で切った帯の体積と判別集合の周期性を組み合わせる。
+対称性を仮定しないときにも、正則円周作用の等長性を強制する増大条件から、
+少なくとも一つの標準生成場の長さに下界を得る。
+一つの円周が等長な場合には、固定曲線の寄与から縮約計量の三乗平均に
+対数のべきによる下界を示す。
 また、軌道空間に関する仮定の下でコンパクトな特殊 Lagrange 部分多様体を分類し、
 一般の周期では第三ホモロジーの各正整数倍を表す三次元球面を得る。
 この分類では Ricci 平坦性は不要である。さらに、
@@ -167,6 +171,31 @@ Kähler 多様体上の正則 Killing 場に対する倍増評価である。
 第\ref{sec:rf-no}節で、判別集合を生む生成場が有界であることを導き、
 次いで有界性から同じ判別集合の寄与が消えなければならないことを示す。
 
+さらに、標準二次元トーラスの一方または両方の対称性を外す。
+\begin{theorem}\label{th:rf-weak}
+定理\ref{th:rf-positive}の各空間に任意の完備 Ricci 平坦 Kähler 計量を取れるとする。
+\begin{enumerate}
+\item 二つの標準生成場の少なくとも一方 $K$ について、
+$L(R)=1+\sup_{B_R(o)}|K|$ とすると
+\[
+    \int_1^R\frac{\dd r}{L(r)}=O(\log R),\qquad
+    \limsup_{R\to\infty}\frac{L(R)}R>0,\qquad
+    \liminf_{R\to\infty}\frac{L(R)\log R}R>0.
+\]
+\item 第一例では $x,y$ を、第二例では $A,B$ を逆向きに回す一円周が等長とする。
+第\ref{sec:rf-reduced}節の商座標の箱における縮約計量の大きさ
+\eqref{eq:rf-boxsize} は $M(R)\ge c_g(\log R)^{1/2}$ を満たす。
+さらにモーメントが元の空間で一価なら指数を $2/3$ とできる。
+\end{enumerate}
+\end{theorem}
+第一項は任意次元の完備 Ricci 平坦 Kähler 多様体上の正則円周作用についての
+定理\ref{th:rf-auto-circle}と定理\ref{th:rf-positive}の帰結である。
+第二項の $R$ は商座標で測り、第一項の距離半径とは異なる。
+また正頂点では、対数体積の定数倍を持たない完備解があれば
+両生成場の長さの最大値の球上上限は少なくとも二次増大となる（命題\ref{prop:rf-quad}）。
+第\ref{sec:rf-one}節でモーメントの未到達点を許して分布の等式を延長し、
+第\ref{sec:rf-reduced}節で証明する。体積形式の指定は両項とも不要である。
+
 \subsection{先行研究と本稿の役割}
 Zharkov \cite[式(9),(10)]{Zh} は一般化 Gibbons--Hawking 構成で
 判別集合上のカレントを用いた。Y.~Li \cite[例1.4, 1.9、定理1.3, 3.33]{YL}
@@ -177,6 +206,14 @@ $z_3$ を消去すれば上の $U$ の中にあり、対数体積も定数倍を
 本稿の定理\ref{th:rf-positive}は、同じトーラス対称性を保つ全域での
 完備解を排除する。局所模型との近さは仮定しない。
 大域座標の存在、周期ごとの源の規格化、細い帯を使った球の比較は以下で証明する。
+
+一円周の縮約と固定曲線を源とする方程式は Y.~Li
+\cite[\S\S2.6, 4.2]{YLcircle} に現れる。本稿では非コンパクトな基底と
+モーメントの並進周期を扱い、実際の像での積分条件から全射性を示す。
+また Chiu \cite[定理1.1, 1.2]{Chiu} は最大体積増大の下で
+一次未満のべき増大の調和一形式の完全性と二次未満のべき増大の調和関数の多重調和性を示した。
+本稿の等長性判定では円周の周期性を用い、最大体積増大を仮定しない。
+一般の調和一形式についての主張は行わない。
 
 Goldstein \cite{Gold}、Gross \cite[定理2.4]{Gross} のトーラス縮約を用いた
 特殊 Lagrange ファイブレーションと、特に Auroux \cite[例3.3.1]{Aur} の
@@ -228,6 +265,9 @@ van der Put--Saito \cite{vdPS} による Stokes データの記述を用いる�
 \input{sections/rf-killing}
 \input{sections/rf-area}
 \input{sections/rf-obstruction}
+\input{sections/rf-symmetry}
+\input{sections/rf-circle}
+\input{sections/rf-reduced}
 
 \section{残る問題}
 $(\C^*)\times\{AB\ne1\}$ と $\{xyz\ne1\}$ で、
@@ -235,8 +275,10 @@ $(\C^*)\times\{AB\ne1\}$ と $\{xyz\ne1\}$ で、
 定理\ref{th:rf-positive}から、存在すればその対称性を破り、
 対数体積を指定すればさらに定理\ref{th:hol}により既約でなければならない。
 Kähler 形式を平均しても一般に体積の等式を保たない。
-まず一つの円周だけが等長的な場合に、残る複素二次元の商の幾何から
-判別集合の寄与を評価できるかが問題である。
+定理\ref{th:rf-weak}は対称性が破れる場合の生成場の増大と
+一円周を保つ場合の縮約計量の増大を制約する。
+後者では \eqref{eq:rf-boxsize} が大きくなり得るため、
+縮約計量自体で径を測った環において固定曲線の寄与を制御することが次の課題である。
 高次元では定理\ref{th:rf-radius}の証明で一本の帯だけでは長い方向が残り得る。
 非アフィン型では、局所的な面積の集中と Ricci 平坦性が同時に成立し得るかが残る。
 \input{sections/rf-bibliography}

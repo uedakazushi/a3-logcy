@@ -1,0 +1,212 @@
+% !TeX root = ../ricci-flat.tex
+\section{一円周商における縮約計量の増大}\label{sec:rf-reduced}
+
+前節の仮定と記号を用いる。$\rho=(r^2+t^2)^{1/2}$ とし、二角を一周させ、
+\[
+ D(P,T,U)=\{ |r|<P,\ |t|<T,\ |u|<U,\ \rho>1\},\qquad
+ \dd m=\dd r\,\dd t\,\dd u\,\frac{\dd\theta}{2\pi}\frac{\dd\varphi}{2\pi}
+\]
+と書く。$Q$ の積分は実際に到達する自由な像で行う。
+次の量には中心の固定曲線の近傍を含めない。
+\begin{equation}\label{eq:rf-boxsize}
+ M(R)^3=1+\sup_{2\le P,T,U\le R}\frac{1}{PTU}\int_{D(P,T,U)} Q^3\,\dd m .
+\end{equation}
+
+\begin{theorem}\label{th:rf-one}
+定理\ref{th:rf-positive}の二例のそれぞれで、
+第\ref{sec:rf-one}節の一円周に不変な完備 Ricci 平坦 Kähler 計量があれば、
+十分大きな $R$ について
+\[
+                      M(R)\ge c_g(\log R)^{\gamma},\qquad
+ \gamma=\begin{cases}2/3 &(\alpha=0),\\ 1/2&(\alpha\ne0).\end{cases}
+\]
+特に $\rho>1$ で縮約計量が対数座標 $(w,\xi)$ の平坦計量の定数倍以下となる
+完備解はない。体積形式も並進周期も指定しない。
+\end{theorem}
+
+結論は縮約計量の必要条件である。$R$ は商座標での大きさを表し、
+元の三次元多様体での距離半径とは区別する。
+$M$ は非減少なので、どこかで無限大になれば結論は従う。
+以下では各有限半径で $M$ が有限とする。
+
+\subsection{外部領域での到達可能性}
+\begin{lemma}\label{lem:rf-reach}
+全ての有限な $R\ge2$ で $M(R)<\infty$ とする。
+$\rho>1$ の全域が実際の像に含まれる。さらに、共通部分の巡回被覆上で
+$(p,b)$ の像は $\R\times\mathcal D$ 全体である。
+\end{lemma}
+\begin{proof}
+被覆上で、欲しい点を含む小さい直積 $I\times D$ を
+$\rho>1$ の範囲に取る。$I$ はモーメントの有界開区間、$D$ は
+$(w,\xi)$ の球である。$Q$ を到達しない集合で零と置く。
+命題\ref{prop:rf-one-current}から、各 $p\in I$ で到達可能な $b$ は
+$D$ で全測度を持つ。$\rho>1$ では固定軌道がないのでこの集合は開いている。
+
+\eqref{eq:rf-boxsize} と Fubini の定理により、ほとんど全ての $p\in I$ で
+$Q^3$ は $D$ 上可積分である。このような $p$ ごとに、中心 $b_0$ から実半直線を
+一本選び、半径 $v$ に対し $\int_0^\epsilon Q^3 v^3\,\dd v<\infty$ かつ
+ほとんど全ての点が到達可能とできる。到達可能な一点から $p$ 一定のまま、
+その点を含む到達可能区間の左端へ向かって水平に持ち上げると、長さは
+\[
+ \int_0^\epsilon\sqrt Q\,\dd v
+ \le\left(\int_0^\epsilon Q^3v^3\,\dd v\right)^{1/6}
+      \left(\int_0^\epsilon v^{-3/5}\,\dd v\right)^{5/6}
+\]
+以下である。完備性により終点が存在し、$z$ は非零の有限値を持つので
+共通部分内に留まる。左端が正なら自由な商座標の開性に反するから、
+$b_0$ に到達する。従って $b_0$ で $I$ のほとんど全ての値が到達可能であり、
+到達可能な値は区間なので $I$ 全体が入る。
+最後に各 $b$ で $|p-\kappa\theta|>1$ の両側が入るため、区間性をもう一度使えばよい。
+\end{proof}
+
+\subsection{遅い増大の下での体積形式}
+\begin{lemma}\label{lem:rf-circle-vol}
+ある列 $R\to\infty$ で $M(R)\le R^d$ となる固定 $d$ があれば、
+$\sigma$ は定数である。
+\end{lemma}
+\begin{proof}
+$\theta,\varphi$ を原点の周りの固定区間 $(-4\pi,4\pi)$ で動かし、
+$p$ を十分大きい固定の長さ一の区間 $I$ に取る。
+このとき常に $r>2$ である。$|t|,|u|<R/2$ を加えた四次元の箱を
+$D_R'$ とする。補題\ref{lem:rf-reach}により全域が自由な像に含まれる。
+$\int_{I\times D_R'}Q^3\le C_g R^3 M(R)^3$ だから、これを超えない切片積分を
+持つ $p_R\in I$ を取れる。
+
+被覆上の一つの基点から軌道までの距離を切片上の関数 $d_R(b)$ とする。
+$w=\xi=0$ での値は $p_R$ によらず有界である。これは
+$\overline I$ にわたる滑らかな商座標の局所逆を有限個用いればよい。
+商計量より $d_R$ は局所 Lipschitz で、Euclid 微分は
+$|D d_R|\le C\sqrt Q$ を満たす。四次元の単位球での Morrey 不等式
+$W^{1,6}\subset C^{0,1/3}$ を用い、原点から各点まで $O(R)$ 個の球をつなぐ。
+従って $|t|,|u|<R/3,\ |\theta|,|\varphi|<3\pi$ で $d_R$ は
+$R$ の固定多項式で抑えられる。
+
+定理\ref{th:rf-kill}からこの範囲で $|K|$ も多項式で抑えられる。
+\eqref{eq:rf-one-met} より $e^{2\sigma}\le C G Q^2$ だから
+$e^{2\sigma}$ のこの箱での積分には多項式上界がある。$\sigma$ は
+$p_R$ によらない。劣調和性と二角の周期性により $|t|,|u|<R/4$ で
+$\sigma\le C_g\log R$ となる。$\C^2_{w,\xi}$ 上の調和関数 $\sigma$ に
+この片側評価と内部勾配評価を適用し、任意の固定点で微分が零となる。
+\end{proof}
+
+\subsection{生成場のエネルギー}
+以下、結論に反する列 $R\to\infty$ を取り、$M=M(R)$ として
+$M=o((\log R)^\gamma)$ とする。補題\ref{lem:rf-circle-vol}により定数を取り直して
+\[
+                    \beta_p^2/2=cV\,\dd^2 w\,\dd^2\xi,\qquad V\le C_g Q^2 .
+\]
+$E=V^2|\nabla K|^2$ と置く。以下の積分は元の空間の商で行う。
+
+\begin{lemma}\label{lem:rf-one-energy}
+$\rho>1$ にコンパクトな台を持つ滑らかな関数 $\chi(r,t,u)$ に対し
+\begin{equation}\label{eq:rf-one-energy}
+ \int \chi^2 E\,\dd m\le
+ C_g\int\big\{(1+\kappa^2 L)\chi_r^2+L\chi_t^2+H\chi_u^2\big\}\,\dd m .
+\end{equation}
+また、$D_\theta=\partial_\theta-\kappa\partial_r$ とすると
+\begin{equation}\label{eq:rf-one-der}
+           |H_r|\le C H\sqrt E,\qquad |V_t|+|D_\theta V|\le C\sqrt{VH}\sqrt E .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\nabla K$ は複素線形な歪 Hermite 変換であり、平行体積を保つので
+複素トレースは零である。純虚固有値を $i\lambda_j$ とすれば
+$\max\lambda_j^2\le(2/3)\sum\lambda_j^2=|\nabla K|^2/3$。
+よって $|\nabla G|^2\le(4/3)G|\nabla K|^2$ であり、
+$\Delta G=2|\nabla K|^2$ から
+\[
+ \Delta\log G\ge\tfrac23 V|\nabla K|^2,\qquad
+ |\nabla\log G|^2\le\tfrac43 V|\nabla K|^2 .
+\]
+補題\ref{lem:rf-reach}と自由な商座標の一意性により、$\chi$ の引き戻しの台は
+コンパクトである。実際、台の各点の近くで逆像は円周主束として自明化できる。
+$\chi^2$ を掛けて部分積分し Cauchy--Schwarz を使えば
+$\int\chi^2 V|\nabla K|^2\dd\operatorname{vol}_g\le C\int|\nabla\chi|^2\dd\operatorname{vol}_g$。
+\eqref{eq:rf-one-volume} と商計量から \eqref{eq:rf-one-energy} を得る。
+ここで基底微分は $(\chi_t,-\kappa\chi_r,\chi_u,0)$ であり、
+$V g_p^{-1}$ の実対角成分は定数倍を除き $L,L,H,H$ である。
+
+$\partial_p$ の水平持ち上げは $V\nabla p$ であり、
+$\partial_t$ の水平持ち上げを $Y$ とすると $|Y|^2=H$ である。
+両者の括弧積は垂直であるから
+$H_r=(\mathcal L_{V\nabla p}g)(Y,Y)=2V\nabla^2p(Y,Y)$。
+$|\nabla^2p|=|\nabla K|$ と $V_t=-V^2\dd G(Y)$、および $p$ 一定の角方向についての同じ計算を用いれば
+\eqref{eq:rf-one-der} が従う。
+\end{proof}
+
+\subsection{固定曲線の寄与と尺度の和}
+\begin{proof}[定理\ref{th:rf-one}の証明]
+原点近傍で定数となる非負の滑らかな試験関数 $\phi(r,t)$ を使う。
+\eqref{eq:rf-one-scalar} において、その二階微分の台を $\rho>1$ に取れば
+$\mathcal H$ はそこで通常の $H$ である。
+$\xi$ は $|u|<R/2$ の範囲で、角 $\varphi$ も含め平均する。
+以下 $\int_*$ はこの平均を取り、さらに $\theta$ を平均し $r,t$ について
+Lebesgue 積分を取ることを表す。従って $\int_* =R^{-1}\int_{|u|<R/2}\dd m$
+であり
+\begin{equation}\label{eq:rf-one-test}
+        \int_* \big(H\phi_{rr}+V(\phi_{tt}+\kappa^2\phi_{rr})\big)=-\phi(0,0).
+\end{equation}
+これはまず $\xi$ の滑らかな重みを使い、微分の台での滑らかさによって極限を取ればよい。
+
+二つの周期の場合を同時に扱うため
+\[
+ N=\log R,\qquad
+ \lambda=\begin{cases}M^{-1/2}&(\kappa=0),\\ 1&(\kappa\ne0),\end{cases}
+ \qquad v=\sqrt{(r/\lambda)^2+t^2}
+\]
+と置く。$R^{1/8}<v<R^{3/4}$ に台を持ち $R^{1/4}\le v\le R^{1/2}$ で一となる、
+$\log v/N$ の固定した滑らかな切断関数に、$|u|\le R/2$ で一となり
+$|u|<R$ に台を持つ $u/R$ の切断を掛けて $\chi$ とする。
+$\lambda R^{1/8}\to\infty$ であり、$\rho\ge\lambda v$ なので
+$\chi$ の台は $\rho>1$ にある。
+
+\smallskip
+\noindent\textbf{エネルギーの上界。}
+$v$ の二進環 $s<v<2s$ で
+$|\chi_r|\le C/(N\lambda s)$、$|\chi_t|\le C/(Ns)$ である。
+この環の $|u|<R$ の部分は $D(2\lambda s,2s,R)$ に収まる。
+\eqref{eq:rf-boxsize} から $1\le j\le3$ に対し、この部分での
+$Q^j$ の積分は $C\lambda s^2 R M^j$ 以下である。
+従って \eqref{eq:rf-one-energy} の右辺を $R$ で割ったとき、
+$r,t$ 微分の一環あたりの寄与は
+\[
+ C_g N^{-2}\big(\lambda^{-1}(1+\kappa^2 M)+\lambda M\big)
+\]
+以下となる。このような環は $O(N)$ 個であり、$u$ 微分の寄与は
+全域で $C_g\lambda M R^{-1/2}$ 以下である。よって
+\begin{equation}\label{eq:rf-one-upper}
+ \int_{*;\ R^{1/4}<v<R^{1/2}} E
+ \le \frac{C_g}{N}\big(\lambda^{-1}(1+\kappa^2 M)+\lambda M\big).
+\end{equation}
+
+\smallskip
+\noindent\textbf{各環での下界。}
+$h$ を $[0,1]$ で一、$[2,\infty)$ で零となる滑らかな非増加関数とする。
+$R^{1/4}\le s\le R^{1/2}/2$ に対し、$\phi=h(v/s)$ を
+\eqref{eq:rf-one-test} に入れる。$\phi_{tt}+\kappa^2\phi_{rr}
+=\phi_{tt}+D_\theta^2\phi$ である。
+$D_\theta$ は発散零なので、角平均の積分内で一度部分積分して
+\[
+ 1=\left|\int_*\left(H_r\phi_r+V_t\phi_t
+                          -\kappa(D_\theta V)\phi_r\right)\right|.
+\]
+ここで $V_r$ を単独で評価する必要はない。$\phi_r,\phi_t$ は
+$\mathcal A_s=\{s<v<2s\}$ の閉包に台を持ち、そこで全て滑らかである。
+\eqref{eq:rf-one-der} と Cauchy--Schwarz の不等式で
+\[
+ 1\le C_g\int_{*;\mathcal A_s} E
+ \ \cdot\int_{*;\mathcal A_s}
+       \left(\frac{H^2+\kappa^2 VH}{\lambda^2s^2}+\frac{VH}{s^2}\right).
+\]
+$V\le C_gQ^2$ により第二積分は
+$C_g(\lambda^{-1}(M^2+\kappa^2 M^3)+\lambda M^3)$ 以下である。
+互いに素な二進環を $cN$ 個選び、第一積分の下界を足して
+\eqref{eq:rf-one-upper} と比較すると
+\[
+ N^2\le C_g
+ \big(\lambda^{-1}(1+\kappa^2 M)+\lambda M\big)
+ \big(\lambda^{-1}(M^2+\kappa^2 M^3)+\lambda M^3\big).
+\]
+$\kappa=0$ では右辺は $C_g M^3$ 以下、$\kappa\ne0$ では $C_g M^4$ 以下であり、
+どちらも反証列の選び方に矛盾する。
+\end{proof}

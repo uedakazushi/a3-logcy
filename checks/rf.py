@@ -121,4 +121,38 @@ a1, b1, d1, eta, radius = s.symbols("a1 b1 d1 eta radius", positive=True)
 Tlocal = s.diag(a1,b1,d1,d1)
 Tlocal[1,0] = p21*a1
 assert s.factor(Tlocal.det()*eta/(a1*radius)*radius**4-eta*b1*d1**2*radius**3) == 0
-print("Monodromy, surfaces, Schur complement, vertex, Gram and slab identities verified.")
+# Section 14: jump of each radial Fourier coefficient of the angular kernel.
+k = s.symbols("k", positive=True, integer=True)
+time = s.symbols("time", real=True)
+hp, hm = s.exp(-k*time), s.exp(k*time)
+assert all(s.diff(f, time, 2) == k**2*f for f in [hp, hm])
+assert (s.diff(hp-hm, time)).subs(time, 0) == -2*k
+
+# Section 15: the angular derivative at fixed p and the sheared second derivative.
+kap, theta, rr = s.symbols("kap theta rr", real=True)
+trial = s.Function("trial")
+pulled = trial(rr-kap*theta)
+assert s.simplify(s.diff(pulled, theta, 2)-kap**2*s.diff(pulled, rr, 2)) == 0
+
+# Section 16: cometric and logarithmic cutoffs. Q is the Hermitian trace.
+H, L, h, j0 = s.symbols("H L h j0", real=True)
+metric = s.Matrix([[H,0,h,-j0],[0,H,j0,h],[h,j0,L,0],[-j0,h,0,L]])
+det_c = H*L-h*h-j0*j0
+assert s.factor(metric.det()-det_c**2) == 0
+assert [s.factor(det_c*x) for x in metric.inv().diagonal()] == [L,L,H,H]
+m = s.Symbol("m", positive=True)
+for slope, aspect, bound in [(0, 1/s.sqrt(m), 3), (kap, 1, 4)]:
+    cost = (1+slope**2*m)/aspect+aspect*m
+    mass = (m**2+slope**2*m**3)/aspect+aspect*m**3
+    ratio = s.factor(cost*mass/m**bound)
+    target = 4 if slope == 0 else (1+kap**2+1/m)**2
+    assert s.simplify(ratio-target) == 0
+# The bounded countermodel in the research notes solves only the averaged PDE.
+X, Y, angle = s.symbols("X Y angle", real=True)
+C2 = (X**2-Y**2)/(X**2+Y**2)
+C4 = 2*C2**2-1
+B1, B2 = -C2-C4/4, C2-C4/4
+assert s.factor(s.diff(B1,X,2)+s.diff(B2,Y,2)) == 0
+flux = (-2*s.cos(2*angle))*s.cos(2*angle)
+assert s.integrate(flux, (angle,0,2*s.pi)) == -2*s.pi
+print("Surface, vertex, Gram, cylinder, shear, cometric, scales and averaged PDE verified.")

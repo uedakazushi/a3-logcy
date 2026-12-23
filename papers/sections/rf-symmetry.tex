@@ -1,0 +1,207 @@
+% !TeX root = ../ricci-flat.tex
+\section{正則円周作用の等長性を強制する増大条件}\label{sec:rf-auto}
+
+ここでは計量の対称性を仮定しない。本節以降も第\ref{sec:rf-vertex}節の規約
+$d^cu=-\dd u\circ J$、$\Delta=\operatorname{div}\nabla$ を用いる。
+$X$ を複素次元 $n$ の連結な完備 Ricci 平坦 Kähler 多様体、
+$K$ を周期 $2\pi$ の実正則ベクトル場とし、$o\in X$ を固定して
+\[
+ L(r)=1+\sup_{B_r(o)}|K|,\qquad
+ T(R)=\int_1^R\frac{\dd r}{L(r)}\quad (R\ge1)
+\]
+と置く。$L$ は非減少かつ連続である。
+
+\begin{theorem}\label{th:rf-auto-circle}
+$K$ が Killing 場でなければ、次元だけで決まる $C_n$ に対し
+\begin{equation}\label{eq:rf-time}
+                    \limsup_{R\to\infty}\frac{T(R)}{\log R}\le C_n .
+\end{equation}
+従って次元定数 $c_n>0$ があり、
+\[
+ \limsup_{R\to\infty}\frac{L(R)}R\ge c_n,\qquad
+ \liminf_{R\to\infty}\frac{L(R)\log R}{R}\ge c_n.
+\]
+体積増大の下界も $JK$ の完備性も仮定しない。
+\end{theorem}
+
+\begin{corollary}\label{cor:rf-no-sym}
+定理\ref{th:rf-positive}の各空間に完備 Ricci 平坦 Kähler 計量があれば、
+標準トーラスの任意の整数基底について、少なくとも一方の生成場に
+定理\ref{th:rf-auto-circle}の三つの評価が成り立つ。
+片方が等長なら他方に成り立つ。
+\end{corollary}
+\begin{proof}
+両方が Killing 場なら定理\ref{th:rf-positive}に反する。
+\end{proof}
+
+\subsection{円筒上の等式}
+$K$ の実流を $F_{0,\theta}$、$-JK$ の局所流を $F_{s,0}$ とし、
+その合成を $F_{s,\theta}$ と書く。両者は可換であり、
+$(s+i\theta,x)\mapsto F_{s,\theta}(x)$ は定義域で正則である。
+$\omega_{s,\theta}=F_{s,\theta}^*\omega,\ f(s,\theta,x)=|K|^2(F_{s,\theta}x)$ とする。
+\begin{equation}\label{eq:rf-cyl}
+        (\partial_s^2+\partial_\theta^2)\omega_{s,\theta}
+                           =\dd_X d_X^c f .
+\end{equation}
+実際、合成写像で引き戻した Kähler 形式の
+$(\partial_s,\partial_\theta)$ 成分が $f$ である。
+局所ポテンシャルを引き戻して二種類の微分を交換すればよい。
+
+円周の測度は $\dd\theta/(2\pi)$ とする。円筒上で
+\[
+ H(s,\theta)=\sum_{k\ge1} e^{-k|s|}\sin(k\theta)
+       =\frac{\sin\theta}{2(\cosh s-\cos\theta)}\quad(s\ne0)
+\]
+と置く。これは積分可能で、分布として
+$\Delta_{\mathrm{cyl}}H=\delta_0(s)\partial_\theta\delta_0(\theta)$ である。
+各 Fourier 係数の $s$ 微分の跳びから従う。
+$H$ とその一階微分は $|s|\ge1$ で $Ce^{-|s|}$ 以下である。
+
+\subsection{長い円筒での近似}
+\begin{proof}[定理\ref{th:rf-auto-circle}の証明]
+実正則場の $(1,0)$ 部分が正則なので Ricci 平坦性から
+$\Delta|K|^2=2|\nabla K|^2$。また $\operatorname{div}K$ は調和である。
+実際、正則座標で複素発散を計算すると $\bar\partial$ 微分に残る項は
+Ricci 形式との縮約である。Caccioppoli 評価と平均値不等式から
+$B_{r/4}$ 上で $|\operatorname{div}K|\le C_n L(r)/r$ である。
+$\liminf L(r)/r<\infty$ ならば全域で発散が有界となり、従って定数である。
+周期性からその値は零であり、$F_{0,\theta}$ は体積を保つ。
+$\liminf L(r)/r=\infty$ なら $T(R)=o(\log R)$ で結論は明らかである。
+
+$L(R)\le R$ の半径について
+\begin{equation}\label{eq:rf-large-time}
+                  T=T(R)\ge A_n\log R
+\end{equation}
+が任意に大きな $R$ で成り立つと仮定する。次元定数 $A_n$ は後で十分大きく取る。
+$T(r_*)=T/2$ とし、$v_R=\operatorname{vol}B_R(o)$ と書く。
+半径 $1$ 以下で $T$ を零に延長すれば、二つの流に沿って
+$T(\operatorname{dist}(o,\cdot))$ の変化率は絶対値一以下である。
+従って大きな $R$ では $B_{r_*}$ から $|s|\le T/3$ と一周分の角度で動かしても
+$B_R$ に留まる。完備性からこの範囲で流が存在し、$f\le R^2$ である。
+
+$\chi_T(s)$ は $|s|\le T/8$ で一、$|s|\ge T/4$ で零の滑らかな偶関数で、
+固定した切断を拡大したものとする。$B_{r_*}$ で
+\[
+ \phi(x)=\int\chi_T(s) H(-s,-\theta) f(s,\theta,x)
+                      \,\dd s\,\frac{\dd\theta}{2\pi}
+\]
+と置く。$\phi$ は滑らかで $|\phi|\le CR^2$。
+円周軌道全体がこの球に入る点では、軌道上の平均は零である。
+\eqref{eq:rf-cyl} を用いて円筒で部分積分すると
+\begin{equation}\label{eq:rf-pot-error}
+ \dd d^c\phi=\mathcal L_K\omega+E,\qquad
+ |E|\le C e^{-T/8}\int_{|s|\le T/4}\operatorname{tr}_\omega\omega_{s,\theta}
+                                      \,\dd s\,\frac{\dd\theta}{2\pi}.
+\end{equation}
+誤差には $\chi_T$ の微分が掛かる。正の $(1,1)$ 形式のノルムを
+トレースで抑えた。$\operatorname{tr}_\omega\mathcal L_K\omega=\operatorname{div}K=0$
+なので $|\Delta\phi|\le C_n|E|$ である。
+
+$B_{r_*-1}$ で一、$B_{r_*}$ 内に台を持つ非増加の距離切断 $\zeta$ を取る。
+幅を固定しているので $\Delta\zeta\ge-C_n$ が分布として成り立ち、
+全質量が零だから $\int|\Delta\zeta|\le C_n v_R$ である。
+\[
+ A(s,\theta)=\int_X\zeta\,\operatorname{tr}_\omega\omega_{s,\theta}\,\dd\operatorname{vol}_g
+\]
+は非負で $A(0,0)\le n v_R$、
+$|\Delta_{\mathrm{cyl}} A|=|\int f\Delta\zeta|\le C_n R^2 v_R$ である。
+平面に持ち上げ、$A$ から $C_nR^2v_R(s^2+\theta^2)$ を引いた優調和関数に
+半径 $T/3$ の円板で平均値不等式を使う。円板は $|s|\le T/4,\ |\theta|\le\pi$ を
+含むので、この長方形上の $A$ の積分は $C_n(T^2+R^2T^4)v_R$ 以下となる。
+$T\le R$ と体積比較を使えば
+\begin{equation}\label{eq:rf-pot-small}
+               \int_{B_{r_*-1}}|E|\le C_n R^{2n+6}e^{-T/8}.
+\end{equation}
+
+\smallskip
+\noindent\textbf{円周方向の平均零と反復。}
+$J_0(r)=\int_{B_r}\phi^2$ とする。$[r,r+D_n l]\subset[1,r_*-1]$ で
+$l\le L\le 2l$ が成り立つとする。$D_n$ を $4\pi$ より十分大きく取る。
+$B_r$ からの一周は $B_{r+4\pi l}$ に収まる。
+軌道平均零と微積分の基本定理から $|\phi(x)|^2$ を軌道上の $|K\phi|^2$ の積分の定数倍で抑え、
+体積保存を用いて
+\[
+ J_0(r)\le C l^2\int_{B_{r+4\pi l}}|\nabla\phi|^2 .
+\]
+$\phi$ の方程式で、外側の幅 $(D_n-4\pi)l$ を使って切断し部分積分すると
+\begin{align*}
+ J_0(r)&\le\frac{C_n}{(D_n-4\pi)^2}J_0(r+D_n l)
+                  +C_n l^2 R^2\int_{B_{r_*-1}}|E|\\
+       &\le \tfrac12 J_0(r+D_n l)+C_n R^{2n+10}e^{-T/8}.
+\end{align*}
+$D_n$ は第一項の係数が $1/2$ 以下となるよう固定した。
+
+任意の固定 $r_0>1$ から $r_*-1$ までを
+$2^j\le L<2^{j+1}$ の区間に分ける。区間数は $1+\log_2 R$ 以下である。
+各区間で $l=2^j$ として、長さを $D_n l$ で割った整数部分だけ反復する。
+余った部分では $J_0$ の単調性を使う。総回数 $N$ は
+\[
+ N\ge D_n^{-1}\big(T/2-1-T(r_0)\big)-1-\log_2 R
+\]
+を満たす。従って
+\[
+ J_0(r_0)\le C_n 2^{-N}R^{2n+4}+C_n R^{2n+10}e^{-T/8}.
+\]
+$A_n$ を十分大きく固定すれば \eqref{eq:rf-large-time} の列に沿って
+この右辺も \eqref{eq:rf-pot-small} の右辺も零に近づく。
+\eqref{eq:rf-pot-error} を分布の意味で極限に移し $\mathcal L_K\omega=0$ を得る。
+
+従って非 Killing の場合、十分大きい $R$ で $L(R)\le R$ なら
+$T(R)<A_n\log R$。残りの半径では最後に $L(r)\le r$ となった点から
+$1/r$ を積分すれば \eqref{eq:rf-time} を得る。そのような点がなければ
+初めから $1/r$ を使う。最後の二つの評価は、$L(r)\le\delta r$ が
+最終的に成立するなら $T(R)\ge\delta^{-1}\log R-O(1)$ であることと、
+$T(R)\ge (R-1)/L(R)$ からそれぞれ従う。
+\end{proof}
+
+\begin{example}
+標準平坦な $\C^2$ 上で $a\ne0$ とし
+\[
+        (z,w)\longmapsto (e^{i\theta}z+(e^{i\theta}-1)aw,w)
+\]
+と置く。これは等長でない正則円周作用である。
+原点を中心に $L(R)=1+\sqrt{1+|a|^2}R$ だから、非等長の場合にも
+線形増大と $T(R)\asymp\log R$ は実現される。
+\end{example}
+
+\subsection{指定体積から外れる場合の二次増大}
+\begin{proposition}\label{prop:rf-quad}
+$d\ge2$ とし、$U_{d,0}$ に任意の完備 Ricci 平坦 Kähler 計量を取る。
+標準トーラスの生成場を第\ref{sec:rf-vertex}節のように $K_i$ と書き
+$L_*(R)=1+\max_i\sup_{B_R(o)}|K_i|$ とする。
+計量の体積が対数体積の定数倍でなければ
+\[
+                 \liminf_{R\to\infty}\frac{L_*(R)}{R^2}>0 .
+\]
+とくに正頂点で両生成場が高々一次増大なら、体積の指定は自動的である。
+\end{proposition}
+\begin{proof}
+$L_*(R_j)=o(R_j^2)$ となる列を取る。
+定理\ref{th:rf-auto-circle}の証明冒頭と同じく
+$\operatorname{div}K_i$ は調和で $B_{R_j/4}$ 上で $C_d L_*(R_j)/R_j$ 以下の絶対値を持つ。
+内部勾配評価をもう一度用いれば、あらかじめ選んだ任意の点で微分が零となる。
+周期性から $\operatorname{div}K_i=0$ である。
+
+普遍被覆 $M$ の平行体積形式を $F\Om$ と書く。
+$\Om$ は標準トーラスに不変なので、体積保存から $|F|$ が不変である。
+各回転による $F$ の変化は単位複素数倍であり、共通固定点での値から
+その倍数は一である。従って $F$ は正則性により複素化軌道上でも一定で、
+第\ref{sec:rf-vertex}節と同じ切断により $F=f(w)$ は零点のない整関数である。
+この段階で計量の不変性は必要ない。
+
+$Z'=f$ となる整関数 $Z$ を取る。平行体積形式を全ての $K_i$ で縮約すると
+定数倍を除き $\dd(Z\circ w)$ となる。
+固定した自由点 $q\in M$ を中心とする半径 $R_j/2$ の球は、大きな $j$ で
+元の $B_{R_j}(o)$ に射影される。測地線に沿って積分すると、その球上で
+$|Z\circ w|<C_g R_j^{2d-1}$ である。
+
+$\{|Z|<C_gR_j^{2d-1}\}$ のうち $w(q)$ を含む成分は真の単連結平面領域である。
+内部の任意の Jordan 曲線は最大値原理でその内部も同じ成分に含むからである。
+$w(q)$ を零に送る単位円板への Riemann 写像を $h_j$ とする。
+$h_j\circ w$ の実部と虚部に内部勾配評価を使うと
+$|h_j'(w(q))|\,|\dd w(q)|\le C_d/R_j$ となる。
+$\dd w(q)\ne0$ なので、逆写像への Koebe の四分の一定理より
+この成分は中心 $w(q)$、半径 $c_gR_j$ の円板を含む。
+従って Cauchy 評価から $Z$ は多項式であり、導関数が零点を持たないので一次である。
+これが体積に関する結論を与える。
+\end{proof}

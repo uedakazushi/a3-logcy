@@ -1,0 +1,124 @@
+% !TeX root = ../ricci-flat.tex
+\section{一つの円周による縮約と固定曲線}\label{sec:rf-one}
+
+定理\ref{th:rf-positive}の第一例で $(x,y,z)$ のうち $x,y$ を逆向きに回す
+円周だけを残す。$z\ne0$ の開集合では $A=x,\ B=yz$ と置くと第二例の
+$\{AB\ne1\}\times\C^*_z$ と同型で、両例の対数体積形式も一致する。
+この共通部分を $X^\circ$ と呼ぶ。第二例ではこれが全域である。
+以下、第一例での $A,B$ はこの共通部分上の座標としてのみ用いる。
+第一例でも完備性は常に元の三次元多様体上で仮定する。
+
+\subsection{巡回被覆と実際の像}
+この円周に不変な完備 Ricci 平坦 Kähler 計量 $g$ を仮定する。
+$w=t+i\theta=\log(1-AB)$ を取る、元の三次元多様体全体の巡回被覆を $M$ とする。
+第二例では $z$ の円周は被覆しない。
+$K$ を $A,B$ を重み $1,-1$ で回す生成場とする。
+$\dd p=-\iota_K\omega$ は $M$ 上で完全である。実際、第一例は単連結な被覆であり、
+第二例では基本群の生成元を固定曲線内に取れる。
+$w_j=2\pi ij$ とし、$X^\circ$ 上の $A=B=0,\ w=0$ で $p=0$ とする。
+被覆変換で $p$ は定数 $\alpha$ だけ変わり、固定曲線 $w=w_j$ 上で $p=j\alpha$ となる。
+
+局所平行正則体積形式への $\mathcal L_K$ の作用は定数倍である。
+固定点で複素重みの和が零なのでこの定数は零であり、$\mathcal L_{JK}$ の作用も零である。
+従って $p$ は調和関数である。単位ノルムの平行体積と対数体積の比の絶対値を $e^\sigma$ と書く。
+両者が $K$ に不変なので正則性により比は局所的に複素化軌道でも一定である。
+$A=1$ の切断を使えば $\sigma$ は $(w,z)$ の滑らかな多重調和関数で、
+$\theta$ に関して $2\pi$ 周期である。$z$ の対数座標を $\xi=u+i\varphi$ と書く。
+
+基底 $\mathcal D=\C_w\times\C^*_z$ 上の点を $b$ と書く。
+$A\ne0$ のチャートでは各 $b$ で $s=\log|A|$ に関し
+$\partial_s p=G=|K|^2>0$ である。
+$w=w_j$ では $B=0$ の枝で $p>j\alpha$、$A=0$ の枝で $p<j\alpha$ となり、
+いずれも固定点に近づくと $j\alpha$ に収束する。
+従って実際に到達する $p$ の範囲は固定点を含め各 $b$ で開区間であり、
+$(p,b)$ ごとに高々一軌道がある。自由部分では滑らかな商座標になる。
+商計量と体積の像は、縮約 Kähler 形式 $\beta_p$、対応する計量 $g_p$ を用いて
+\begin{gather}
+  V=G^{-1},\qquad g_{\mathrm{quot}}=V\dd p^2+g_p,\qquad
+  \beta_p^2/2=c e^{2\sigma}V\,\dd^2 w\,\dd^2\xi,\label{eq:rf-one-met}\\
+  (p,b)_*(\dd\operatorname{vol}_g)
+           =2\pi c e^{2\sigma} V\,\dd p\,\dd^2w\,\dd^2\xi
+      \quad\text{（実際の像の上）}.\label{eq:rf-one-volume}
+\end{gather}
+ここで $c>0$ は規約による定数である。実際、$K,JK$ の張る面の直交補を使い、
+対数体積形式を符号を除き $\dd\log A\wedge\dd w\wedge\dd\xi$ と書けばよい。
+$H=g_p(\partial_t,\partial_t),\ L=g_p(\partial_u,\partial_u)$、
+$Q=H+L$ と置く。$g_p$ は Hermite 計量であるから $\partial_\theta,\partial_\varphi$
+についても対角成分はそれぞれ $H,L$ である。
+
+\subsection{未到達点を許した分布の等式}
+以下、$D_j=\{w_j\}\times\C^*\subset\mathcal D$ とし、$[D_j]$ は積分カレントとする。
+\begin{proposition}\label{prop:rf-one-current}
+ある局所的に多重極な集合を除く全ての $b$ において、$p$ は実数全体を走る。
+$V$ は $\R\times\mathcal D$ 上で局所可積分であり、
+$\beta_p$ には正のカレントとしての延長 $\mathcal B$ があって
+\begin{equation}\label{eq:rf-one-pde}
+ \partial_p^2\mathcal B+\dd_{\mathcal D}d^c_{\mathcal D}V
+       =-2\pi\sum_j\delta_{j\alpha}(p)[D_j].
+\end{equation}
+ここで正値性と外微分は基底方向で考える。
+\end{proposition}
+\begin{proof}
+小さい座標球上の $A\ne0$ の部分は $\C^*$ との積である。
+第\ref{sec:rf-vertex}節と同様に $\omega=\dd d^c\phi$、
+$\phi_s=p$ となる不変ポテンシャルを取る。二つの選択の差は $b$ の多重調和関数である。
+実数 $q$ に対し
+\[
+ \psi(q,b)=\inf_{s\in\R}(\phi(s,b)-qs)
+\]
+は $b$ に関し多重劣調和または恒等的に負の無限大である。
+これは $\epsilon s^2$ を足した最小値の Schur 補を用いる
+第\ref{sec:rf-vertex}節の議論である。
+被覆全体は完備で $p$ は非定数調和だから \cite{CYgradient} により両側非有界で、連結稠密な $A\ne0,\ z\ne0$ の領域で
+$q$ の両側の値を取る。従ってどこかの $b$ で最小値が達成される。
+ポテンシャルの変換則と連結性から、どの座標球でも恒等的に負の無限大にはならない。
+全ての整数 $q$ で有限となる点では、凸性から全ての実数が $\phi_s$ の像に入る。
+例外集合は局所的に多重極である。実際、可算個の負の多重劣調和関数に
+局所 $L^1$ ノルムの和を有限にする正の係数を掛けて足せばよい。
+
+$\psi$ は $q$ について凹であり、固定区間の両端での値を結ぶ下界と
+$s=0$ からの上界を持つため、全変数で局所可積分である。
+ほとんど全ての $b$ で $-\partial_q^2\psi=V$ が全実軸で滑らかに成立する。
+正値性と Fubini の定理から $V$ は局所可積分で、この式は全変数の分布として成立する。
+最小点のある自由な $A$ チャートでは
+$\dd_{\mathcal D}d^c_{\mathcal D}\psi=\beta_q$ が Schur 補の式である。
+
+$w_j$ の近くで固定点を含む多重円板に不変ポテンシャル $\phi_0$ を取り、
+その $s$ 微分を $p-j\alpha$ とする。$\phi-\phi_0-j\alpha s$ は
+$b$ の多重調和関数で、$A$ を小さい非零定数に固定して見れば $D_j$ を越えて滑らかである。
+実際、両ポテンシャルを比較する小さい多重円板内の各複素化軌道の対数半径は区間である。
+$q<j\alpha$ では $B$ を小さい非零定数に固定し、$A=(1-e^w)/B$ を代入して
+\[
+       \psi(q,b)\le (j\alpha-q)\log|1-e^w|+O(1)
+\]
+を得る。従って $\psi-(j\alpha-q)_+\log|1-e^w|$ は $D_j$ を越えて
+多重劣調和に延長する。$q<j\alpha$ で $A=0$ の自由な枝に到達する場合、
+これは $\log|B|=\log|1-e^w|-s$ を使った $B$ チャートの最小値と
+多重調和項を除き一致する。よって
+\[
+ \mathcal B=\dd_{\mathcal D}d^c_{\mathcal D}\psi-
+                 2\pi\sum_j(j\alpha-p)_+[D_j]\qquad(q=p)
+\]
+は正であり、全ての自由な実際の像で $\beta_p$ と一致する。
+二度微分すれば \eqref{eq:rf-one-pde} を得る。
+以上では未知の例外集合上のカレントの特異部分を捨てていない。
+\end{proof}
+
+\subsection{周期を消した座標}
+$\kappa=\alpha/(2\pi)$、$r=p-\kappa\theta$ と置く。
+被覆変換で $(p,w)$ が $(p+\alpha,w+2\pi i)$ に移るので、
+$(r,t,u,\theta,\varphi)$ は二つの角を周期 $2\pi$ として$X^\circ/S^1$ の像上の座標である。
+$\mathcal H$ を $\mathcal B$ の $\dd t\wedge\dd\theta$ 成分とし、
+$p=r+\kappa\theta$ を代入した後に $\theta$ 方向に平均する操作を上線で表す。
+ポテンシャルの重なりでの差、および被覆変換による $s$ の一次項は
+$\mathcal B$ の変換則に影響しない。
+\eqref{eq:rf-one-pde} の対応成分を取れば
+\begin{equation}\label{eq:rf-one-scalar}
+ \partial_r^2(\overline{\mathcal H}+\kappa^2\overline V)
+                 +\partial_t^2\overline V=-\delta_{(0,0)}(r,t).
+\end{equation}
+右辺は $\xi$ 方向には定数密度である。
+実際、固定した $p$ での角微分は $\partial_\theta-\kappa\partial_r$ となり、
+$\dd d^c\log|1-e^w|$ の係数 $2\pi$ は角平均の分母で消える。
+特に $\xi$ のコンパクトな台の関数を掛けて積分して使える。
+特異測度に関し、指定した一本の切片への制限を仮定しない。

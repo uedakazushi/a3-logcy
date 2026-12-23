@@ -1,6 +1,6 @@
 # 複素アフィン三空間の log Calabi–Yau 開部分
 
-2026-12-24 / v0.18（分類稿 v0.15、計量稿 v0.3）
+2026-12-24 / v0.19（分類稿 v0.15、計量稿 v0.4）
 
 [研究方針](00_research_plan.md) → [主原稿](papers/a3-logcy.tex) → [研究ノート](01_research_notes.md) → [文献ノート](02_literature.md)。
 
@@ -16,6 +16,7 @@
 - [第3節](papers/sections/rf-surfaces.tex)・[第4節後半](papers/sections/rf-wild.tex)は曲面の端の判定、五つの曲面の超 Kähler 計量と降下、[第5節](papers/sections/rf-cubic.tex)・[第6節](papers/sections/rf-functions.tex)は三次式二型の測度付き無限遠錐と普遍被覆の正則関数環、[第7節](papers/sections/rf-holes.tex)は直線除去での座標増大と正則断面曲率の障害を扱う。
 - 定理1.3は (3) 定数型 {xyz≠1} と (2) 定数型 C*×{AB≠1} で標準 T² 不変な完備 Ricci 平坦 Kähler 計量を排除する証明案。体積形式、周期、増大度の指定なし。[第8節](papers/sections/rf-moment.tex)・[第9節](papers/sections/rf-growth.tex)の軌道空間と分布の等式、[第11節](papers/sections/rf-killing.tex)の正則 Killing 場の倍増と体積形式、[第12節](papers/sections/rf-area.tex)の座標球の比較から[第13節](papers/sections/rf-obstruction.tex)で矛盾を導く。対称性を外した存在は両例とも未決定。
 - [第10節](papers/sections/rf-slag.tex)は正頂点での特殊 Lagrange の分類。計量の不変性と軌道空間の同定の下で、コンパクトな連結埋め込みは周期に応じて T³、S¹×S²、または各正整数倍のホモロジー類に一つの S³。全周期の完備 Kähler 実現では Ricci 平坦性を課さない。
+- 定理1.4と[第14節](papers/sections/rf-symmetry.tex)は、対称性を仮定しない場合に標準生成場の一つに R/log R の下界を与える。正頂点で体積が対数体積の定数倍でなければ、二つの球上上限の最大に二次下界を得る。[第15節](papers/sections/rf-circle.tex)・[第16節](papers/sections/rf-reduced.tex)は (3) 定数型で x,y、(2) 定数型で A,B を逆回転する一円周を仮定し、縮約計量の増大を示す。特に対数座標で外部の縮約計量が上に一様有界な完備解はない。
 - 証明案の段階。Ozuch と Li–Liu のプレプリント、Biquard–Boalch の対応などを使用し、再検証点は[研究方針](00_research_plan.md)と[研究ノート](01_research_notes.md)を参照。平行性のない一般の存在判定は未完である。
 
 ## 分類表と証明の参照先
@@ -66,7 +67,7 @@ LuaTeX-ja と和文フォントを含む TeX Live または MacTeX、latexmk、B
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/a3-logcy.tex"
 ```
 
-計量稿は `latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ricci-flat.tex"` で組版し、`build/ricci-flat.pdf` と同じ場所に SyncTeX が出力される。引用は稿内に含む。Python 3 と SymPy で `python -B checks/rf.py` を実行すると、端の行列、五つの曲面、Schur 補、正頂点の六つの錐と端点の陰関数定理の行列式、規格化した Gram 行列と帯の体積係数を記号計算で検査する。これは等長性・完備性や引用定理の独立検証を含まない。
+計量稿は `latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ricci-flat.tex"` で組版し、`build/ricci-flat.pdf` と同じ場所に SyncTeX が出力される。引用は稿内に含む。Python 3 と SymPy で `python -B checks/rf.py` を実行すると、端の行列、五つの曲面、Schur 補、正頂点の六つの錐と端点の陰関数定理の行列式、規格化した Gram 行列と帯の体積係数、円筒核の跳び、角微分・縮約計量の逆行列・二種類の尺度を記号計算で検査する。これは等長性・完備性や引用定理の独立検証を含まない。
 
 分類稿の出力は build/a3-logcy.pdf と build/a3-logcy.synctex.gz。VS Code ではこのディレクトリを開いて LaTeX Workshop の既定レシピを使う。PDF は追跡しない。外部データは使わない。定理A.7、A.18は整数の有限列挙と有理数体上の厳密計算を含む。
 
@@ -88,4 +89,6 @@ python -B checks/jets.py
 
 第30節の検算は `python -B checks/torus.py`。ノルムから得た切断を変数として、二次式の分解・ヤコビアン・逆写像と多様体の類の多項式恒等式を検査する。付値列は有限三型と両次数20以下、積4以上の100段までを調べる。
 
-v0.15 は LuaLaTeX・BibTeX で全167頁を組版し、SyncTeX、参照と引用を確認した。最終ログで未解決の参照・引用、Overfull、欠字の警告なし。7本の検算は正常終了。第30節は本文での証明と式の検算の段階であり、全証明の独立再検証、形式証明、VS Code UI での実行、査読、新規性の確定は未了。
+計量稿 v0.4 は LuaLaTeX で46頁。参照・引用・SyncTeX と上記の記号計算を確認した。証明の重点点検と記号計算は区別する。
+
+分類稿 v0.15 は LuaLaTeX・BibTeX で全167頁を組版し、SyncTeX、参照と引用を確認した。最終ログで未解決の参照・引用、Overfull、欠字の警告なし。7本の検算は正常終了。第30節は本文での証明と式の検算の段階であり、全証明の独立再検証、形式証明、VS Code UI での実行、査読、新規性の確定は未了。
