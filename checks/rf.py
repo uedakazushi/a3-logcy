@@ -104,4 +104,21 @@ Bmix = U1.row_join(U2).col_join((-U2).row_join(U1))
 schur = W0*s.eye(2)-Bmix.T*D.inv()*Bmix
 assert s.simplify(schur-schur[0,0]*s.eye(2)).is_zero_matrix
 assert s.factor(D.det()*schur.det()-(G.det()*schur[0,0])**2) == 0
-print("Monodromy, five surface presentations, Schur complement and vertex identities verified.")
+# Two moment directions.  Whitening is triangular in the source equation.
+p11, p22, bb, cc = s.symbols("p11 p22 bb cc", positive=True)
+p21 = s.Symbol("p21", real=True)
+S = s.Matrix([[p11,0],[p21,p22]])
+Ghat = S.inv()*G*S.inv().T
+Vhat = S.T*G.inv()*S
+What = bb*cc/G.det()
+factor = S.det()**2/(bb*cc)
+assert s.simplify(Vhat*Ghat-s.eye(2)).is_zero_matrix
+assert s.factor(What*factor*Ghat.det()-1) == 0
+assert s.factor(Vhat[0,0]-1-factor*What*(
+    (1-Ghat[0,0])*Ghat[1,1]+Ghat[0,1]**2)) == 0
+# In the local slab the shear has determinant one. Compare area scaling.
+a1, b1, d1, eta, radius = s.symbols("a1 b1 d1 eta radius", positive=True)
+Tlocal = s.diag(a1,b1,d1,d1)
+Tlocal[1,0] = p21*a1
+assert s.factor(Tlocal.det()*eta/(a1*radius)*radius**4-eta*b1*d1**2*radius**3) == 0
+print("Monodromy, surfaces, Schur complement, vertex, Gram and slab identities verified.")

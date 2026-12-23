@@ -1,0 +1,156 @@
+% !TeX root = ../ricci-flat.tex
+\section{正則 Killing 場と体積形式の剛性}\label{sec:rf-kill}
+
+以下では球 $B=B_r(x)$ の同心拡大を $\lambda B$ とし、
+平均を $\langle\,\cdot\,\rangle_B$ と書く。
+$C,c_0>0$ は行ごとに変わり得る次元定数とする。
+体積倍増には Bishop--Gromov 比較を使う。平均値不等式と弱 Harnack 不等式は
+\cite[定理4.1]{HKX} による。用いる Poincaré 不等式は
+\[
+ \langle|v-\langle v\rangle_B|^2\rangle_B
+       \le C r^2\langle|\nabla v|^2\rangle_{2B}.
+\]
+実際、$B$ 内の二点間の差の二乗を最短線上の $|\nabla v|^2$ の積分の
+$2r$ 倍で抑えて両端点で平均する。後半部分は始点を固定し、終点を極座標で
+積分する。距離 $s$ の終点の極密度は $s/2\le t\le s$ の密度の定数倍以下で、
+途中の点は $2B$ 内にある。積分の順を換えると $s$ の積分は長さ $2r$ 以下となる。
+前半は両端を交換すればよい。
+
+\subsection{全ての中心における倍増}
+\begin{theorem}\label{th:rf-kill}
+完備 Ricci 平坦 Kähler 多様体の実正則 Killing 場 $K$ に対し、
+中心にも半径にもよらず
+\[
+       \sup_{2B}|K|\le C\sup_B |K|.
+\]
+特に増大は高々多項式で、次数の上界は次元だけで決まる。
+\end{theorem}
+\begin{proof}
+実次元を $N$ とする。正則接束とその外冪の Chern 曲率の計量による縮約は
+Ricci 平坦性から零である。従ってこれらの正則切断 $Y$ に対し、
+$\log(\epsilon+|Y|^2)$ は $\epsilon>0$ で劣調和である。
+実際、正規正則枠で微分すると、曲率項を除いた分子は定数倍を別として
+$(\epsilon+|Y|^2)|\nabla'Y|^2-|\langle\nabla'Y,Y\rangle|^2\ge0$ となる。
+特に $K^{1,0}$ に適用できる。
+
+$M_r=\sup_B|K|>0$ として、$x$ からの単位速度の測地線上で
+$T$ を切断時刻と $4r$ の小さい方とする。$T>r$ の方向だけ考えればよい。
+平行枠で距離球面の形作用素を $D$、そのトレースを $l$ とすると
+\[
+ D'+D^2+\mathcal R=0,\qquad l'=-|D|^2,\qquad
+ -\frac{N-1}{T-s}\le l(s)\le\frac{N-1}{s}\quad(0<s<T).
+\]
+$\mathcal R$ は径方向の曲率作用素である。下界は $l'\le-l^2/(N-1)$ で
+$T$ より前に発散しないことから従う。よって $r/2\le s<T$ で
+\[
+ \int_{r/2}^s |D|\,\dd v\le C\left(1+\log\frac{T}{T-s}\right).
+\]
+実際、$[r/2,T/2]$ と $T-v$ が $T/2^{j+1}$ から $T/2^j$ までの各区間
+($j\ge1$) で $-l'$ を積分し Cauchy--Schwarz を使うと、それぞれ定数で抑えられる。
+
+$A'=DA,\ A(r/2)=I$ とする。$A,A^{-1}$ のノルムはともに
+$C(T/(T-s))^C$ 以下である。$K$ の接線成分は一定で、
+法成分 $J$ は Jacobi 場である。$J=Aq$ と書けば
+\[
+       A^{\mathsf T}A q'=A^{\mathsf T}J'-(A')^{\mathsf T}J=b_0
+\]
+は定ベクトルとなる。これは $D$ の対称性と $A''+\mathcal R A=0$ による。
+$[r/2,3r/4]$ では $|q|\le CM_r$ かつ
+$\int_{r/2}^{3r/4}(A^{\mathsf T}A)^{-1}\dd v\ge c_0 r I$ なので
+$|b_0|\le CM_r/r$ である。従って
+\[
+              |K(s)|\le CM_r\left(\frac{T}{T-s}\right)^C
+              \quad(r\le s<\min(2r,T)).
+\]
+この議論では $K(x)=0$ を要しない。
+
+極座標の体積密度を $j(s)$ とする。$j(s)/s^{N-1}$ は非増加だから、
+$r\le s<\min(2r,T)$ で $j(s)\le C r^{-1}\int_{r/2}^{3r/4}j(v)\,\dd v$。
+また $\int_0^T\log(T/(T-s))\,\dd s=T\le4r$ である。
+方向についても積分して
+\[
+       \left\langle\log(1+|K|^2/M_r^2)\right\rangle_{2B}\le C .
+\]
+左辺の被積分関数は劣調和である。$\frac32B$ の各点で半径 $r/4$ の球と
+その二倍の球を使って平均値不等式と体積比較を適用すると
+$\sup_{(3/2)B}|K|\le CM_r$ となる。二度適用すればよい。
+\end{proof}
+
+\subsection{被覆変換と体積形式}
+\begin{theorem}\label{cor:rf-auto}
+$d\ge2,\ \ell=0,1$ とする。$U_{d,\ell}$ 上の標準トーラス不変な
+完備 Ricci 平坦 Kähler 計量の体積形式は自動的に対数体積の正定数倍となる。
+\end{theorem}
+\begin{proof}
+第\ref{sec:rf-vertex}節の巡回被覆 $M$ 上で議論する。
+$\ell=1$ のときも、モーメント $p$ の存在、軌道の等方性、
+$M^\circ$ 上の不変ポテンシャルおよび固定した $w$ での $s\mapsto p$ の単射性は、
+同節の証明のうち体積形式にも調和性にもよらない部分である。
+ここでは $p$ の調和性も軌道空間の全射性も使わない。
+
+$\sigma=-\log\|\Om\|_g$ は Ricci 平坦性により多重調和で、元の空間上で一価である。
+$a=\sqrt{\det G}$ と置く。自由点で計量の行列を直交分解すると、
+定数の規約を $C_*>0$ に吸収して
+\begin{equation}\label{eq:rf-free}
+ |\nabla t|= C_* a e^{-\sigma},\qquad
+ h_*(|\nabla t|^2\,\dd\operatorname{vol}_g)
+       \le (2\pi)^m\dd p\,\dd^2 w.
+\end{equation}
+実際、\eqref{eq:rf-schur} の Schur 補 $W$ に対し $W\det G=C_*^{-2}e^{2\sigma}$、
+$|\nabla t|^2=1/W$ であり、$p$ への変数変換で $\det G$ が消える。
+$w\notin2\pi i\Z$ で一つの $(p,w)$ に高々一軌道なので測度の不等式となる。
+これ以外のファイバーは体積零である。第一の等式は連続性により非自由点を含む全域で成り立つ。
+
+以下 $B_R$ の中心を固定した自由点 $q$ とする。定理\ref{th:rf-kill}により
+$a$ と $|\dd p|$、従って $|p|$ も多項式増大である。
+$u=\log(1+|w|^2)$ とすると
+\[
+ \int_{B_R}\Delta u\,\dd\operatorname{vol}_g
+   =4\int_{B_R}\frac{|\nabla t|^2}{(1+|w|^2)^2}\,\dd\operatorname{vol}_g
+   \le C_g (1+R)^{D}
+\]
+となる。ここで \eqref{eq:rf-free} を使い $w$ について平面全体で積分した。
+$D,C_g$ は以後必要に応じて大きく取る。
+
+$u\ge0$ 自身も多項式増大である。実際、$A(r)=\int_{\partial B_r}u$ とすると
+距離の Laplacian 比較から、分布として
+\[
+ A'(r)\le\frac{N-1}{r}A(r)+\int_{B_r}\Delta u\,\dd\operatorname{vol}_g .
+\]
+これは距離関数 $\rho$ に対し $\operatorname{div}(u\nabla\rho)$ を半径へ押し出し、
+$\int_{\partial B_r}\partial_\rho u=\int_{B_r}\Delta u$ を使ったものである。
+切断跡からの特異項は非正である。$r^{1-N}$ を掛け、正の固定半径から積分すれば
+$A$ および $\int_{B_R}u$ が多項式で抑えられる。体積の固定下界と
+平均値不等式を用いる。従って $|t|\le e^{u/2}$ と調和関数の内部勾配評価から
+$\sup_{B_R}\log^+|\nabla t|\le C_g(1+R)^D$ である。
+
+一方、等方性から $a$ は正則切断
+$K_1^{1,0}\wedge\cdots\wedge K_m^{1,0}$ のノルムの定数倍である。
+$B_{2R}$ で $a$ の多項式上界を $P_R\ge1$ とすれば、
+$\log(2P_R)-\tfrac12\log(a^2+\epsilon)$ は $0<\epsilon<1$ で非負優調和である。
+弱 Harnack 不等式で $B_R$ 平均を $q$ での値の定数倍で抑え、
+$\epsilon\downarrow0$ とすれば
+$\langle(-\log a)_+\rangle_{B_R}\le C_g\log(2+R)$。
+\eqref{eq:rf-free} により $\langle(-\sigma)_+\rangle_{B_R}$ は多項式で抑えられる。
+劣調和関数 $(-\sigma)_+$ の平均値不等式を使い、次に $\sigma$ に定数を足して
+正調和にして Harnack 不等式を使えば $|\sigma|$ が多項式増大となる。
+
+$\sigma$ が非定数なら $q$ を $\dd\sigma(q)\ne0$ に取れる。
+$M(R)=1+\sup_{B_R}(\sigma-\sigma(q))$ と書く。
+正調和関数 $M(R)-(\sigma-\sigma(q))$ への Cheng--Yau 評価から
+$M(R)\ge c_g R$ である。多項式上界により、固定した $C_g$ で
+$M(4R)\le C_gM(R)$ となる $R\to\infty$ が取れる。これらの半径で
+正調和関数に対する同じ評価と Harnack 不等式から
+$\sup_{B_{2R}}|\nabla\sigma|\le C_g' M(R)/R$。
+従って $B_R$ で上限に近い点を中心とする半径 $\delta_g R$ の球上で
+$\sigma\ge c_g' R$ とできる。ここで $\delta_g\in(0,1)$ は固定である。
+\eqref{eq:rf-free} からその球での $w$ の像の直径は
+$C_g(1+R)^{D+1}e^{-c_g'R}$ 以下である。中心を経由する道を使えばよい。
+
+被覆変換 $\gamma$ は $w$ を $2\pi i$ だけ平行移動する。
+任意の固定した $J$ に対し、十分大きい上記の $R$ で
+この球の $\gamma^j$ による像 ($1\le j\le J$) は互いに素で、
+$q$ と $\gamma^j q$ の距離が固定だから全て $B_{3R}$ に入る。
+体積比較で各球の体積は $B_{3R}$ の体積の一定割合以上となるため、
+$J$ を任意に大きく取れることに矛盾する。よって $\sigma$ は定数である。
+\end{proof}

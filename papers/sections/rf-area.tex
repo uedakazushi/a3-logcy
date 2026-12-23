@@ -1,0 +1,265 @@
+% !TeX root = ../ricci-flat.tex
+\section{二次元トーラスの軌道と座標球}\label{sec:rf-area}
+
+この節では $m=2$ とする。定理\ref{cor:rf-auto}により対数体積を用いてよい。
+$|\nabla t|^2=\det G/c$ であっても、行列式を取る操作と球平均は一般には交換できない。
+まず両者を比較する。次に、長短二方向の比も方向の変化も制限せずに、
+球の像が規格化した座標で一定の内半径を持つことを示す。
+
+\subsection{平均行列と軌道面積}
+\begin{lemma}\label{lem:rf-wedge}
+完備 Ricci 平坦 Kähler 多様体上に実正則 Killing 場 $X,Y$ があり、
+$\omega(X,Y)=0$ とする。二つの場の Gram 行列を $G$ とすると全ての球で
+\[
+ \det\langle G\rangle_B\ \asymp\
+ \langle\det G\rangle_B\ \asymp\ \sup_B\det G.
+\]
+比較定数は次元だけに依存する。
+\end{lemma}
+\begin{proof}
+任意の定係数実線形結合 $L$ について、定理\ref{th:rf-kill}と
+$|L|^2$ の平均値不等式から
+\begin{equation}\label{eq:rf-sup}
+  \sup_{8B}|L|^2\le C\langle|L|^2\rangle_B .
+\end{equation}
+平均行列が退化していれば結論は明らかなので、基底を変えて
+$\langle G\rangle_B=I_2$ としてよい。
+上界は \eqref{eq:rf-sup} から従う。まずこの規格化で
+$\sup_{4B}|X\wedge Y|\ge c_0$ を示す。
+
+反対にこの上限が零に近づく列を取り、球を $B=B_r(x)$ と書く。
+$Y\ne0$ で
+\[
+ f=\frac{\langle X,Y\rangle}{|Y|^2},\qquad
+ |X-fY|=\frac{|X\wedge Y|}{|Y|},\qquad
+ |\dd f|\le C\frac{|X\wedge Y|\,|\nabla Y|}{|Y|^3}.
+\]
+最後の式を確認する。$(1,0)$ 部分をとり、第一変数について複素線形な
+Hermite 内積で同じ比を作ると、等方性から実数 $f$ になる。
+$\bar\partial$ で微分すると正則性から分子に残る項は
+$X^{1,0}-fY^{1,0}$ と $Y^{1,0}$ の共変微分との内積だけである。
+$f$ が実数なのでこれで全微分を抑えられる。
+
+ここで以下の切断評価を用いる。$D$ が正則接束またはその外冪の正則切断の
+ノルムの定数倍であり、
+$\sup_{8B}D\le C$、$\sup_B D\ge c_0$ とする。
+$C_1$ を十分大きく取り $U=1+\log(C_1/D)$ とすれば
+\begin{equation}\label{eq:rf-loglog}
+ \langle U\rangle_{4B}+r^2\langle|\dd\log U|^2\rangle_{4B}\le C'.
+\end{equation}
+実際、$D$ を $\sqrt{D^2+\epsilon}$ で置き換えると $U\ge1$ は優調和である。
+第一項には弱 Harnack 不等式を使う。第二項は
+$\Delta\log U\le-|\dd\log U|^2$ を $4B$ で一、$8B$ 内に台を持つ
+勾配 $C/r$ 以下の切断関数の二乗に対して積分すれば従う。
+$\epsilon\downarrow0$ で極限を取れる。零集合は測度零である。
+
+$D=|Y|$ とし、$T>4$ に対し $U\le\sqrt T$ で一、$U\ge T$ で零、
+中間で $\log U$ に関し一次の関数を $\chi_T$ とする。
+$|Y|^2$ の Bochner 公式 $\Delta |Y|^2=2|\nabla Y|^2$ に
+切断関数の二乗を掛けて部分積分すると
+$r^2\langle|\nabla Y|^2\rangle_{2B}\le C$ である。
+従って $v_T=\chi_T\arctan f$ を零集合に零で延長して
+\[
+ r^2\langle|\dd v_T|^2\rangle_{2B}
+ \le C(\log T)^{-2}+ C_T\sup_{4B}|X\wedge Y|^2 .
+\]
+また $\arctan f$ との差の二乗平均は \eqref{eq:rf-loglog} により
+$C/\sqrt T$ 以下である。Poincaré 不等式を使い、列の上極限を取った後に
+$T\to\infty$ とすれば $\arctan f$ の $B$ での分散は零に近づく。
+
+部分列で平均の極限を取る。$|Y|$ が定数以上の集合は一定の体積割合を持ち、
+そこでは $f$ は有界なので、極限は $\pm\pi/2$ ではない。従ってある実数
+$\lambda$ に $f$ は規格化測度について測度収束する。
+$|Y|$ が小さい部分の割合は \eqref{eq:rf-loglog} で一様に小さくできるので
+$|X-\lambda Y|$ は零に測度収束し、一様有界性から二乗平均も零に近づく。
+これは $\langle |X-\lambda Y|^2\rangle_B=1+\lambda^2$ に反する。
+
+得られた上限の下界を $B/8$ に適用する。
+\eqref{eq:rf-sup} と倍増から $\langle G\rangle_{B/8}\ge c_0 I_2$ である。
+従って $\sup_{B/2}\det G\ge c_0'$ となり、正則外積のノルムの二乗に
+平均値不等式を使えば補題を得る。
+\end{proof}
+
+\subsection{飽和した球の体積}
+$B=B_r(x)\subset M$ とし、その $T^2$ による飽和を $\mathcal B_r(x)$ と書く。
+これは軌道 $T^2x$ からの距離が $r$ 未満の部分である。以下
+\[
+ A=\langle G\rangle_B=SS^{\mathsf T},\qquad b=\langle|\nabla t|^2\rangle_B,\qquad
+ H=(u,z)=(S^{-1}(p-p(x)),(w-w(x))/\sqrt b)
+\]
+とする。$S$ は正の行列式を持つ任意のこのような因子でよい。
+第\ref{sec:rf-gap}節と同様に
+\[
+ \widehat G=S^{-1}GS^{-\mathsf T},\quad
+ \widehat V=\widehat G^{-1},\quad \widehat W=bW,\quad
+ \lambda_B=\frac{\det A}{bc}\asymp1,\quad
+ \widehat W^{-1}=\lambda_B\det\widehat G .
+\]
+ここで補題\ref{lem:rf-wedge}を使った。従って $\mathcal B_{8r}(x)$ で
+\begin{equation}\label{eq:rf-controls}
+ \|\dd H\|\le C,\qquad
+ \widehat V=\lambda_B\widehat W\operatorname{adj}(\widehat G)
+        \le C\widehat W I_2 ,
+\end{equation}
+ただし逆行列を含む式は自由点で読む。体積の像は
+\begin{equation}\label{eq:rf-sat}
+ H_*(\dd\operatorname{vol}_g)=(2\pi)^2\det S\,\widehat W\,\dd u\,\dd^2 z .
+\end{equation}
+
+\begin{lemma}\label{lem:rf-sat}
+任意の中心と半径で
+\[
+ \operatorname{vol}\mathcal B_r(x)\asymp r^4\det S,\qquad
+ |H(\mathcal B_r(x))|\asymp r^4.
+\]
+右側の体積は四次元 Lebesgue 測度である。
+\end{lemma}
+\begin{proof}
+$T^2 x$ 上の極大 $2r$ 分離集合を取る。これらの点を中心とする半径 $r$ の球は
+互いに素で、その三倍で $\mathcal B_r(x)$ を覆う。各小球で
+$\widehat W^{-1}$ の平均は一である。体積比較により
+$\operatorname{vol}\mathcal B_{2r}(x)\le C\operatorname{vol}\mathcal B_r(x)$、
+また \eqref{eq:rf-controls} と \eqref{eq:rf-sat} から
+\[
+ \operatorname{vol}\mathcal B_r(x)
+    \asymp\int_{\mathcal B_r(x)}\widehat W^{-1}\dd\operatorname{vol}_g
+    =(2\pi)^2\det S\,|H(\mathcal B_r(x))|.
+\]
+像は半径 $Cr$ の球に入るので上界を得る。
+
+軌道からの距離を用い、$\mathcal B_r(x)$ で一、$\mathcal B_{2r}(x)$ 外で零の
+$1/r$-Lipschitz 関数を取る。これを $H$ の座標で $\chi$ と書く。
+商計量と \eqref{eq:rf-controls} により $|D\chi|^2\le C\widehat W/r^2$ である。
+この弱微分は判別集合を越えて有効である。実際、コンパクトな台の近くでは
+判別集合は余次元三の有限個の半直線または直線の一部である。
+半径 $\epsilon$ の管の外に切り、その二倍の外で一となる切断の
+Dirichlet 積分は $O(\epsilon)$ であり、$\chi$ は有界である。
+よって $\chi\in W^{1,2}(\R^4)$ である。Euclid 空間の Sobolev 不等式により
+\[
+ |H(\mathcal B_r(x))|^{1/2}\le\|\chi\|_{L^4}^2
+ \le C\int |D\chi|^2
+ \le \frac{C\operatorname{vol}\mathcal B_{2r}(x)}{r^2\det S}
+ \le C r^{-2}|H(\mathcal B_r(x))|.
+\]
+これが必要な下界を与える。
+\end{proof}
+
+\subsection{一つのモーメントで切った薄い帯}
+次の補題では $u_1$ に定数を加えてよい。
+細い帯の幅に比例する下界が必要なので、正則値上の点ごとの評価は使わない。
+
+\begin{lemma}\label{lem:rf-slab}
+上の規格化で $v=u_1+\text{定数}$ とする。
+ある次元定数 $\tau_0>0$ があり、$|v(x)|\le\tau_0 r$、$0<\tau\le\tau_0$ なら
+\[
+  |H(\mathcal B_{3r}(x)\cap\{|v|<\tau r\})|\ \ge\ c_0\tau r^4 .
+\]
+\end{lemma}
+\begin{proof}
+まず通常の球で考える。$\langle|\nabla v|^2\rangle_B=1$ であるから、
+調和関数の内部勾配評価より $\sup_{2B}|v|\ge c_0 r$。
+$\lambda=\tau r$ と置き、$|s|$ を $|s|\le\lambda$ で
+$(s^2+\lambda^2)/(2\lambda)$ に置き換えた $C^{1,1}$ 凸関数を $F$ とする。
+\[
+ \dd\mu=\Delta F(v)\,\dd\operatorname{vol}_g
+       =\lambda^{-1}\mathbf 1_{\{|v|<\lambda\}}|\nabla v|^2\,\dd\operatorname{vol}_g .
+\]
+滑らかな領域 $B_{5r/2}(x)\Subset D\Subset 3B$ 上で $F(v)$ と境界値が等しい
+調和関数を $h_0$ とする。$h_0\ge F(v)$ で、Harnack 不等式から
+$\inf_B h_0\ge c_1 r$ である。$\tau_0$ を小さく取れば、
+\eqref{eq:rf-controls} により $q=h_0-F(v)$ は固定割合の小さい同心球で
+$c_1r/2$ 以上となる。また $0\le q\le Cr$ である。
+$q$ を零で延長し $4B$ 上で Poincaré 不等式を使う。
+$4B\setminus 3B$ は半径 $r/4$ の球を含むので、体積比較から
+\[
+  c_2\operatorname{vol}B\le\int_D|\nabla q|^2
+       =\int_D q\,\dd\mu\le Cr\,\mu(3B).
+\]
+ここで被覆 $M$ が非コンパクトであることを使った。
+
+$\widehat W^{-1}$ が非常に小さい部分に $\mu$ が集中しないことを示す。
+\eqref{eq:rf-loglog} で、領域の記号と区別してノルムを
+$D=\widehat W^{-1/2}=\sqrt{\lambda_B}\sqrt{\det\widehat G}$ と取る。
+これは正則外積のノルムの定数倍で、二乗平均は一、上限は一様有界である。
+$3B$ で一、$4B$ 内に台を持つ $0\le\chi\le1$、$|\dd\chi|\le C/r$ を取り、
+正則化した $U$ に対し
+\[
+ \int\chi\log U\,\dd\mu
+ =-\int\langle\nabla(\chi\log U),\nabla F(v)\rangle\,\dd\operatorname{vol}_g
+ \le C r^{-1}\operatorname{vol}B .
+\]
+極限でも同じ評価を得る。$\log U$ は $\widehat W^{-1}\downarrow0$ で
+無限大になるので、上の下界の半分以上が $\widehat W^{-1}\ge c_3>0$ の部分に残る。
+$|\nabla v|\le C$ と合わせて
+\[
+ \int_{3B\cap\{|v|<\tau r\}}\widehat W^{-1}\,\dd\operatorname{vol}_g
+     \ge c_4\tau \operatorname{vol}B .
+\]
+$T^2x$ 上の極大 $6r$ 分離集合を取り、各点の半径 $3r$ の球でこの不等式を足す。
+半径 $9r$ の球で $\mathcal B_{3r}(x)$ を覆えるので、右辺は定数倍を除き
+$\tau\operatorname{vol}\mathcal B_{3r}(x)$ に置き換えられる。
+補題\ref{lem:rf-sat}と \eqref{eq:rf-sat} で結論を得る。
+\end{proof}
+
+\subsection{座標球の逆像}
+\begin{theorem}\label{th:rf-radius}
+任意の中心 $x$ と半径 $R$ において、$B_R(x)$ で規格化した $H$ に対し、
+次元定数 $\epsilon_0>0$ で
+\[
+ H^{-1}(B^{\mathrm{eucl}}_{\epsilon_0 R}(0))\subset\mathcal B_R(x).
+\]
+\end{theorem}
+\begin{proof}
+$H=(u_1,u_2,z)$ を大きい球での固定座標とする。
+$0<\delta<1/100$ を後で固定し、$r=\delta R$ とする。
+$|H|<\epsilon R$ の逆像が $\mathcal B_R(x)$ の外に達すると仮定する。
+この逆像は定理\ref{th:rf-moment}により連結である。
+軌道 $T^2x$ からの距離が $0$ から $R/2$ まで $7r$ 間隔となるように
+その中に点 $y$ を選ぶ。個数は $c_0/\delta$ 以上で、各 $\mathcal B_{3r}(y)$ は
+互いに素、従ってその $H$ による像も互いに素である。
+中心 $y$ は軌道上で移動して $B_R(x)$ に取れる。
+
+各 $B_r(y)$ において大域座標 $u$ の勾配 Gram 行列の平均を $A_y$ とする。
+$\sqrt{A_y}$ の固有値を $a\ge b'>0$ と書く。
+$B_R(x)\subset B_{2R}(y)$ と定理\ref{th:rf-kill}、\eqref{eq:rf-sup} を
+全ての方向に適用すれば
+\begin{equation}\label{eq:rf-dyad}
+             c_1\delta^D\le b'\le a\le C
+\end{equation}
+となる。$D$ は固定の次元定数である。
+必要なら $(u_1,u_2)$ を $(u_2,-u_1)$ に変えて $a_1^2=(A_y)_{11}\ge a^2/2$ と取る。
+\[
+ \kappa=(A_y)_{12}/a_1^2,\qquad b_1=ab'/a_1,\qquad
+ d_1^2=\langle|\nabla\operatorname{Re}z|^2\rangle_{B_r(y)}.
+\]
+$|\kappa|\le1$ となるよう対角成分の大きい方を選ぶ。
+$b_1\asymp b'$、補題\ref{lem:rf-wedge}から $d_1\asymp ab'$ である。
+そこで
+\[
+             u_1/a_1,\qquad (u_2-\kappa u_1)/b_1,\qquad z/d_1
+\]
+は平行移動を除き小球での規格化座標となる。
+
+全ての球に共通な幅 $\eta=c_2\delta^{2D+1}R$ を取り、
+$c_2>0$ を十分小さくして $\eta\le\tau_0 r\min(a_1,b_1,d_1)$ とする。
+$\epsilon=\eta/(2R)$ として、補題\ref{lem:rf-slab}を
+$v=u_1/a_1,\ \tau=\eta/(a_1r)$ に適用する。
+元の大域座標に戻すと $\mathcal B_{3r}(y)$ の像のうち $|u_1|<\eta$ の部分は
+\begin{equation}\label{eq:rf-strip}
+ \text{体積}\ \ge c_3\,a_1 b_1 d_1^2\frac{\eta}{a_1r}r^4
+          \ \ge c_4\,\eta b'(ab')^2 r^3 .
+\end{equation}
+しかもこの部分は
+\[
+ |u_1|<\eta,\qquad |u_2|\le C b' r,\qquad |z|\le C ab' r
+\]
+の箱に入る。実際、中心の各座標は $\eta/2$ 以下であり、
+\eqref{eq:rf-controls} により $u_2-\kappa u_1$ の変動は $Cb_1r$ 以下である。
+帯に制限したので傾き $\kappa$ によるずれも $2\eta$ 以下である。
+
+選んだ第一座標の別と $a,b'$ の各二進区間で分類する。
+同じ組では共通の箱の体積が \eqref{eq:rf-strip} の下界の定数倍以下だから、
+入る像の個数は一定以下となる。従って \eqref{eq:rf-dyad} により
+$c_0/\delta\le C(1+|\log\delta|)^2$ となる。
+十分小さい固定の $\delta$ ではこれは不可能である。対応する $\epsilon$ が求める定数となる。
+\end{proof}

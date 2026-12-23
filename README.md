@@ -1,6 +1,6 @@
 # 複素アフィン三空間の log Calabi–Yau 開部分
 
-2026-12-24 / v0.17（分類稿 v0.15、計量稿 v0.2）
+2026-12-24 / v0.18（分類稿 v0.15、計量稿 v0.3）
 
 [研究方針](00_research_plan.md) → [主原稿](papers/a3-logcy.tex) → [研究ノート](01_research_notes.md) → [文献ノート](02_literature.md)。
 
@@ -12,9 +12,9 @@
 
 [独立稿](papers/ricci-flat.tex)は下表の各表示を直接扱う。主稿の網羅性の証明には依存しない。定理1.1は非定数の代数的単元の対数微分が平行になる完備解の判定である。トーラス、斉次三次式、(5) の指数の絶対値が 1–4 の単項式、(6) の定数項零の二次単項式二列で構成する。滑らかな (4) でも Collins–Li の計量がある。この計量には平行な非零一形式がない。
 
-- [第2節](papers/sections/rf-topology.tex)は負の Euler 数の全例、非アフィン型、(3) 全例などで存在を仮定して制限ホロノミーを決定する。
+- [第2節](papers/sections/rf-topology.tex)は負の Euler 数の全例、非アフィン型、(3) 全例などで存在を仮定して制限ホロノミーを決定する。末尾の系は S. Sun–J. Zhang の準射影性から、対称性を仮定せず (3) で球体積 o(R⁵)、(2) で o(R⁴) を導く。
 - [第3節](papers/sections/rf-surfaces.tex)・[第4節後半](papers/sections/rf-wild.tex)は曲面の端の判定、五つの曲面の超 Kähler 計量と降下、[第5節](papers/sections/rf-cubic.tex)・[第6節](papers/sections/rf-functions.tex)は三次式二型の測度付き無限遠錐と普遍被覆の正則関数環、[第7節](papers/sections/rf-holes.tex)は直線除去での座標増大と正則断面曲率の障害を扱う。
-- [第8節](papers/sections/rf-moment.tex)と[第9節](papers/sections/rf-growth.tex)では (3) 定数の正頂点 xyz ≠ 1 で、完備 Ricci 平坦な標準トーラス不変計量の軌道空間を普遍被覆上で決定し、対数体積指定時に二つの生成場の長さの球上上限に正のべき下界を与える。元の空間での Hamilton 性は不要。
+- 定理1.3は (3) 定数型 {xyz≠1} と (2) 定数型 C*×{AB≠1} で標準 T² 不変な完備 Ricci 平坦 Kähler 計量を排除する証明案。体積形式、周期、増大度の指定なし。[第8節](papers/sections/rf-moment.tex)・[第9節](papers/sections/rf-growth.tex)の軌道空間と分布の等式、[第11節](papers/sections/rf-killing.tex)の正則 Killing 場の倍増と体積形式、[第12節](papers/sections/rf-area.tex)の座標球の比較から[第13節](papers/sections/rf-obstruction.tex)で矛盾を導く。対称性を外した存在は両例とも未決定。
 - [第10節](papers/sections/rf-slag.tex)は正頂点での特殊 Lagrange の分類。計量の不変性と軌道空間の同定の下で、コンパクトな連結埋め込みは周期に応じて T³、S¹×S²、または各正整数倍のホモロジー類に一つの S³。全周期の完備 Kähler 実現では Ricci 平坦性を課さない。
 - 証明案の段階。Ozuch と Li–Liu のプレプリント、Biquard–Boalch の対応などを使用し、再検証点は[研究方針](00_research_plan.md)と[研究ノート](01_research_notes.md)を参照。平行性のない一般の存在判定は未完である。
 
@@ -66,7 +66,7 @@ LuaTeX-ja と和文フォントを含む TeX Live または MacTeX、latexmk、B
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/a3-logcy.tex"
 ```
 
-計量稿は `latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ricci-flat.tex"` で組版し、`build/ricci-flat.pdf` と同じ場所に SyncTeX が出力される。引用は稿内に含む。Python 3 と SymPy で `python -B checks/rf.py` を実行すると、端の行列、五つの曲面、Schur 補、正頂点の六つの錐と端点の陰関数定理の行列式を記号計算で検査する。これは等長性・完備性や引用定理の独立検証を含まない。
+計量稿は `latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/ricci-flat.tex"` で組版し、`build/ricci-flat.pdf` と同じ場所に SyncTeX が出力される。引用は稿内に含む。Python 3 と SymPy で `python -B checks/rf.py` を実行すると、端の行列、五つの曲面、Schur 補、正頂点の六つの錐と端点の陰関数定理の行列式、規格化した Gram 行列と帯の体積係数を記号計算で検査する。これは等長性・完備性や引用定理の独立検証を含まない。
 
 分類稿の出力は build/a3-logcy.pdf と build/a3-logcy.synctex.gz。VS Code ではこのディレクトリを開いて LaTeX Workshop の既定レシピを使う。PDF は追跡しない。外部データは使わない。定理A.7、A.18は整数の有限列挙と有理数体上の厳密計算を含む。
 

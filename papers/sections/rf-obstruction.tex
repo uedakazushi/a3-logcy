@@ -1,0 +1,114 @@
+% !TeX root = ../ricci-flat.tex
+\section{周期的な判別集合からの非存在}\label{sec:rf-no}
+
+\begin{proof}[定理\ref{th:rf-positive}の証明]
+二例を $U_{3,0}$ と $U_{2,1}$ の順に取り、いずれでも $K_1$ を
+二つの $x$ 座標を逆向きに回す生成場とする。
+標準トーラス不変な完備 Ricci 平坦 Kähler 計量があれば、
+定理\ref{cor:rf-auto}、定理\ref{th:rf-moment}、補題\ref{lem:rf-source}を
+この順に適用できる。被覆の基点 $o$ で半径 $R$ の球に対し
+第\ref{sec:rf-area}節の規格化を使う。$S$ は対角が正の下三角行列に取り
+\[
+ p=Su,\qquad S=\begin{pmatrix}s&0\\ l&d_0\end{pmatrix},
+ \qquad s^2=\langle|K_1|^2\rangle_{B_R},\qquad w=\sqrt b\,z .
+\]
+$B_R=B_R(o)$ は通常の球である。$\mathcal B_R(o)\subset B_{2R}$ は
+$R$ が固定軌道 $T^2o$ の直径より大きければ成立する。
+固定した自由点を含む小球と \eqref{eq:rf-sup}、補題\ref{lem:rf-wedge}から、
+十分大きい $R$ に対し $A\ge c_g I_2,\ b\ge c_g$ である。
+
+\smallskip
+\noindent\textbf{まず判別集合を生む生成場が有界であることを示す。}
+$E_R$ を中心零、半径 $\epsilon_0 R$ の四次元 Euclid 球とする。
+定理\ref{th:rf-radius}、補題\ref{lem:rf-sat}と
+\eqref{eq:rf-controls}、\eqref{eq:rf-sat}から
+\begin{equation}\label{eq:rf-L1only}
+             \int_{E_R}(\widehat W+\operatorname{tr}\widehat V)\,\dd u\,\dd^2z
+                 \le C R^4 .
+\end{equation}
+\eqref{eq:rf-source} の両側に左から $b S^{\mathsf T}$、右から $S$ を掛けて
+変数を換えると
+\begin{equation}\label{eq:rf-last}
+ \Delta_z\widehat V+D_u^2\widehat W
+   =-2\pi\sum_j D_u^2[P(Su-j\alpha)]\,\delta_{w_j/\sqrt b}.
+\end{equation}
+$\varphi_R(u,z)=\varphi(u/R,z/R)$ とし、$\varphi$ は半径 $\epsilon_0$ の球内に
+台を持ち、その半分の球で一となる非負の滑らかな関数とする。
+トレースを取って $\varphi_R$ に作用させると左辺は絶対値が $CR^2$ 以下となる。
+一方、$|j|\le\eta_g R$ で $\eta_g>0$ を十分小さく固定すると、
+$|S^{-1}j\alpha|, |w_j|/\sqrt b\le\epsilon_0R/8$ となる。
+各項の中心の周りの半径 $\epsilon_0 R/8$ の $u$ 球に
+\eqref{eq:rf-mass} と同じ動径積分を使うと、符号を除く質量は
+$c_0R\max_{i<d}|S^{\mathsf T}e_i|$ 以上である。
+各項は同符号だから
+\[
+       c_g R^2\max_{i<d}|S^{\mathsf T}e_i|\le CR^2 .
+\]
+従って $s$ は有界であり、\eqref{eq:rf-sup} により $|K_1|$ は大域的に有界である。
+$U_{3,0}$ ではこの時点で全生成場が有界となり、定理\ref{th:rf-gap}とも矛盾する。
+以下の議論は二例のどちらにも適用でき、同定理を必要としない。
+
+\smallskip
+\noindent\textbf{有界な一方向に沿う誤差を消す。}
+$M_1=\sup_M|K_1|^2$、$F=M_1-|\nabla p_1|^2$ と置く。
+$F$ は非負優調和で、弱 Harnack 不等式により任意の固定 $L>0$ に対し
+$\langle F\rangle_{B_{LR}}\to0$。特に $s^2\to M_1>0$ である。
+さらに
+\[
+     R^2\langle |\nabla^2 u_1|^2\rangle_{B_{4R}}\longrightarrow0 .
+\]
+実際、$B_{4R}$ で一、$B_{8R}$ の外で零の滑らかな非増加の距離切断
+$\chi(\rho/R)$ は、距離の Laplacian 比較により分布として
+$\Delta\chi\ge-C/R^2$ を満たす。ここで滑らかさは一変数の切断に関する。
+$\Delta F=-2|\nabla^2p_1|^2$ として
+$-\int F\Delta\chi\le CR^{-2}\int_{B_{8R}} F$ を使えばよい。
+
+$\nabla u_1,\nabla u_2$ は可換な正則トーラス作用の複素化方向であり可換である。
+従って Hessian の対称性により
+\[
+ \dd\widehat G_{12}=\dd\langle\nabla u_1,\nabla u_2\rangle
+                 =2\nabla^2u_1(\nabla u_2,\cdot).
+\]
+$\nabla u_2$ の一様上界と Poincaré 不等式を使い、
+$\widehat G_{12}$ の $B_R$ 平均が零であることから
+\begin{equation}\label{eq:rf-row}
+   \left\langle|\widehat G_{11}-1|+|\widehat G_{12}|\right\rangle_{B_{2R}}=o(1).
+\end{equation}
+実際、$B_{2R}$ の平均まわりの分散が零に近づき、体積比からこの平均自体も零に近づく。
+
+\smallskip
+\noindent\textbf{第一成分の分布方程式を使う。}
+二次の行列式の恒等式
+\[
+ \widehat V_{11}-1=\lambda_B\widehat W
+    \big[(1-\widehat G_{11})\widehat G_{22}+\widehat G_{12}^2\big]
+\]
+と \eqref{eq:rf-row} から
+\[
+ \int_{E_R}\left(|\widehat V_{11}-1|+
+       \widehat W(|1-\widehat G_{11}|+|\widehat G_{12}|)\right)\,\dd u\,\dd^2 z=o(R^4).
+\]
+ここでは $H^{-1}(E_R)\subset\mathcal B_R(o)\subset B_{2R}$ と
+補題\ref{lem:rf-sat}の飽和球の倍増および体積評価から従う
+$\operatorname{vol}B_{2R}\le\operatorname{vol}\mathcal B_{2R}(o)\le C R^4\det S$ を使った。
+従って $\int\widehat V_{11}\Delta_z\varphi_R=o(R^2)$ である。
+また $u_1$ は調和関数であり、$\partial_1\varphi_R$ を $H$ で引き戻した
+コンパクトな台の関数に対し部分積分すれば
+\[
+ 0=\int \widehat W
+    \left(\widehat G_{11}\partial_1^2\varphi_R+
+          \widehat G_{12}\partial_2\partial_1\varphi_R\right)\,\dd u\,\dd^2 z .
+\]
+従って $\int\widehat W\partial_1^2\varphi_R=o(R^2)$ となる。
+
+$U_{2,1}$ では $P(Su-j\alpha)=(j\alpha_1-su_1)_+$ だから
+\eqref{eq:rf-last} の $(1,1)$ 成分の右辺は $\varphi_R$ に対して絶対値が
+$c_g R^2s$ 以上であり矛盾する。
+$U_{3,0}$ では $A$ と $A^{-1}$ がともに有界である。
+$p-j\alpha$ 座標の半径 $c_g R$ の球は上記の各 $u$ 球の像に含まれる。
+この中で第一座標が零、第二座標が正の壁では、近傍で
+$P(q)=(-q_1)_+$ なので $\partial_1^2[P(Su-j\alpha)]$ の質量は
+$s^2/(\det S)$ にその壁の $q$ 座標での長さを掛けたものである。
+これも各周期で $c_g'R$ 以上となって矛盾する。
+以上、周期 $\alpha$ に条件を課さず両例を排除した。
+\end{proof}
