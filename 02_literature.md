@@ -1,6 +1,6 @@
 # 先行研究と分類問題の対応
 
-2026-12-22 / v0.15
+2026-12-25 / v0.16
 
 [研究方針](00_research_plan.md)・[主原稿](papers/a3-logcy.tex)・[Introduction の文献比較](papers/sections/literature.tex)・[曲面表示の照合（付録B）](papers/sections/pr-isom.tex)・[書誌](papers/references.bib)
 
@@ -31,7 +31,7 @@
 | §23 | §14 の巡回和、§21 と付録Aに関連する局所交点数と差商 | 二中心の同時処理、導手の貼り合わせ、消滅球面による重根の分解と全次数での復元 |
 | §29 | del Pezzo 曲面の幾何基底、例外型の指標公式、局所 Picard–Lefschetz 公式、Newton 多面体 | 有限点での降下、根の極限と判別式の極、比較鉛筆による方向の決定、重み付き極の障害 |
 
-原典の定理番号は以下で指定した版に従う。対象の一致、仮定を確かめた上での系、ここで追加した推論を分けた。[SL₂ 草稿](https://github.com/uedakazushi/sl2-logcy/tree/941937df53407b0f9ab85baf11e2d69edd89a8ec) との重複は主原稿 §1 末を参照。この草稿を外部文献による独立な検証には数えない。
+原典の定理番号は以下で指定した版に従う。対象の一致、仮定を確かめた上での系、ここで追加した推論を分けた。[SL₂ 草稿](https://github.com/uedakazushi/sl2-logcy/tree/941937df53407b0f9ab85baf11e2d69edd89a8ec) との重複は主原稿 §1 末を参照。§9–10 の鎖・切断・末端での極は [elliptic-logcy v0.3](https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex) 命題3.1・補題4.1・系4.2と第4節の局所計算を用いる。§16 の三角形型で異なる係数を持つ曲面間の同型を扱うのは [d4-logcy v0.3](https://github.com/uedakazushi/d4-logcy/blob/main/papers/sections/algebraic/fricke-model.tex) 補題6.1・系6.4である。これらの関連草稿は外部文献による独立な検証には数えない。
 
 ## 同じ開部分でも定義により異なる結論
 

@@ -1,4 +1,4 @@
-"""v0.12 (2026-12-22). Exact checks of selected identities. Run without -O."""
+"""v0.16 (2026-12-25). Exact checks of selected identities. Run without -O."""
 from itertools import product
 from sympy import Matrix, cancel, diag, expand, eye, ones, symbols, zeros
 
@@ -54,11 +54,13 @@ for n, m in product(range(1, 6), repeat=2):
 
 # §16. Vieta involutions and the discriminants of boundary lattices.
 tail = x*y*z + y*y + z*z + p*x + q*y + r*z + d
-for cubic, vs in [(tail + x*x, (x, y, z)), (tail + x**3 + u*x*x, (y, z))]:
-    for var in vs:
-        image = -var - cubic.expand().coeff(var, 1)
-        assert expand(cubic.subs(var, image) - cubic) == 0
-        assert expand(image.subs(var, image) - var) == 0
+# The three involutions of the triangle case are checked in
+# d4-logcy/computations/intrinsic.py. Keep the line-conic case here.
+cubic = tail + x**3 + u*x*x
+for var in (y, z):
+    image = -var - cubic.expand().coeff(var, 1)
+    assert expand(cubic.subs(var, image) - cubic) == 0
+    assert expand(image.subs(var, image) - var) == 0
 
 assert (ones(3) - 2*eye(3)).det() == 4
 assert Matrix([[-1, 2], [2, 0]]).det() == -4
